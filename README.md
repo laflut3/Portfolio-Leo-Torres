@@ -12,7 +12,7 @@ Portfolio React/Vite de Léo Torres, avec des routes publiques localisées :
 
 ## Développement
 
-Le projet utilise pnpm 11.9.0, activé par le champ `packageManager`.
+Le projet utilise la version de pnpm indiquée dans `package.json`.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -26,3 +26,5 @@ pnpm format:check
 pnpm lint
 pnpm build
 ```
+
+Le lint repose sur Oxlint et le formatage sur Oxfmt. Aucun hook pre-commit n’est configuré.

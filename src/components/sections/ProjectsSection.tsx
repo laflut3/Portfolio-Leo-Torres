@@ -16,7 +16,7 @@ export function ProjectsSection() {
   )
 
   return (
-    <section id="projects" className="mt-20 max-md:mt-12">
+    <section id="projects" className="mt-16 max-md:mt-10">
       <header className="mb-10 grid grid-cols-[1fr_auto] items-end gap-8 border-b border-[var(--portfolio-line)] pb-8 max-md:grid-cols-1 max-md:gap-5">
         <div>
           <p className="mb-4 flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[var(--portfolio-accent)] uppercase">

@@ -5,34 +5,34 @@ export const profile = {
     hero: {
       coordinates: 'Léo Torres · Montpellier',
       title: ['Ingénieur en informatique', '/ DevOps.'],
-      lead: 'Étudiant à Polytech Montpellier en développement informatique et exploitation opérationnelle, je suis passionné par l’informatique.',
+      lead: 'J’étudie le développement informatique et l’exploitation opérationnelle à Polytech Montpellier.',
       body: 'J’aime faire le lien entre le code, l’infrastructure et les utilisateurs. Pour moi, la sécurité et la gestion de projet font partie des bases d’un projet solide.',
       contact: 'Me contacter',
       photoAlt: 'Portrait de Léo Torres',
     },
     interests: {
       label: 'Centres d’intérêt',
-      title: 'Mes passions',
+      title: 'Ce qui m’intéresse',
       entries: [
         {
           title: 'Astrophysique & espace',
-          text: "J'aime comprendre l'espace, ses phénomènes, ses échelles et les systèmes qui composent notre univers.",
+          text: "J'aime observer l'espace et comprendre les phénomènes qui s'y déroulent.",
         },
         {
           title: 'Aéronautique',
-          text: "Cette passion est née pendant la préparation du BIA, au lycée. Ce diplôme m'a fait découvrir la culture du vol et l'aviation.",
+          text: "La préparation du BIA au lycée m'a fait découvrir l'aviation et la culture du vol.",
         },
         {
-          title: 'Le sport (Boxe, randonnée, escalade, salle de sport)',
-          text: "J'aime bouger, marcher et découvrir de nouveaux lieux. Le sport me permet de me dépenser et de me ressourcer.",
+          title: 'Le sport',
+          text: "Je pratique la boxe, la randonnée, l'escalade et la musculation.",
         },
         {
-          title: 'Le Cinéma',
-          text: "Le cinéma me passionne depuis l'enfance. J'aime découvrir des films, des réalisateurs et leurs histoires.",
+          title: 'Le cinéma',
+          text: 'Je regarde des films de genres et de réalisateurs différents.',
         },
         {
           title: 'Les jeux vidéo',
-          text: "Les jeux vidéo font partie de mes principales passions. J'aime jouer et découvrir de nouvelles histoires.",
+          text: "J'aime découvrir des jeux et les histoires qu'ils racontent.",
         },
       ],
     },
@@ -48,7 +48,7 @@ export const profile = {
     },
     education: {
       kicker: 'Parcours',
-      title: 'Mes Études',
+      title: 'Formation',
       inProgress: 'En cours',
       earned: 'Obtenu',
       entries: [
@@ -73,7 +73,7 @@ export const profile = {
           '2025',
           'IAE',
           'Parcours sciences et technologies, management des technologies et des sciences (e-learning)',
-          'Formation complémentaire en sciences, technologies et management de la technologie.',
+          'Cours suivis à distance en sciences, technologies et management.',
           'Obtenu',
         ],
         [
@@ -105,34 +105,34 @@ export const profile = {
     hero: {
       coordinates: 'Léo Torres · Montpellier',
       title: ['Computer engineering student', '/ DevOps.'],
-      lead: 'I study computer engineering and operational systems at Polytech Montpellier, and I am passionate about computing.',
+      lead: 'I study software development and operations at Polytech Montpellier.',
       body: 'I like connecting code, infrastructure and users. To me, security and project management are part of what makes a project solid.',
       contact: 'Contact me',
       photoAlt: 'Portrait of Leo Torres',
     },
     interests: {
       label: 'Interests',
-      title: 'My passions',
+      title: 'Outside of work',
       entries: [
         {
           title: 'Astrophysics & space',
-          text: 'I enjoy learning about space, its phenomena, its scales and the systems that make up our universe.',
+          text: 'I enjoy observing space and learning about the phenomena within it.',
         },
         {
           title: 'Aeronautics',
-          text: 'My interest in aviation began while preparing for the BIA in secondary school. It introduced me to flight culture and aviation.',
+          text: 'Preparing for the BIA at school introduced me to aviation and flight culture.',
         },
         {
-          title: 'Sport (boxing, hiking, climbing and gym)',
-          text: 'I enjoy moving, walking and discovering new places. Sport helps me let off steam and recharge.',
+          title: 'Sport',
+          text: 'I practise boxing, hiking, climbing and strength training.',
         },
         {
           title: 'Cinema',
-          text: 'I have enjoyed cinema since childhood. I like discovering films, directors and their stories.',
+          text: 'I enjoy watching films across different genres and directors.',
         },
         {
           title: 'Video games',
-          text: 'Video games are one of my main interests. I enjoy playing and discovering new stories.',
+          text: 'I enjoy finding new games and the stories they tell.',
         },
       ],
     },
@@ -148,7 +148,7 @@ export const profile = {
     },
     education: {
       kicker: 'Education',
-      title: 'My education',
+      title: 'Education',
       inProgress: 'In progress',
       earned: 'Earned',
       entries: [
@@ -181,7 +181,7 @@ export const profile = {
           '2022',
           'Lycee Mermoz, Montpellier',
           'With honors',
-          'A technical foundation focused on design, systems and industrial reasoning.',
+          'Technical studies covering design and information systems.',
           'Earned',
         ],
         [
@@ -197,7 +197,7 @@ export const profile = {
     metadata: {
       profile: [
         'Leo Torres Portfolio — Profile',
-        'Profile, technical skills, education and projects of Leo Torres, a computer engineering student focused on development and DevOps.',
+        'Leo Torres’s education, projects and technical skills in software development and DevOps.',
       ],
     },
   },

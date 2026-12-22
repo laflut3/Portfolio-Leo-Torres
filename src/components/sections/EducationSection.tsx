@@ -1,15 +1,13 @@
-import { GraduationCap } from 'lucide-react'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { useTranslation } from '@/i18n'
 
 export function EducationSection() {
   const { copy } = useTranslation()
   return (
-    <section id="education" className="profile-section mt-24 max-md:mt-14">
+    <section id="education" className="profile-section mt-16 max-md:mt-12">
       <SectionHeading
         kicker={copy.education.kicker}
         title={copy.education.title}
-        icon={<GraduationCap className="size-4" aria-hidden="true" />}
       />
       <div className="border-t border-[var(--portfolio-line)]">
         {copy.education.entries.map(

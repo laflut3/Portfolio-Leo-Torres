@@ -22,10 +22,10 @@ export function PortfolioLayout({ locale }: { locale: Locale }) {
   return (
     <div
       ref={pageRef}
-      className="relative min-h-svh overflow-hidden bg-[var(--portfolio-bg-a)] text-foreground"
+      className="relative min-h-svh overflow-x-clip bg-[var(--portfolio-bg-a)] text-foreground"
     >
       <Header locale={locale} />
-      <main className="relative mx-auto w-[min(1240px,calc(100%_-_48px))] max-md:w-[min(100%_-_28px,1240px)]">
+      <main className="relative mx-auto w-[min(1480px,calc(100%_-_48px))] max-md:w-[min(100%_-_28px,1480px)]">
         <Outlet />
       </main>
       <Footer />

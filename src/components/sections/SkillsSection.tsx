@@ -1,35 +1,15 @@
-import {
-  Activity,
-  BadgeCheck,
-  BrainCircuit,
-  Code2,
-  Database,
-  ServerCog,
-  UsersRound,
-  Workflow,
-} from 'lucide-react'
 import { TagList } from '@/components/common/TagList'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { useTranslation } from '@/i18n'
 
-const skillIcons = [
-  ServerCog,
-  Workflow,
-  Database,
-  Activity,
-  BadgeCheck,
-  UsersRound,
-  BrainCircuit,
-]
-
 export function SkillsSection() {
   const { copy } = useTranslation()
   return (
-    <section id="skills" className="mt-24 max-md:mt-14">
+    <section id="skills" className="mt-16 max-md:mt-12">
       <SectionHeading
         kicker={copy.skills.kicker}
         title={copy.skills.title}
-        icon={<ServerCog className="size-4" aria-hidden="true" />}
+        level="h1"
       />
       <div className="border-t border-[var(--portfolio-line)]">
         <article
@@ -39,10 +19,7 @@ export function SkillsSection() {
           <span className="pt-0.5 text-sm font-semibold tabular-nums text-[var(--portfolio-accent)]">
             01
           </span>
-          <div className="flex items-center gap-3">
-            <span className="grid size-8 shrink-0 place-items-center text-[var(--portfolio-accent)]">
-              <Code2 className="size-4" aria-hidden="true" />
-            </span>
+          <div>
             <h3 className="m-0 text-lg font-medium text-foreground">
               {copy.skills.development.title}
             </h3>
@@ -61,8 +38,6 @@ export function SkillsSection() {
           </div>
         </article>
         {copy.skills.entries.map(([title, items], index) => {
-          const Icon = skillIcons[index] ?? ServerCog
-
           return (
             <article
               key={title}
@@ -72,10 +47,7 @@ export function SkillsSection() {
               <span className="pt-0.5 text-sm font-semibold tabular-nums text-[var(--portfolio-accent)]">
                 0{index + 2}
               </span>
-              <div className="flex items-center gap-3">
-                <span className="grid size-8 shrink-0 place-items-center text-[var(--portfolio-accent)]">
-                  <Icon className="size-4" aria-hidden="true" />
-                </span>
+              <div>
                 <h3 className="m-0 text-lg font-medium text-foreground">
                   {title}
                 </h3>

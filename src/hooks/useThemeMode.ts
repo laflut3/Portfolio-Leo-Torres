@@ -5,11 +5,15 @@ export type ThemeMode = 'light' | 'dark' | 'system'
 const storageKey = 'portfolio-theme'
 
 function readThemeMode(): ThemeMode {
-  const stored = localStorage.getItem(storageKey)
+  try {
+    const stored = localStorage.getItem(storageKey)
 
-  return stored === 'light' || stored === 'dark' || stored === 'system'
-    ? stored
-    : 'system'
+    return stored === 'light' || stored === 'dark' || stored === 'system'
+      ? stored
+      : 'system'
+  } catch {
+    return 'system'
+  }
 }
 
 export function useThemeMode() {
@@ -28,7 +32,11 @@ export function useThemeMode() {
     applyMode()
     requestAnimationFrame(() => root.classList.add('theme-ready'))
     media.addEventListener('change', applyMode)
-    localStorage.setItem(storageKey, mode)
+    try {
+      localStorage.setItem(storageKey, mode)
+    } catch {
+      // The selected mode still applies for this session.
+    }
 
     return () => media.removeEventListener('change', applyMode)
   }, [mode])

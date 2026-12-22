@@ -4,9 +4,9 @@ export const contact = {
   'fr-fr': {
     contact: {
       kicker: 'Contact',
-      title: 'On échange ?',
+      title: 'Me contacter',
       intro:
-        'Pour un projet, une opportunité ou une question, tu peux me joindre ici.',
+        'Pour parler d’un projet, d’un poste ou d’une question technique, écris-moi par e-mail ou retrouve-moi sur GitHub et LinkedIn.',
       note: 'L’e-mail est le moyen le plus simple de me joindre. Je répondrai dès que possible.',
       github: 'GitHub',
       githubHandle: 'github.com/laflut3',
@@ -29,9 +29,9 @@ export const contact = {
   'en-us': {
     contact: {
       kicker: 'Contact',
-      title: 'Let’s talk.',
+      title: 'Get in touch',
       intro:
-        'For a project, an opportunity or a question, you can reach me here.',
+        'For project, role or technical enquiries, email me or find me on GitHub and LinkedIn.',
       note: 'Email is the easiest way to reach me. I will reply as soon as I can.',
       github: 'GitHub',
       githubHandle: 'github.com/laflut3',

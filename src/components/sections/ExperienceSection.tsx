@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, BriefcaseBusiness } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { Button } from '@/components/ui/button'
 import { useTranslation } from '@/i18n'
@@ -9,11 +9,11 @@ export function ExperienceSection() {
   const [expandedEntry, setExpandedEntry] = useState<string | null>(null)
 
   return (
-    <section className="mt-24 pb-8 max-md:mt-14">
+    <section className="mt-16 pb-8 max-md:mt-12">
       <SectionHeading
         kicker={copy.experience.kicker}
         title={copy.experience.title}
-        icon={<BriefcaseBusiness className="size-4" aria-hidden="true" />}
+        level="h1"
       />
       <p className="max-w-2xl leading-7 text-[var(--portfolio-text-soft)]">
         {copy.experience.text}

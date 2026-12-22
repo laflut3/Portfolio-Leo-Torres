@@ -1,8 +1,11 @@
 import { useState } from 'react'
-import { Link, useLocation } from '@tanstack/react-router'
+import { Link, useLocation, useNavigate } from '@tanstack/react-router'
 import { Menu, X } from 'lucide-react'
+import gsap from 'gsap'
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import { LanguageSwitch } from '@/components/layout/LanguageSwitch'
 import { ThemeSwitch } from '@/components/layout/ThemeSwitch'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import {
   Sheet,
   SheetClose,
@@ -21,21 +24,72 @@ const pages = [
   'contact',
 ] as const satisfies readonly PageKey[]
 
+gsap.registerPlugin(ScrollToPlugin)
+
 export function Header({ locale }: { locale: Locale }) {
   const location = useLocation()
+  const navigate = useNavigate()
   const { copy } = useTranslation()
+  const reducedMotion = useReducedMotion()
   const [menuOpen, setMenuOpen] = useState(false)
+
+  function navigateWithScroll(
+    event: React.MouseEvent<HTMLAnchorElement>,
+    to: string,
+  ) {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return
+
+    event.preventDefault()
+    const go = () => navigate({ to })
+    if (reducedMotion) {
+      window.scrollTo(0, 0)
+      go()
+      return
+    }
+
+    gsap.to(window, {
+      duration: 0.55,
+      ease: 'power2.out',
+      overwrite: true,
+      scrollTo: { y: 0, autoKill: true },
+      onComplete: go,
+    })
+  }
 
   return (
     <header
-      className="relative z-10 mx-auto mt-5 grid w-[min(1240px,calc(100%_-_48px))] grid-cols-[1fr_auto_1fr] items-center gap-6 border-b border-[var(--portfolio-line)] py-4 max-md:flex max-md:w-[min(100%_-_28px,1240px)] max-md:justify-between max-md:gap-3"
+      className="sticky top-0 z-40 mx-auto grid bg-[var(--portfolio-bg-a)] w-[min(1480px,calc(100%_-_48px))] grid-cols-[1fr_auto_1fr] items-center gap-6 border-b border-[var(--portfolio-line)] py-3 max-md:flex max-md:w-[min(100%_-_28px,1480px)] max-md:justify-between max-md:gap-3"
       data-reveal
     >
       <Link
         to={pathFor(locale, 'profile')}
-        className="justify-self-start text-lg font-semibold tracking-[-0.045em] text-foreground no-underline"
+        onClick={(event) =>
+          navigateWithScroll(event, pathFor(locale, 'profile'))
+        }
+        className="inline-flex items-center gap-2.5 justify-self-start text-lg font-semibold tracking-[-0.045em] text-foreground no-underline"
       >
-        Léo Torres
+        <img
+          src="/brand/lt-light.svg"
+          alt=""
+          width={32}
+          height={30}
+          className="h-7 w-auto dark:hidden"
+        />
+        <img
+          src="/brand/lt-dark.svg"
+          alt=""
+          width={32}
+          height={30}
+          className="hidden h-7 w-auto dark:block"
+        />
+        <span>Léo Torres</span>
       </Link>
       <nav
         aria-label={copy.footer.navigation}
@@ -50,6 +104,7 @@ export function Header({ locale }: { locale: Locale }) {
             <Link
               key={page}
               to={path}
+              onClick={(event) => navigateWithScroll(event, path)}
               className={`inline-flex min-h-10 items-center border-b px-2 py-1 text-sm no-underline transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${isActive ? 'border-[var(--portfolio-accent)] text-foreground' : 'border-transparent text-[var(--portfolio-text-soft)] hover:border-[var(--portfolio-line)] hover:text-foreground'}`}
             >
               {copy.nav[page]}
@@ -101,7 +156,10 @@ export function Header({ locale }: { locale: Locale }) {
                   <Link
                     key={page}
                     to={path}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={(event) => {
+                      setMenuOpen(false)
+                      navigateWithScroll(event, path)
+                    }}
                     className={`flex items-center justify-between border-l-2 px-3 py-3 text-lg no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${isActive ? 'border-[var(--portfolio-accent)] bg-[color-mix(in_oklch,var(--portfolio-accent)_10%,transparent)] text-foreground' : 'border-transparent text-[var(--portfolio-text-soft)] hover:border-[var(--portfolio-line)] hover:bg-[color-mix(in_oklch,var(--portfolio-accent)_5%,transparent)] hover:text-foreground'}`}
                   >
                     {copy.nav[page]}

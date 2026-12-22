@@ -11,7 +11,7 @@ export function HeroSection() {
   return (
     <section
       id="profile"
-      className="hero-shell grid min-h-[calc(100dvh-104px)] grid-cols-[minmax(0,1fr)_minmax(360px,0.65fr)] items-center gap-x-20 gap-y-10 py-16 pb-20 max-lg:gap-x-10 max-md:grid-cols-1 max-md:gap-10 max-md:py-12"
+      className="hero-shell mx-auto grid min-h-[calc(100dvh-104px)] w-full max-w-[1240px] grid-cols-[minmax(0,1fr)_minmax(360px,0.65fr)] items-center gap-x-20 gap-y-10 py-16 pb-20 max-lg:gap-x-10 max-md:grid-cols-1 max-md:gap-10 max-md:py-12"
     >
       <div className="relative z-[1]">
         <p

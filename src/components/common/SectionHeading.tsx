@@ -1,29 +1,25 @@
-import { type ReactNode } from 'react'
-
 type SectionHeadingProps = {
   kicker: string
   title: string
-  icon?: ReactNode
+  level?: 'h1' | 'h2'
   reveal?: boolean
 }
 
 export function SectionHeading({
   kicker,
   title,
-  icon,
+  level = 'h2',
   reveal = true,
 }: SectionHeadingProps) {
+  const Heading = level
   return (
-    <div className="mb-7 max-w-3xl" data-reveal={reveal || undefined}>
-      <div className="flex items-center gap-2 text-[var(--portfolio-accent)]">
-        {icon}
-        <p className="m-0 text-xs font-bold tracking-[0.16em] uppercase">
-          {kicker}
-        </p>
+    <div className="mb-6" data-reveal={reveal || undefined}>
+      <div className="flex items-center gap-2 text-[var(--portfolio-text-soft)]">
+        <p className="m-0 text-sm font-medium">{kicker}</p>
       </div>
-      <h2 className="mt-4 text-[clamp(2.5rem,4.5vw,4.7rem)] leading-[0.96] font-semibold tracking-[-0.06em] text-foreground">
+      <Heading className="mt-2 text-[clamp(2rem,3.8vw,3.5rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-foreground">
         {title}
-      </h2>
+      </Heading>
     </div>
   )
 }

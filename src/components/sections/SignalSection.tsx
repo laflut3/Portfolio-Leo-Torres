@@ -6,7 +6,7 @@ export function InterestsSection() {
   return (
     <section
       id="interests"
-      className="profile-section mt-24 max-md:mt-16"
+      className="profile-section mt-16 max-md:mt-12"
       aria-label={copy.interests.label}
     >
       <SectionHeading
@@ -17,8 +17,7 @@ export function InterestsSection() {
         {copy.interests.entries.map((interest) => {
           return (
             <article key={interest.title} className="signal-card" data-reveal>
-              <span className="block size-3 rounded-full bg-[var(--portfolio-accent)]" />
-              <h2 className="mt-5 text-xl leading-tight font-semibold text-foreground">
+              <h2 className="text-xl leading-tight font-semibold text-foreground">
                 {interest.title}
               </h2>
               <p className="mt-3 leading-7 text-[var(--portfolio-text-soft)]">

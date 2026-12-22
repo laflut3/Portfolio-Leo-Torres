@@ -6,14 +6,11 @@ export const projects = {
       kicker: 'Projets',
       title: 'Mes projets',
       intro:
-        'Des projets personnels, scolaires et open source, du web aux outils système.',
+        'Applications web, outils système et travaux réalisés pendant mes études.',
       viewDetails: 'Voir le projet',
-      hideDetails: 'Masquer le détail',
       viewGithub: 'Voir le dépôt',
       viewWebsite: 'Voir le site',
       labels: {
-        categories: 'Domaines',
-        languages: 'Langages',
         technologies: 'Technologies',
         overview: 'À propos',
         diagram: 'Fonctionnement',
@@ -34,11 +31,6 @@ export const projects = {
         openSource: 'Open source',
         empty: 'Aucun projet dans cette catégorie.',
       },
-      pagination: {
-        label: 'Pagination des projets',
-        previous: 'Précédent',
-        next: 'Suivant',
-      },
       entries: [
         {
           title: 'Pixie',
@@ -49,7 +41,7 @@ export const projects = {
           githubUrl: 'https://github.com/laflut3/Pixie',
           text: 'Serveur HTTP statique écrit en Rust.',
           details:
-            'Un projet open source centré sur un serveur web léger, distribué notamment via Docker.',
+            'Un serveur léger qui distribue des fichiers statiques et peut être lancé dans un conteneur Docker.',
           diagram: ['Client HTTP', 'Serveur statique Pixie', 'Fichiers servis'],
           stack: ['Rust', 'HTTP', 'Docker'],
         },
@@ -255,7 +247,7 @@ export const projects = {
             'https://gitlab.polytech.umontpellier.fr/projet-groupe/omni',
           text: 'Projet scolaire de reproduction d’outils collaboratifs inspirés de Google.',
           details:
-            'Il explore la conception d’outils de productivité et de collaboration dans le cadre d’un projet de groupe.',
+            'Travail de groupe autour d’une suite d’outils de productivité et de collaboration.',
           diagram: ['Besoins collaboratifs', 'Omni', 'Outils collaboratifs'],
           stack: [],
         },
@@ -273,7 +265,7 @@ export const projects = {
             'https://gitlab.polytech.umontpellier.fr/projet-groupe/projet-DO-cument',
           text: 'Projet scolaire de reproduction d’un service de stockage et de partage de fichiers.',
           details:
-            'Il s’inscrit dans un travail de groupe autour des usages et mécanismes d’un drive.',
+            'Travail de groupe autour du stockage, de l’organisation et du partage de fichiers.',
           diagram: [
             'Fichiers à stocker ou partager',
             'Projet DO-cument',
@@ -311,15 +303,11 @@ export const projects = {
     projects: {
       kicker: 'Projects',
       title: 'My projects',
-      intro:
-        'Personal, academic and open-source work, from web apps to system tools.',
+      intro: 'Web applications, systems tools and projects from my studies.',
       viewDetails: 'View project',
-      hideDetails: 'Hide details',
       viewGithub: 'View repository',
       viewWebsite: 'Visit website',
       labels: {
-        categories: 'Domains',
-        languages: 'Languages',
         technologies: 'Technologies',
         overview: 'About',
         diagram: 'How it works',
@@ -340,11 +328,6 @@ export const projects = {
         openSource: 'Open source',
         empty: 'No projects in this category yet.',
       },
-      pagination: {
-        label: 'Project pagination',
-        previous: 'Previous',
-        next: 'Next',
-      },
       entries: [
         {
           title: 'Pixie',
@@ -355,7 +338,7 @@ export const projects = {
           githubUrl: 'https://github.com/laflut3/Pixie',
           text: 'A static HTTP server written in Rust.',
           details:
-            'An open-source project focused on a lightweight web server, distributed in particular through Docker.',
+            'A lightweight server for static files that can also run in a Docker container.',
           diagram: ['HTTP client', 'Pixie static server', 'Served files'],
           stack: ['Rust', 'HTTP', 'Docker'],
         },
@@ -419,7 +402,7 @@ export const projects = {
           categories: ['Website', 'Portfolio', 'Interactive experience'],
           languages: ['TypeScript'],
           githubUrl: 'https://github.com/laflut3/Portfolio-Leo-Torres',
-          text: 'A localized professional portfolio designed as an editorial experience.',
+          text: 'The site presents my background, skills and projects in French and English.',
           details:
             'It presents Léo Torres’s background and projects with React, TypeScript, localized navigation and deployment readiness.',
           diagram: [
@@ -541,9 +524,8 @@ export const projects = {
           categories: ['Web application', 'Social network', 'Learning'],
           languages: ['TypeScript'],
           githubUrl: 'https://github.com/laflut3/forum_angular',
-          text: 'A learning project focused on building a forum with Angular.',
-          details:
-            'An academic repository that illustrates learning the Angular framework.',
+          text: 'A forum built with Angular during my studies.',
+          details: 'Coursework for practising Angular and TypeScript.',
           diagram: ['Browser', 'Angular application', 'Forum'],
           stack: ['Angular', 'TypeScript', 'RxJS'],
         },
@@ -559,9 +541,9 @@ export const projects = {
           languages: [],
           githubUrl:
             'https://gitlab.polytech.umontpellier.fr/projet-groupe/omni',
-          text: 'An academic project recreating collaborative tools inspired by Google.',
+          text: 'A group project to build a set of collaborative tools.',
           details:
-            'It explores the design of productivity and collaboration tools as part of a group project.',
+            'We worked on a set of tools for productivity and collaboration.',
           diagram: ['Collaboration needs', 'Omni', 'Collaborative tools'],
           stack: [],
         },
@@ -573,9 +555,8 @@ export const projects = {
           languages: [],
           githubUrl:
             'https://gitlab.polytech.umontpellier.fr/projet-groupe/projet-DO-cument',
-          text: 'An academic project recreating a file storage and sharing service.',
-          details:
-            'It is a group project around the uses and mechanics of a drive.',
+          text: 'A group project to build a file storage and sharing service.',
+          details: 'The project covers file storage, organisation and sharing.',
           diagram: [
             'Files to store or share',
             'Projet DO-cument',
@@ -590,9 +571,9 @@ export const projects = {
           categories: ['Data science', 'Health', 'Statistical analysis'],
           languages: ['R'],
           githubUrl: 'https://github.com/DimMarr/heart-disease-analysis',
-          text: 'Heart disease data analysis as part of learning R.',
+          text: 'Analysis of heart disease data using R.',
           details:
-            'An academic project focused on exploring and analyzing health data.',
+            'Coursework in data analysis and statistical methods for health data.',
           diagram: ['Health data', 'Analysis with R', 'Statistical results'],
           stack: ['R'],
         },

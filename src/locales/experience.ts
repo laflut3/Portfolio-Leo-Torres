@@ -4,8 +4,8 @@ export const experience = {
   'fr-fr': {
     experience: {
       kicker: 'Expérience professionnelle',
-      title: 'Mes expériences en entreprise.',
-      text: 'Des expériences en développement, systèmes et réseaux.',
+      title: 'Expérience professionnelle',
+      text: 'Développement back-end, administration système et réseaux.',
       showMore: 'Voir plus',
       showLess: 'Voir moins',
       entries: [
@@ -17,7 +17,7 @@ export const experience = {
           period: 'Sept. 2024 — sept. 2025',
           location: 'Montpellier, Occitanie · Hybride',
           description:
-            'J’ai travaillé comme Dev Open sur du développement back-end en Java et Spring Boot, au sein de la squad Identification & Authentification, de septembre 2024 à septembre 2025.',
+            'Au sein de la squad Identification & Authentification, j’ai développé des services back-end avec Java et Spring Boot.',
           skillsLabel: 'Compétences utilisées',
           skills: ['Java', 'Spring Boot', 'Développement back-end'],
         },
@@ -29,7 +29,7 @@ export const experience = {
           period: 'Oct. 2025 — aujourd’hui',
           location: 'Montpellier, Occitanie · Hybride',
           description:
-            'Je travaille comme Dev Open sur du développement back-end en Java et Spring Boot, dans la squad Accès fiabilisé des partenaires depuis octobre 2025.',
+            'Je développe des services back-end avec Java et Spring Boot dans la squad Accès fiabilisé des partenaires.',
           skillsLabel: 'Compétences utilisées',
           skills: ['Java', 'Spring Boot', 'Développement back-end'],
         },
@@ -40,15 +40,15 @@ export const experience = {
           team: 'Infrastructure informatique',
           period: 'Avr. 2024 — juin 2024',
           location: 'Montarnaud, Occitanie · Sur site',
-          description: `Ma mission était de refondre de zéro le système d’information de Discomp Électronique afin de le moderniser.
+          description: `J’ai modernisé le système d’information de Discomp Électronique.
 
-J’ai d’abord fait un état des lieux du système d’information et trié les anciennes archives, fichiers et dossiers papier.
+J’ai commencé par inventorier le parc informatique et classer les archives et les dossiers papier.
 
-J’ai ensuite refondu l’ensemble du parc informatique, notamment avec l’achat de nouveaux équipements de bureau. J’ai configuré et sécurisé les postes sur le réseau, ainsi que l’ordinateur portable distant.
+J’ai renouvelé une partie des équipements, puis configuré et sécurisé les postes du réseau et un ordinateur portable distant.
 
-J’ai mis en place un système de sessions par machine, permettant aux utilisateurs de se connecter à Azure Active Directory. Les employés n’étaient ainsi plus dépendants d’un poste précis.
+J’ai configuré l’authentification Azure Active Directory pour que les employés puissent retrouver leur session sur différents postes.
 
-J’ai également mis en place le Wi-Fi invité, configuré les machines de la salle de réunion et documenté le travail réalisé.`,
+J’ai aussi configuré le Wi-Fi invité et les postes de la salle de réunion, puis documenté les changements.`,
           skillsLabel: 'Compétences utilisées',
           skills: ['Réseaux', 'Systèmes', 'Sécurité réseau'],
         },
@@ -64,8 +64,8 @@ J’ai également mis en place le Wi-Fi invité, configuré les machines de la s
   'en-us': {
     experience: {
       kicker: 'Professional experience',
-      title: 'My professional experience.',
-      text: 'Experience in development, systems and networking.',
+      title: 'Professional experience',
+      text: 'Back-end development, systems administration and networking.',
       showMore: 'See more',
       showLess: 'See less',
       entries: [
@@ -77,7 +77,7 @@ J’ai également mis en place le Wi-Fi invité, configuré les machines de la s
           period: 'Sept. 2024 — Sept. 2025',
           location: 'Montpellier, Occitanie · Hybrid',
           description:
-            'I worked as an Open Developer on Java and Spring Boot back-end development in the Identification & Authentication squad from September 2024 to September 2025.',
+            'I built Java and Spring Boot back-end services in the Identification & Authentication squad.',
           skillsLabel: 'Skills used',
           skills: ['Java', 'Spring Boot', 'Back-end development'],
         },
@@ -89,7 +89,7 @@ J’ai également mis en place le Wi-Fi invité, configuré les machines de la s
           period: 'Oct. 2025 — present',
           location: 'Montpellier, Occitanie · Hybrid',
           description:
-            'I have worked as an Open Developer on Java and Spring Boot back-end development in the Partner Access Reliability squad since October 2025.',
+            'I build Java and Spring Boot back-end services in the Partner Access Reliability squad.',
           skillsLabel: 'Skills used',
           skills: ['Java', 'Spring Boot', 'Back-end development'],
         },
@@ -100,15 +100,15 @@ J’ai également mis en place le Wi-Fi invité, configuré les machines de la s
           team: 'IT infrastructure',
           period: 'Apr. 2024 — Jun. 2024',
           location: 'Montarnaud, Occitanie · On-site',
-          description: `My assignment was to rebuild Discomp Électronique’s information system from scratch in order to modernize it.
+          description: `I modernized the IT environment at Discomp Électronique.
 
-I first assessed the existing information system and sorted the old archives, files and paper folders.
+I started by reviewing the existing equipment and sorting the archives and paper records.
 
-I then rebuilt the entire IT estate, including purchasing new office equipment. I configured and secured the workstations on the network, as well as the remote laptop.
+I replaced some office equipment, then configured and secured the network workstations and a remote laptop.
 
-I set up a per-machine session system allowing users to sign in to Azure Active Directory. Employees were therefore no longer dependent on a specific workstation.
+I configured Azure Active Directory sign-in so employees could use their accounts across different workstations.
 
-I also set up guest Wi-Fi, configured the meeting-room machines and documented the work carried out.`,
+I also configured guest Wi-Fi and the meeting-room computers, then documented the changes.`,
           skillsLabel: 'Skills used',
           skills: ['Networking', 'Systems', 'Network security'],
         },

@@ -36,8 +36,13 @@ async function copyToClipboard(value: string) {
   input.style.opacity = '0'
   document.body.append(input)
   input.select()
-  document.execCommand('copy')
-  input.remove()
+  try {
+    if (!document.execCommand('copy')) {
+      throw new Error('Clipboard copy was rejected')
+    }
+  } finally {
+    input.remove()
+  }
 }
 
 function ContactLink({
@@ -119,7 +124,11 @@ function ContactCopy({
           {value}
         </span>
       </span>
-      <span className="ml-auto inline-flex shrink-0 items-center gap-2 text-xs font-semibold">
+      <span
+        className="ml-auto inline-flex shrink-0 items-center gap-2 text-xs font-semibold"
+        role="status"
+        aria-live="polite"
+      >
         {copied ? copiedLabel : copyLabel}
         {copied ? (
           <Check aria-hidden="true" className="size-4" />
@@ -135,17 +144,17 @@ export function ContactSection() {
   const { copy } = useTranslation()
 
   return (
-    <section id="contact" className="mt-24 max-md:mt-14">
+    <section id="contact" className="mt-16 max-md:mt-12">
       <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(21rem,1.1fr)] border-y border-[var(--portfolio-line)] max-lg:grid-cols-1">
-        <div className="flex flex-col justify-between px-10 py-12 max-lg:border-b max-lg:border-[var(--portfolio-line)] max-md:px-6 max-md:py-9">
+        <div className="flex flex-col justify-between px-7 py-9 max-lg:border-b max-lg:border-[var(--portfolio-line)] max-md:px-5 max-md:py-7">
           <div data-reveal>
             <p className="m-0 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[var(--portfolio-accent)] uppercase">
               <Mail className="size-4" aria-hidden="true" />
               {copy.contact.kicker}
             </p>
-            <h2 className="mt-5 max-w-xl text-balance text-[clamp(3rem,5.8vw,5.8rem)] leading-[0.9] font-semibold tracking-[-0.07em] text-foreground">
+            <h1 className="mt-5 max-w-xl text-balance text-[clamp(2.5rem,4.5vw,4rem)] leading-[0.98] font-semibold tracking-[-0.05em] text-foreground">
               {copy.contact.title}
-            </h2>
+            </h1>
             <p className="mt-7 max-w-md text-lg leading-8 text-[var(--portfolio-text-soft)]">
               {copy.contact.intro}
             </p>

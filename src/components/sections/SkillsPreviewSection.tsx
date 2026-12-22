@@ -14,7 +14,7 @@ export function SkillsPreviewSection() {
   return (
     <section
       id="skills-overview"
-      className="profile-section profile-section--skills mt-24 max-md:mt-16"
+      className="profile-section profile-section--skills mt-16 max-md:mt-12"
     >
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(17rem,0.45fr)] items-end gap-10 max-md:grid-cols-1 max-md:gap-7">
         <div className="max-w-3xl" data-reveal>
@@ -24,7 +24,7 @@ export function SkillsPreviewSection() {
               {copy.skillsPreview.kicker}
             </p>
           </div>
-          <h2 className="mt-4 text-[clamp(2.2rem,4vw,4rem)] leading-[0.98] font-semibold tracking-[-0.06em] text-foreground">
+          <h2 className="mt-3 text-[clamp(2rem,3.5vw,3rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-foreground">
             {copy.skillsPreview.title}
           </h2>
           <p className="mt-5 max-w-2xl leading-7 text-[var(--portfolio-text-soft)]">

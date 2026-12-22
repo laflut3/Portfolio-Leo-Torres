@@ -4,11 +4,11 @@ export const skills = {
   'fr-fr': {
     skills: {
       kicker: 'Compétences',
-      title: 'Mes Compétences.',
+      title: 'Compétences',
       development: {
         title: 'Développement',
         groups: [
-          ['Bas niveau', ['C', 'Rust', 'GO', 'C++']],
+          ['Bas niveau', ['C', 'Rust', 'Go', 'C++']],
           [
             'Haut niveau',
             [
@@ -17,7 +17,7 @@ export const skills = {
               'Scala',
               'Swift',
               'Python',
-              'bash',
+              'Bash',
               'Programmation orientée objet',
               'Programmation fonctionnelle',
             ],
@@ -32,15 +32,14 @@ export const skills = {
               'Angular',
               'Next.js',
               'Tailwind CSS',
-              'Tanstack',
-              '',
+              'TanStack',
             ],
           ],
         ] as const,
       },
       entries: [
         [
-          'systemes, cloud, virtualisation',
+          'Systèmes, cloud et virtualisation',
           [
             'Linux',
             'Debian',
@@ -52,7 +51,7 @@ export const skills = {
             'VirtualBox',
             'AWS',
             'GCP',
-            'clever cloud',
+            'Clever Cloud',
           ],
         ],
         [
@@ -67,21 +66,21 @@ export const skills = {
             'Dokku',
             'Terraform',
             'Ansible',
-            'gitlab-ci',
+            'GitLab CI',
             'GitHub Actions',
-            'argoCD',
+            'Argo CD',
           ],
         ],
         [
           'Bases de données',
           [
             'SQL',
-            'PL-SQL',
+            'PL/SQL',
             'NoSQL',
             'ORM',
             'Query builder',
             'Migrations',
-            'Population',
+            'Initialisation des données',
             'Indexation',
             'Réplication',
             'Sharding (partitionnement horizontal)',
@@ -97,10 +96,10 @@ export const skills = {
             'Prometheus',
             'Grafana',
             'Loki',
-            'elasticsearch',
+            'Elasticsearch',
             'Kibana',
-            'logstash',
-            'Cadvizor',
+            'Logstash',
+            'cAdvisor',
           ],
         ],
         [
@@ -111,12 +110,12 @@ export const skills = {
             'ESLint',
             'Prettier',
             'SonarQube',
-            'OxFormat',
-            'OxLint',
+            'Oxfmt',
+            'Oxlint',
             'Dependabot',
             'Renovate',
             'Trivy',
-            'Jfrog Xray',
+            'JFrog Xray',
           ],
         ],
         [
@@ -124,22 +123,22 @@ export const skills = {
           [
             'Agile',
             'Scrum',
-            'Safe',
-            'cycle en V',
-            'Emergent design',
+            'SAFe',
+            'Cycle en V',
+            'Conception émergente',
             'Comptabilité (intermédiaire)',
             'Coordination d’équipe',
             'Droit du numérique (RGPD, CNIL, propriété intellectuelle)',
           ],
         ],
         [
-          'IA & tooling',
+          'Outils de développement',
           [
             'Copilot',
-            'codex',
-            'claude code',
-            'open clo',
-            'Skills engineering',
+            'Codex',
+            'Claude Code',
+            'OpenClaw',
+            'Conception de skills',
             'MCP',
             'n8n',
           ],
@@ -156,7 +155,7 @@ export const skills = {
   'en-us': {
     skills: {
       kicker: 'Skills',
-      title: 'The skills I use to design and deliver reliable products.',
+      title: 'Technical skills',
       development: {
         title: 'Development',
         groups: [

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/profil</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/profil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/profile" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/profile</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/profil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/profile" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/competences</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/competences" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/skills" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/skills</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/competences" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/skills" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/experience-professionnelle</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/experience-professionnelle" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/professional-experience" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/professional-experience</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/experience-professionnelle" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/professional-experience" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/contact" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/contact" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/confidentialite</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/confidentialite" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/privacy" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/confidentialite" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/privacy" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/mentions-legales</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/mentions-legales" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/legal-notice" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/mentions-legales" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/legal-notice" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/pixie</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/pixie" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/pixie" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/pixie</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/pixie" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/pixie" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/let-note</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/let-note" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/let-note" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/let-note</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/let-note" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/let-note" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/do-royal</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/do-royal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/do-royal" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/do-royal</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/do-royal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/do-royal" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/rust-service-template</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/rust-service-template" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/rust-service-template" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/rust-service-template</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/rust-service-template" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/rust-service-template" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/portfolio-leo-torres</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/portfolio-leo-torres" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/portfolio-leo-torres" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/portfolio-leo-torres</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/portfolio-leo-torres" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/portfolio-leo-torres" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/docs-lemontage</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/docs-lemontage" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/docs-lemontage" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/docs-lemontage</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/docs-lemontage" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/docs-lemontage" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/hub-lemontage</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/hub-lemontage" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/hub-lemontage" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/hub-lemontage</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/hub-lemontage" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/hub-lemontage" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/lemontage</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/lemontage" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/lemontage" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/lemontage</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/lemontage" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/lemontage" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/la-confrerie-du-manchot</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/la-confrerie-du-manchot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/la-confrerie-du-manchot" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/la-confrerie-du-manchot</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/la-confrerie-du-manchot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/la-confrerie-du-manchot" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/barenetes</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/barenetes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/barenetes" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/barenetes</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/barenetes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/barenetes" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/forum-angular</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/forum-angular" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/forum-angular" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/forum-angular</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/forum-angular" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/forum-angular" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/omni</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/omni" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/omni" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/omni</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/omni" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/omni" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/do-cument</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/do-cument" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/do-cument" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/do-cument</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/do-cument" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/do-cument" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/fr-fr/projets/heart-disease-analysis</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/heart-disease-analysis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/heart-disease-analysis" />
+  </url>
+  <url>
+    <loc>https://leo-torres.dev/en-us/projects/heart-disease-analysis</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://leo-torres.dev/fr-fr/projets/heart-disease-analysis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leo-torres.dev/en-us/projects/heart-disease-analysis" />
+  </url>
+</urlset>

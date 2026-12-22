@@ -1,4 +1,3 @@
-/* eslint-disable react-refresh/only-export-components */
 import { createContext, type ReactNode, useContext } from 'react'
 import { common } from '@/locales/common'
 import { contact } from '@/locales/contact'
@@ -11,7 +10,13 @@ import { skills } from '@/locales/skills'
 export const locales = ['fr-fr', 'en-us'] as const
 export type Locale = (typeof locales)[number]
 export type PageKey =
-  'profile' | 'skills' | 'projects' | 'experience' | 'contact' | 'legal'
+  | 'profile'
+  | 'skills'
+  | 'projects'
+  | 'experience'
+  | 'contact'
+  | 'legal'
+  | 'notice'
 
 const paths: Record<Locale, Record<PageKey, string>> = {
   'fr-fr': {
@@ -21,6 +26,7 @@ const paths: Record<Locale, Record<PageKey, string>> = {
     experience: '/fr-fr/experience-professionnelle',
     contact: '/fr-fr/contact',
     legal: '/fr-fr/confidentialite',
+    notice: '/fr-fr/mentions-legales',
   },
   'en-us': {
     profile: '/en-us/profile',
@@ -29,6 +35,7 @@ const paths: Record<Locale, Record<PageKey, string>> = {
     experience: '/en-us/professional-experience',
     contact: '/en-us/contact',
     legal: '/en-us/privacy',
+    notice: '/en-us/legal-notice',
   },
 }
 

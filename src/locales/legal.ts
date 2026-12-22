@@ -5,11 +5,13 @@ export const legal = {
     legal: {
       kicker: 'Informations du site',
       title: 'Confidentialité et cookies',
-      intro:
-        'Ce portfolio présente le parcours et les projets de Léo Torres, notamment dans le cadre de sa recherche d’emploi.',
+      noticeIntro:
+        'Coordonnées de l’éditeur du site et informations sur son hébergement.',
+      noticeTitle: 'Mentions légales',
+      intro: 'Ce site présente le parcours et les projets de Léo Torres.',
       publisherTitle: 'Éditeur',
       publisher:
-        'Léo Torres publie ce site personnel à titre non professionnel. Les informations permettant son identification ont été communiquées à l’hébergeur.',
+        'Léo Torres publie ce site personnel à titre non professionnel.',
       contact: 'Contact : leo0609leo@gmail.com · +33 7 83 08 49 92',
       hostingTitle: 'Hébergement',
       hosting:
@@ -29,11 +31,15 @@ export const legal = {
         'Le code du site ne dépose pas de cookie publicitaire ni de traceur d’audience. Il mémorise uniquement la préférence d’affichage dans le stockage local. Aucun bandeau de consentement n’est donc affiché. Si des traceurs non nécessaires sont ajoutés, ils devront rester désactivés avant le consentement.',
       rightsTitle: 'Demandes relatives aux données',
       rights:
-        'Pour toute question sur les données liées à ce site, écris à Léo Torres à l’adresse indiquée plus haut. Tu peux aussi déposer une réclamation auprès de la CNIL.',
+        'Pour toute question sur les données liées à ce site, écris à Léo Torres à leo0609leo@gmail.com. Tu peux aussi déposer une réclamation auprès de la CNIL.',
       vercelPrivacy: 'Notice de confidentialité de Vercel',
       cnil: 'Contacter la CNIL',
     },
     metadata: {
+      notice: [
+        'Mentions légales — Portfolio Léo Torres',
+        'Éditeur et hébergement du portfolio de Léo Torres.',
+      ],
       legal: [
         'Confidentialité et cookies — Portfolio Léo Torres',
         'Informations sur l’éditeur, l’hébergement, les données et les traceurs du portfolio de Léo Torres.',
@@ -44,11 +50,12 @@ export const legal = {
     legal: {
       kicker: 'Site information',
       title: 'Privacy and cookies',
-      intro:
-        'This portfolio presents Léo Torres’s background and projects, including for his job search.',
+      noticeIntro: 'Details about the site publisher and hosting provider.',
+      noticeTitle: 'Legal notice',
+      intro: 'This website presents Léo Torres’s background and projects.',
       publisherTitle: 'Publisher',
       publisher:
-        'Léo Torres publishes this personal website on a non-professional basis. His identifying details have been provided to the hosting provider.',
+        'Léo Torres publishes this personal website on a non-professional basis.',
       contact: 'Contact: leo0609leo@gmail.com · +33 7 83 08 49 92',
       hostingTitle: 'Hosting',
       hosting:
@@ -68,11 +75,15 @@ export const legal = {
         'The website code does not set advertising cookies or audience trackers. It only remembers the display preference in local storage, so no consent banner is shown. If non-essential trackers are added, they must remain disabled until consent is given.',
       rightsTitle: 'Data requests',
       rights:
-        'For questions about data related to this website, contact Léo Torres at the address above. You may also file a complaint with the CNIL.',
+        'For questions about data related to this website, contact Léo Torres at leo0609leo@gmail.com. You may also file a complaint with the CNIL.',
       vercelPrivacy: 'Vercel privacy notice',
       cnil: 'Contact the CNIL',
     },
     metadata: {
+      notice: [
+        'Legal notice — Léo Torres Portfolio',
+        'Publisher and hosting information for Léo Torres’s portfolio.',
+      ],
       legal: [
         'Privacy and cookies — Léo Torres Portfolio',
         'Publisher, hosting, data and tracker information for Léo Torres’s portfolio.',

@@ -10,39 +10,26 @@ import { ProjectDetailSection } from '@/components/sections/ProjectDetailSection
 import { InterestsSection } from '@/components/sections/SignalSection'
 import { SkillsPreviewSection } from '@/components/sections/SkillsPreviewSection'
 import { SkillsSection } from '@/components/sections/SkillsSection'
-import { pathFor, type PageKey, useTranslation } from '@/i18n'
+import { type PageKey, useTranslation } from '@/i18n'
+import { PageMetadata } from '@/components/common/PageMetadata'
 
-function PageMetadata({ page }: { page: PageKey }) {
+function LocalizedMetadata({ page }: { page: PageKey }) {
   const { locale, copy } = useTranslation()
-
-  useEffect(() => {
-    const [title, description] = copy.metadata[page]
-    const canonical = `https://leo-torres.dev${pathFor(locale, page)}`
-    document.title = title
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', description)
-    document
-      .querySelector('meta[property="og:title"]')
-      ?.setAttribute('content', title)
-    document
-      .querySelector('meta[property="og:description"]')
-      ?.setAttribute('content', description)
-    document
-      .querySelector('link[rel="canonical"]')
-      ?.setAttribute('href', canonical)
-    document
-      .querySelector('meta[property="og:url"]')
-      ?.setAttribute('content', canonical)
-  }, [copy.metadata, locale, page])
-
-  return null
+  const [title, description] = copy.metadata[page]
+  return (
+    <PageMetadata
+      title={title}
+      description={description}
+      locale={locale}
+      page={page}
+    />
+  )
 }
 
 export function ProfilePage() {
   return (
     <>
-      <PageMetadata page="profile" />
+      <LocalizedMetadata page="profile" />
       <HeroSection />
       <SkillsPreviewSection />
       <EducationSection />
@@ -54,7 +41,7 @@ export function ProfilePage() {
 export function SkillsPage() {
   return (
     <>
-      <PageMetadata page="skills" />
+      <LocalizedMetadata page="skills" />
       <SkillsSection />
     </>
   )
@@ -63,7 +50,7 @@ export function SkillsPage() {
 export function ProjectsPage() {
   return (
     <>
-      <PageMetadata page="projects" />
+      <LocalizedMetadata page="projects" />
       <ProjectsSection />
     </>
   )
@@ -83,28 +70,10 @@ function ProjectDetailMetadata({
   const location = useLocation()
 
   useEffect(() => {
-    const pageTitle = `${title} | Portfolio Léo Torres`
     const canonical = `https://leo-torres.dev${location.pathname}`
     const technologyList = technologies
       .split('|')
       .filter((technology) => technology.length > 0)
-    document.title = pageTitle
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', description)
-    document
-      .querySelector('meta[property="og:title"]')
-      ?.setAttribute('content', pageTitle)
-    document
-      .querySelector('meta[property="og:description"]')
-      ?.setAttribute('content', description)
-    document
-      .querySelector('link[rel="canonical"]')
-      ?.setAttribute('href', canonical)
-    document
-      .querySelector('meta[property="og:url"]')
-      ?.setAttribute('content', canonical)
-
     const structuredData = document.createElement('script')
     structuredData.type = 'application/ld+json'
     structuredData.dataset.projectMetadata = 'true'
@@ -127,23 +96,33 @@ function ProjectDetailMetadata({
 }
 
 export function ProjectDetailPage() {
-  const { copy } = useTranslation()
+  const { locale, copy } = useTranslation()
   const location = useLocation()
   const slug = location.pathname.split('/').filter(Boolean).at(-1)
   const project = copy.projects.entries.find((entry) => entry.slug === slug)
 
   return (
     <>
-      <ProjectDetailMetadata
-        title={project?.title ?? copy.projects.labels.unknown}
+      <PageMetadata
+        title={`${project?.title ?? copy.projects.labels.unknown} | Portfolio Léo Torres`}
         description={project?.text ?? copy.projects.labels.unknown}
-        technologies={
-          project
-            ? [...new Set([...project.languages, ...project.stack])].join('|')
-            : ''
-        }
-        githubUrl={project?.githubUrl}
+        locale={locale}
+        page="projects"
+        slug={slug}
+        noindex={!project}
       />
+      {project && (
+        <ProjectDetailMetadata
+          title={project?.title ?? copy.projects.labels.unknown}
+          description={project?.text ?? copy.projects.labels.unknown}
+          technologies={
+            project
+              ? [...new Set([...project.languages, ...project.stack])].join('|')
+              : ''
+          }
+          githubUrl={project.githubUrl}
+        />
+      )}
       <ProjectDetailSection />
     </>
   )
@@ -152,7 +131,7 @@ export function ProjectDetailPage() {
 export function ExperiencePage() {
   return (
     <>
-      <PageMetadata page="experience" />
+      <LocalizedMetadata page="experience" />
       <ExperienceSection />
     </>
   )
@@ -161,7 +140,7 @@ export function ExperiencePage() {
 export function ContactPage() {
   return (
     <>
-      <PageMetadata page="contact" />
+      <LocalizedMetadata page="contact" />
       <ContactSection />
     </>
   )
@@ -170,8 +149,17 @@ export function ContactPage() {
 export function LegalPage() {
   return (
     <>
-      <PageMetadata page="legal" />
+      <LocalizedMetadata page="legal" />
       <LegalSection />
+    </>
+  )
+}
+
+export function NoticePage() {
+  return (
+    <>
+      <LocalizedMetadata page="notice" />
+      <LegalSection notice />
     </>
   )
 }

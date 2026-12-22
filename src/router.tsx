@@ -11,6 +11,7 @@ import {
   ContactPage,
   ExperiencePage,
   LegalPage,
+  NoticePage,
   ProjectDetailPage,
   ProjectsPage,
   ProfilePage,
@@ -133,6 +134,17 @@ const englishLegalRoute = createRoute({
   component: LegalPage,
 })
 
+const frenchNoticeRoute = createRoute({
+  getParentRoute: () => frenchRoute,
+  path: 'mentions-legales',
+  component: NoticePage,
+})
+const englishNoticeRoute = createRoute({
+  getParentRoute: () => englishRoute,
+  path: 'legal-notice',
+  component: NoticePage,
+})
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   frenchRoute.addChildren([
@@ -144,6 +156,7 @@ const routeTree = rootRoute.addChildren([
     frenchExperienceRoute,
     frenchContactRoute,
     frenchLegalRoute,
+    frenchNoticeRoute,
   ]),
   englishRoute.addChildren([
     englishIndexRoute,
@@ -154,6 +167,7 @@ const routeTree = rootRoute.addChildren([
     englishExperienceRoute,
     englishContactRoute,
     englishLegalRoute,
+    englishNoticeRoute,
   ]),
 ])
 

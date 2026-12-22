@@ -1,33 +1,50 @@
 # Portfolio Léo Torres
 
-Portfolio professionnel public de Léo Torres, étudiant à Polytech Montpellier
-en développement informatique et exploitation opérationnelle, orienté DevOps,
-infrastructure, cloud et automatisation. Le profil présente une approche
-éditoriale et personnelle, centrée sur des systèmes fiables, compréhensibles et
-maintenables. La page profil inclut aussi ses centres d’intérêt : astrophysique,
-espace, aéronautique, sport, cinéma et jeux vidéo, ainsi qu’un aperçu de ses
-compétences avant son parcours académique. La page d’expérience professionnelle
-présente son parcours en entreprise : développement back-end Java et Spring
-Boot chez Crédit Agricole Technologies et Services, ainsi qu’une expérience
-d’administration réseau et systèmes chez Discomp Électronique. Chez CA-TS,
-Léo Torres a travaillé dans les squads Identification & Authentification
-(septembre 2024 à septembre 2025), puis Accès fiabilisé des partenaires
-(depuis octobre 2025).
+Léo Torres étudie à Polytech Montpellier en développement informatique et exploitation opérationnelle. Son portfolio présente ses projets, ses compétences, sa formation et ses expériences en développement back-end Java et Spring Boot ainsi qu’en administration système et réseaux.
 
-Pages canoniques publiques :
-- /fr-fr/profil, /fr-fr/competences, /fr-fr/projets, /fr-fr/experience-professionnelle et /fr-fr/contact
-- /en-us/profile, /en-us/skills, /en-us/projects, /en-us/professional-experience et /en-us/contact
-- /fr-fr/confidentialite et /en-us/privacy
-- Fiches projet en français : /fr-fr/projets/pixie, /fr-fr/projets/let-note, /fr-fr/projets/do-royal, /fr-fr/projets/rust-service-template, /fr-fr/projets/portfolio-leo-torres, /fr-fr/projets/docs-lemontage, /fr-fr/projets/hub-lemontage, /fr-fr/projets/lemontage, /fr-fr/projets/la-confrerie-du-manchot, /fr-fr/projets/barenetes, /fr-fr/projets/forum-angular, /fr-fr/projets/omni, /fr-fr/projets/do-cument et /fr-fr/projets/heart-disease-analysis.
-- Project pages in English: /en-us/projects/pixie, /en-us/projects/let-note, /en-us/projects/do-royal, /en-us/projects/rust-service-template, /en-us/projects/portfolio-leo-torres, /en-us/projects/docs-lemontage, /en-us/projects/hub-lemontage, /en-us/projects/lemontage, /en-us/projects/la-confrerie-du-manchot, /en-us/projects/barenetes, /en-us/projects/forum-angular, /en-us/projects/omni, /en-us/projects/do-cument and /en-us/projects/heart-disease-analysis.
+## Pages publiques
 
-Les visuels, dont le portrait, sont décoratifs : les informations importantes
-sont également présentes dans le contenu HTML.
+- [FR : profil](https://leo-torres.dev/fr-fr/profil)
+- [EN: profile](https://leo-torres.dev/en-us/profile)
+- [FR : competences](https://leo-torres.dev/fr-fr/competences)
+- [EN: skills](https://leo-torres.dev/en-us/skills)
+- [FR : projets](https://leo-torres.dev/fr-fr/projets)
+- [EN: projects](https://leo-torres.dev/en-us/projects)
+- [FR : experience-professionnelle](https://leo-torres.dev/fr-fr/experience-professionnelle)
+- [EN: professional-experience](https://leo-torres.dev/en-us/professional-experience)
+- [FR : contact](https://leo-torres.dev/fr-fr/contact)
+- [EN: contact](https://leo-torres.dev/en-us/contact)
+- [FR : confidentialite](https://leo-torres.dev/fr-fr/confidentialite)
+- [EN: privacy](https://leo-torres.dev/en-us/privacy)
+- [FR : mentions-legales](https://leo-torres.dev/fr-fr/mentions-legales)
+- [EN: legal-notice](https://leo-torres.dev/en-us/legal-notice)
+- [FR : projets/pixie](https://leo-torres.dev/fr-fr/projets/pixie)
+- [EN: projects/pixie](https://leo-torres.dev/en-us/projects/pixie)
+- [FR : projets/let-note](https://leo-torres.dev/fr-fr/projets/let-note)
+- [EN: projects/let-note](https://leo-torres.dev/en-us/projects/let-note)
+- [FR : projets/do-royal](https://leo-torres.dev/fr-fr/projets/do-royal)
+- [EN: projects/do-royal](https://leo-torres.dev/en-us/projects/do-royal)
+- [FR : projets/rust-service-template](https://leo-torres.dev/fr-fr/projets/rust-service-template)
+- [EN: projects/rust-service-template](https://leo-torres.dev/en-us/projects/rust-service-template)
+- [FR : projets/portfolio-leo-torres](https://leo-torres.dev/fr-fr/projets/portfolio-leo-torres)
+- [EN: projects/portfolio-leo-torres](https://leo-torres.dev/en-us/projects/portfolio-leo-torres)
+- [FR : projets/docs-lemontage](https://leo-torres.dev/fr-fr/projets/docs-lemontage)
+- [EN: projects/docs-lemontage](https://leo-torres.dev/en-us/projects/docs-lemontage)
+- [FR : projets/hub-lemontage](https://leo-torres.dev/fr-fr/projets/hub-lemontage)
+- [EN: projects/hub-lemontage](https://leo-torres.dev/en-us/projects/hub-lemontage)
+- [FR : projets/lemontage](https://leo-torres.dev/fr-fr/projets/lemontage)
+- [EN: projects/lemontage](https://leo-torres.dev/en-us/projects/lemontage)
+- [FR : projets/la-confrerie-du-manchot](https://leo-torres.dev/fr-fr/projets/la-confrerie-du-manchot)
+- [EN: projects/la-confrerie-du-manchot](https://leo-torres.dev/en-us/projects/la-confrerie-du-manchot)
+- [FR : projets/barenetes](https://leo-torres.dev/fr-fr/projets/barenetes)
+- [EN: projects/barenetes](https://leo-torres.dev/en-us/projects/barenetes)
+- [FR : projets/forum-angular](https://leo-torres.dev/fr-fr/projets/forum-angular)
+- [EN: projects/forum-angular](https://leo-torres.dev/en-us/projects/forum-angular)
+- [FR : projets/omni](https://leo-torres.dev/fr-fr/projets/omni)
+- [EN: projects/omni](https://leo-torres.dev/en-us/projects/omni)
+- [FR : projets/do-cument](https://leo-torres.dev/fr-fr/projets/do-cument)
+- [EN: projects/do-cument](https://leo-torres.dev/en-us/projects/do-cument)
+- [FR : projets/heart-disease-analysis](https://leo-torres.dev/fr-fr/projets/heart-disease-analysis)
+- [EN: projects/heart-disease-analysis](https://leo-torres.dev/en-us/projects/heart-disease-analysis)
 
-Les fiches projet présentent une courte description, les technologies connues,
-un schéma de fonctionnement simplifié et les liens publics disponibles.
-
-Slugs des fiches projet : pixie, let-note, do-royal, rust-service-template,
-portfolio-leo-torres, docs-lemontage, hub-lemontage, lemontage,
-la-confrerie-du-manchot, barenetes, forum-angular, omni, do-cument et
-heart-disease-analysis.
+Les fiches projet donnent une description, les technologies connues, un schéma simplifié et les liens publics disponibles. Les informations essentielles sont présentes en HTML.

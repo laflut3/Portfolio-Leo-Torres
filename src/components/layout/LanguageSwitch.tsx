@@ -10,6 +10,11 @@ import {
 import { type Locale, pathFor, type PageKey, useTranslation } from '@/i18n'
 
 function pageForPath(pathname: string): PageKey {
+  if (
+    pathname.endsWith('/legal-notice') ||
+    pathname.endsWith('/mentions-legales')
+  )
+    return 'notice'
   if (pathname.endsWith('/privacy') || pathname.endsWith('/confidentialite'))
     return 'legal'
   if (pathname.endsWith('/skills') || pathname.endsWith('/competences'))
@@ -48,7 +53,7 @@ export function LanguageSwitch({ locale }: { locale: Locale }) {
         <button
           type="button"
           className="theme-trigger"
-          aria-label={copy.language.label}
+          aria-label={`${copy.language.label} ${locale === 'fr-fr' ? 'FR' : 'EN'}`}
         >
           <Languages className="size-3.5" aria-hidden="true" />
           <span>{locale === 'fr-fr' ? 'FR' : 'EN'}</span>

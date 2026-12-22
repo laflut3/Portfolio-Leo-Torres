@@ -1,10 +1,10 @@
 import { ArrowUpRight, ExternalLink, ShieldCheck } from 'lucide-react'
 import { useTranslation } from '@/i18n'
 
-export function LegalSection() {
+export function LegalSection({ notice = false }: { notice?: boolean }) {
   const { copy } = useTranslation()
   const legal = copy.legal
-  const sections = [
+  const allSections = [
     {
       title: legal.publisherTitle,
       content: (
@@ -75,24 +75,22 @@ export function LegalSection() {
     },
   ]
 
+  const sections = notice ? allSections.slice(0, 2) : allSections.slice(2)
+
   return (
-    <section
-      className="mt-20 max-w-4xl pb-8 max-md:mt-12"
-      aria-labelledby="legal-title"
-    >
+    <section className="mt-16 pb-8 max-md:mt-10" aria-labelledby="legal-title">
       <header className="mb-9 border-b border-[var(--portfolio-line)] pb-8">
-        <p className="mb-4 flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[var(--portfolio-accent)] uppercase">
-          <ShieldCheck className="size-4" aria-hidden="true" />
+        <p className="mb-3 text-sm text-[var(--portfolio-text-soft)]">
           {legal.kicker}
         </p>
         <h1
           id="legal-title"
-          className="m-0 max-w-3xl text-[clamp(2.5rem,6vw,5rem)] leading-[0.94] font-semibold tracking-[-0.07em] text-foreground"
+          className="m-0 max-w-3xl text-[clamp(2rem,4vw,3.5rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-foreground"
         >
-          {legal.title}
+          {notice ? legal.noticeTitle : legal.title}
         </h1>
         <p className="mt-5 mb-0 max-w-2xl text-base leading-7 text-[var(--portfolio-text-soft)]">
-          {legal.intro}
+          {notice ? legal.noticeIntro : legal.intro}
         </p>
       </header>
 
@@ -100,11 +98,8 @@ export function LegalSection() {
         {sections.map((section, index) => (
           <li
             key={section.title}
-            className="grid grid-cols-[3rem_minmax(0,1fr)] gap-5 border-b border-[var(--portfolio-line)] py-7 max-md:grid-cols-[2rem_minmax(0,1fr)] max-md:gap-3"
+            className="border-b border-[var(--portfolio-line)] py-6"
           >
-            <span className="pt-1 font-mono text-sm tabular-nums text-[var(--portfolio-accent)]">
-              {String(index + 1).padStart(2, '0')}
-            </span>
             <section aria-labelledby={`legal-section-${index}`}>
               <h2
                 id={`legal-section-${index}`}

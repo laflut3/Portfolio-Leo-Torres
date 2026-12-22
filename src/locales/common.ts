@@ -17,12 +17,12 @@ export const common = {
       experience: 'Expérience',
       contact: 'Contact',
       legal: 'Confidentialité',
+      notice: 'Mentions légales',
       menu: 'Ouvrir la navigation',
       closeMenu: 'Fermer la navigation',
     },
     footer: {
-      description:
-        'Portfolio personnel de Léo Torres, ingénieur en informatique et DevOps.',
+      description: 'Le parcours, les projets et les compétences de Léo Torres.',
       navigation: 'Navigation',
       connect: 'Me retrouver',
       stack: 'Stack',
@@ -53,12 +53,12 @@ export const common = {
       experience: 'Experience',
       contact: 'Contact',
       legal: 'Privacy',
+      notice: 'Legal notice',
       menu: 'Open navigation',
       closeMenu: 'Close navigation',
     },
     footer: {
-      description:
-        'Leo Torres’s personal portfolio for software development and DevOps.',
+      description: 'Leo Torres’s background, projects and technical skills.',
       navigation: 'Navigation',
       connect: 'Find me online',
       stack: 'Stack',

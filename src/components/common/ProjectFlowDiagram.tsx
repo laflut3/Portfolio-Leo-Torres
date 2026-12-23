@@ -55,12 +55,11 @@ export function ProjectFlowDiagram({
   diagram,
 }: ProjectFlowDiagramProps) {
   const graphId = `project-graph-${id}`
-  const width = Math.max(960, diagram.groups.length * 204 + 64)
+  const width = Math.max(1120, diagram.groups.length * 204 + 64)
   const top = 72
   const rowStep = 148
   const nodeHeight = 104
   const maxRows = Math.max(...diagram.groups.map((group) => group.nodes.length))
-  const height = top + Math.max(maxRows, 1) * rowStep + 28
   const sidePadding = 54
   const nodeWidth = Math.min(
     184,
@@ -82,7 +81,43 @@ export function ProjectFlowDiagram({
       y: top + nodeIndex * rowStep + nodeHeight / 2,
     })),
   )
+  const graphEdges = diagram.edges.flatMap((edge, index) => {
+    const from = nodes.find((node) => node.id === edge.from)
+    const to = nodes.find((node) => node.id === edge.to)
+    if (!from || !to) return []
+
+    const groupDistance = to.groupIndex - from.groupIndex
+    const nodeDistance = to.nodeIndex - from.nodeIndex
+    const needsOuterRoute =
+      Math.abs(groupDistance) > 1 ||
+      groupDistance < 0 ||
+      (groupDistance === 0 && nodeDistance !== 1)
+
+    return [{ edge, index, from, to, needsOuterRoute }]
+  })
+  const outerRouteIndexes = new Map(
+    graphEdges
+      .filter((route) => route.needsOuterRoute)
+      .map((route, laneIndex) => [route.index, laneIndex]),
+  )
+  const height =
+    top + Math.max(maxRows, 1) * rowStep + 28 + outerRouteIndexes.size * 28
   const nodesById = new Map(nodes.map((node) => [node.id, node]))
+  const portOffset = (
+    nodeId: string,
+    edgeIndex: number,
+    endpoint: 'from' | 'to',
+  ) => {
+    const connectedEdges = graphEdges.filter(
+      (route) => route[endpoint].id === nodeId,
+    )
+    const position = connectedEdges.findIndex(
+      (route) => route.index === edgeIndex,
+    )
+    if (position < 0) return 0
+    const offset = (position - (connectedEdges.length - 1) / 2) * 12
+    return Math.max(-36, Math.min(36, offset))
+  }
   const titleId = `${graphId}-title`
   const descriptionId = `${graphId}-description`
 
@@ -102,141 +137,182 @@ export function ProjectFlowDiagram({
         </span>
       </figcaption>
 
-      <svg
-        className="project-graph__svg hidden w-full overflow-visible md:block"
-        viewBox={`0 0 ${width} ${height}`}
-        role="img"
-        aria-labelledby={`${titleId} ${descriptionId}`}
+      <div
+        aria-label={title}
+        className="project-graph__canvas hidden overflow-x-auto xl:block"
+        role="region"
+        tabIndex={0}
       >
-        <title id={titleId}>{title}</title>
-        <desc id={descriptionId}>{diagram.summary}</desc>
-        <defs>
-          <marker
-            id={`${graphId}-arrow`}
-            markerWidth="8"
-            markerHeight="8"
-            refX="6"
-            refY="4"
-            orient="auto"
-            markerUnits="strokeWidth"
-          >
-            <path d="M 0 0 L 8 4 L 0 8 z" fill="var(--portfolio-accent)" />
-          </marker>
-        </defs>
-
-        {diagram.groups.map((group, groupIndex) => {
-          const x =
-            diagram.groups.length > 1
-              ? sidePadding + nodeWidth / 2 + groupIndex * groupStep
-              : width / 2
-          return (
-            <text
-              key={group.id}
-              x={x}
-              y="28"
-              textAnchor="middle"
-              className="project-graph__group"
+        <svg
+          className="project-graph__svg mx-auto block max-w-none overflow-visible"
+          height={height}
+          viewBox={`0 0 ${width} ${height}`}
+          width={width}
+          role="img"
+          aria-labelledby={`${titleId} ${descriptionId}`}
+        >
+          <title id={titleId}>{title}</title>
+          <desc id={descriptionId}>{diagram.summary}</desc>
+          <defs>
+            <marker
+              id={`${graphId}-arrow`}
+              markerWidth="8"
+              markerHeight="8"
+              refX="6"
+              refY="4"
+              orient="auto"
+              markerUnits="strokeWidth"
             >
-              {group.title}
-            </text>
-          )
-        })}
+              <path d="M 0 0 L 8 4 L 0 8 z" fill="var(--portfolio-accent)" />
+            </marker>
+          </defs>
 
-        {diagram.edges.map((edge, index) => {
-          const from = nodesById.get(edge.from)
-          const to = nodesById.get(edge.to)
-          if (!from || !to) return null
+          {diagram.groups.map((group, groupIndex) => {
+            const x =
+              diagram.groups.length > 1
+                ? sidePadding + nodeWidth / 2 + groupIndex * groupStep
+                : width / 2
+            return (
+              <text
+                key={group.id}
+                x={x}
+                y="28"
+                textAnchor="middle"
+                className="project-graph__group"
+              >
+                {group.title}
+              </text>
+            )
+          })}
 
-          const sameGroup = from.groupIndex === to.groupIndex
-          const direction = Math.sign(to.x - from.x)
-          const verticalDirection = Math.sign(to.y - from.y)
-          const startX = sameGroup
-            ? from.x
-            : from.x + direction * (nodeWidth / 2 + 5)
-          const endX = sameGroup ? to.x : to.x - direction * (nodeWidth / 2 + 7)
-          const startY = sameGroup
-            ? from.y + verticalDirection * (nodeHeight / 2 + 5)
-            : from.y
-          const endY = sameGroup
-            ? to.y - verticalDirection * (nodeHeight / 2 + 7)
-            : to.y
-          if (sameGroup && verticalDirection === 0) return null
-          const distance = endX - startX
-          return (
-            <g key={`${edge.from}-${edge.to}-${index}`}>
-              <path
-                d={
-                  sameGroup
-                    ? `M ${startX} ${startY} C ${startX} ${startY + verticalDirection * 10}, ${endX} ${endY - verticalDirection * 10}, ${endX} ${endY}`
-                    : `M ${startX} ${startY} C ${startX + distance * 0.45} ${startY}, ${endX - distance * 0.45} ${endY}, ${endX} ${endY}`
-                }
-                fill="none"
-                stroke="var(--portfolio-accent)"
-                strokeOpacity="0.72"
-                strokeWidth="1.5"
-                markerEnd={`url(#${graphId}-arrow)`}
+          {graphEdges.map(({ edge, index, from, to, needsOuterRoute }) => {
+            const sameGroup = from.groupIndex === to.groupIndex
+            const direction = Math.sign(to.x - from.x)
+            const startOffset = portOffset(from.id, index, 'from')
+            const endOffset = portOffset(to.id, index, 'to')
+            const laneIndex = outerRouteIndexes.get(index)
+            const laneY =
+              top + Math.max(maxRows, 1) * rowStep + 14 + (laneIndex ?? 0) * 28
+            let path: string
+            let badgeX: number
+            let badgeY: number
+
+            if (needsOuterRoute) {
+              const outerDirection = direction || 1
+              const startX = from.x + outerDirection * (nodeWidth / 2 + 5)
+              const endX = to.x - outerDirection * (nodeWidth / 2 + 7)
+              const startGutter = startX + outerDirection * 9
+              const endGutter = endX - outerDirection * 9
+              const startY = from.y + startOffset
+              const endY = to.y + endOffset
+              path = `M ${startX} ${startY} H ${startGutter} V ${laneY} H ${endGutter} V ${endY} H ${endX}`
+              badgeX = (startGutter + endGutter) / 2
+              badgeY = laneY
+            } else if (sameGroup) {
+              const startY = from.y + nodeHeight / 2 + 5
+              const endY = to.y - nodeHeight / 2 - 7
+              path = `M ${from.x} ${startY} V ${endY}`
+              badgeX = from.x + nodeWidth / 2 + 10
+              badgeY = (startY + endY) / 2
+            } else {
+              const startX = from.x + direction * (nodeWidth / 2 + 5)
+              const endX = to.x - direction * (nodeWidth / 2 + 7)
+              const startY = from.y + startOffset
+              const endY = to.y + endOffset
+              const gutterX = (startX + endX) / 2
+              path = `M ${startX} ${startY} H ${gutterX} V ${endY} H ${endX}`
+              badgeX = gutterX
+              badgeY = startY === endY ? startY - 12 : (startY + endY) / 2
+            }
+
+            return (
+              <g key={`${edge.from}-${edge.to}-${index}`}>
+                <path
+                  d={path}
+                  fill="none"
+                  stroke="var(--portfolio-accent)"
+                  strokeOpacity="0.72"
+                  strokeWidth="1.5"
+                  markerEnd={`url(#${graphId}-arrow)`}
+                />
+                <circle
+                  cx={badgeX}
+                  cy={badgeY}
+                  r="9"
+                  fill="var(--portfolio-panel-strong)"
+                  stroke="var(--portfolio-accent)"
+                  strokeWidth="1"
+                />
+                <text
+                  x={badgeX}
+                  y={badgeY + 3}
+                  textAnchor="middle"
+                  className="project-graph__edge-number"
+                >
+                  {index + 1}
+                </text>
+              </g>
+            )
+          })}
+
+          {nodes.map((node) => (
+            <g key={node.id}>
+              <rect
+                x={node.x - nodeWidth / 2}
+                y={node.y - nodeHeight / 2}
+                width={nodeWidth}
+                height={nodeHeight}
+                rx="3"
+                fill="var(--portfolio-panel)"
+                stroke="var(--portfolio-line)"
+                strokeWidth="1.2"
               />
+              <text
+                x={node.x}
+                y={node.y - 22}
+                textAnchor="middle"
+                className="project-graph__node-title"
+              >
+                {wrapLabel(
+                  node.title,
+                  Math.max(10, Math.floor(nodeWidth / 8)),
+                ).map((line, index) => (
+                  <tspan
+                    key={`${node.id}-title-${index}`}
+                    x={node.x}
+                    dy={index ? 16 : 0}
+                  >
+                    {line}
+                  </tspan>
+                ))}
+              </text>
+              <text
+                x={node.x}
+                y={node.y + 13}
+                textAnchor="middle"
+                className="project-graph__node-detail"
+              >
+                {wrapLabel(
+                  node.detail,
+                  Math.max(12, Math.floor(nodeWidth / 7)),
+                ).map((line, index) => (
+                  <tspan
+                    key={`${node.id}-detail-${index}`}
+                    x={node.x}
+                    dy={index ? 14 : 0}
+                  >
+                    {line}
+                  </tspan>
+                ))}
+              </text>
             </g>
-          )
-        })}
-
-        {nodes.map((node) => (
-          <g key={node.id}>
-            <rect
-              x={node.x - nodeWidth / 2}
-              y={node.y - nodeHeight / 2}
-              width={nodeWidth}
-              height={nodeHeight}
-              rx="3"
-              fill="var(--portfolio-panel)"
-              stroke="var(--portfolio-line)"
-              strokeWidth="1.2"
-            />
-            <text
-              x={node.x}
-              y={node.y - 22}
-              textAnchor="middle"
-              className="project-graph__node-title"
-            >
-              {wrapLabel(
-                node.title,
-                Math.max(10, Math.floor(nodeWidth / 8)),
-              ).map((line, index) => (
-                <tspan
-                  key={`${node.id}-title-${index}`}
-                  x={node.x}
-                  dy={index ? 16 : 0}
-                >
-                  {line}
-                </tspan>
-              ))}
-            </text>
-            <text
-              x={node.x}
-              y={node.y + 13}
-              textAnchor="middle"
-              className="project-graph__node-detail"
-            >
-              {wrapLabel(
-                node.detail,
-                Math.max(12, Math.floor(nodeWidth / 7)),
-              ).map((line, index) => (
-                <tspan
-                  key={`${node.id}-detail-${index}`}
-                  x={node.x}
-                  dy={index ? 14 : 0}
-                >
-                  {line}
-                </tspan>
-              ))}
-            </text>
-          </g>
-        ))}
-      </svg>
+          ))}
+        </svg>
+      </div>
 
       <section
         aria-labelledby={`${graphId}-desktop-relations`}
-        className="mt-5 hidden border-t border-[var(--portfolio-line)] pt-4 md:block"
+        className="mt-5 hidden border-t border-[var(--portfolio-line)] pt-4 xl:block"
       >
         <h3
           id={`${graphId}-desktop-relations`}
@@ -251,6 +327,9 @@ export function ProjectFlowDiagram({
             if (!from || !to) return null
             return (
               <li key={`${edge.from}-${edge.to}-${index}`}>
+                <span className="mr-2 font-semibold text-[var(--portfolio-accent)]">
+                  {index + 1}.
+                </span>
                 <span className="font-medium text-foreground">
                   {from.title}
                 </span>{' '}
@@ -262,7 +341,7 @@ export function ProjectFlowDiagram({
         </ol>
       </section>
 
-      <div className="project-graph__mobile grid gap-5 md:hidden">
+      <div className="project-graph__mobile grid gap-5 xl:hidden">
         {diagram.groups.map((group) => (
           <section key={group.id} aria-labelledby={`${graphId}-${group.id}`}>
             <h3
@@ -305,6 +384,9 @@ export function ProjectFlowDiagram({
                   key={`${edge.from}-${edge.to}-${index}`}
                   className="text-sm leading-6 text-[var(--portfolio-text-soft)]"
                 >
+                  <span className="mr-2 font-semibold text-[var(--portfolio-accent)]">
+                    {index + 1}.
+                  </span>
                   <span className="font-medium text-foreground">
                     {from.title}
                   </span>{' '}
@@ -318,19 +400,6 @@ export function ProjectFlowDiagram({
           </ul>
         </section>
       </div>
-
-      <ol className="sr-only">
-        {diagram.edges.map((edge, index) => {
-          const from = nodesById.get(edge.from)
-          const to = nodesById.get(edge.to)
-          if (!from || !to) return null
-          return (
-            <li key={`${edge.from}-${edge.to}-${index}`}>
-              {from.title}: {edge.label} {to.title}.
-            </li>
-          )
-        })}
-      </ol>
     </figure>
   )
 }

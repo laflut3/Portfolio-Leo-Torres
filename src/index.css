@@ -62,8 +62,12 @@
 body {
   min-width: 320px;
   margin: 0;
-  background: var(--background);
+  background: var(--portfolio-bg-a);
   color: var(--foreground);
+}
+
+.portfolio-scroll-wrapper {
+  background: var(--portfolio-bg-a);
 }
 
 html.theme-ready,
@@ -397,9 +401,10 @@ html.theme-ready [class*='border-'] {
   font-size: 12px;
 }
 
-.project-graph__edge-label {
+.project-graph__edge-number {
   fill: var(--portfolio-text-soft);
-  font-size: 11px;
+  font-size: 8px;
+  font-weight: 600;
 }
 
 @media (hover: hover) {

@@ -320,7 +320,7 @@ export function ProjectFlowDiagram({
         >
           {caption}
         </h3>
-        <ol className="m-0 mt-3 grid list-decimal gap-x-8 gap-y-1 pl-5 text-sm leading-6 text-[var(--portfolio-text-soft)] md:grid-cols-2">
+        <ol className="m-0 mt-3 grid list-none gap-x-8 gap-y-1 p-0 text-sm leading-6 text-[var(--portfolio-text-soft)] md:grid-cols-2">
           {diagram.edges.map((edge, index) => {
             const from = nodesById.get(edge.from)
             const to = nodesById.get(edge.to)

@@ -75,14 +75,6 @@ export function ProjectDetailSection() {
               {project.details}
             </p>
           </section>
-
-          <div className="mt-10">
-            <ProjectFlowDiagram
-              title={copy.projects.labels.diagram}
-              caption={copy.projects.labels.diagramCaption}
-              steps={project.diagram}
-            />
-          </div>
         </div>
 
         <aside className="border-l border-[var(--portfolio-line)] pl-6 max-md:border-l-0 max-md:border-t max-md:pl-0 max-md:pt-6">
@@ -142,6 +134,13 @@ export function ProjectDetailSection() {
           </section>
         </aside>
       </div>
+
+      <ProjectFlowDiagram
+        id={project.slug}
+        title={copy.projects.labels.diagram}
+        caption={copy.projects.labels.diagramCaption}
+        diagram={project.diagram}
+      />
 
       <nav
         className="grid grid-cols-2 border-y border-[var(--portfolio-line)] max-sm:grid-cols-1"

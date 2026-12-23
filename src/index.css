@@ -380,6 +380,28 @@ html.theme-ready [class*='border-'] {
     padding-left 300ms ease;
 }
 
+.project-graph__group {
+  fill: var(--portfolio-accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.project-graph__node-title {
+  fill: var(--foreground);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.project-graph__node-detail {
+  fill: var(--portfolio-text-soft);
+  font-size: 12px;
+}
+
+.project-graph__edge-label {
+  fill: var(--portfolio-text-soft);
+  font-size: 11px;
+}
+
 @media (hover: hover) {
   .skill-card:hover,
   .education-card:hover,

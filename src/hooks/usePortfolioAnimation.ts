@@ -1,18 +1,34 @@
 import { type RefObject, useLayoutEffect } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 export function usePortfolioAnimation(
   pageRef: RefObject<HTMLDivElement | null>,
   enabled = true,
   path = '',
+  reducedMotion = false,
 ) {
   useLayoutEffect(() => {
     if (!pageRef.current || !enabled) return
 
-    let observer: IntersectionObserver | undefined
+    const progress = document.querySelector<HTMLElement>(
+      '#portfolio-scroll-progress',
+    )
+    const updateProgress = () => {
+      if (!progress) return
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight
+      const ratio = maxScroll > 0 ? window.scrollY / maxScroll : 0
+      progress.style.transform = `scaleX(${Math.max(0, Math.min(1, ratio))})`
+    }
+
+    updateProgress()
+    window.addEventListener('scroll', updateProgress, { passive: true })
 
     const context = gsap.context(() => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (reducedMotion) {
         gsap.set('[data-reveal]', {
           clearProps: 'all',
         })
@@ -21,52 +37,30 @@ export function usePortfolioAnimation(
 
       const revealItems = gsap.utils.toArray<HTMLElement>('[data-reveal]')
 
-      gsap.set(revealItems, {
-        autoAlpha: 0,
-        filter: 'blur(10px)',
-        y: 28,
+      revealItems.forEach((item, index) => {
+        gsap.fromTo(
+          item,
+          { autoAlpha: 0, filter: 'blur(4px)', y: 18 },
+          {
+            autoAlpha: 1,
+            filter: 'blur(0px)',
+            y: 0,
+            duration: 0.68,
+            delay: Math.min(index % 4, 3) * 0.045,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 88%',
+              once: true,
+            },
+          },
+        )
       })
-
-      const reveal = (targets: HTMLElement[]) => {
-        gsap.to(targets, {
-          autoAlpha: 1,
-          filter: 'blur(0px)',
-          y: 0,
-          duration: 0.78,
-          ease: 'power3.out',
-          stagger: 0.07,
-          overwrite: true,
-        })
-      }
-
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          const visibleTargets = entries
-            .filter((entry) => entry.isIntersecting)
-            .map((entry) => entry.target as HTMLElement)
-            .sort(
-              (first, second) =>
-                revealItems.indexOf(first) - revealItems.indexOf(second),
-            )
-
-          if (visibleTargets.length === 0) return
-
-          reveal(visibleTargets)
-          visibleTargets.forEach((target) => revealObserver.unobserve(target))
-        },
-        {
-          rootMargin: '0px 0px -12% 0px',
-          threshold: 0.16,
-        },
-      )
-
-      observer = revealObserver
-      revealItems.forEach((item) => revealObserver.observe(item))
     }, pageRef)
 
     return () => {
-      observer?.disconnect()
+      window.removeEventListener('scroll', updateProgress)
       context.revert()
     }
-  }, [pageRef, enabled, path])
+  }, [pageRef, enabled, path, reducedMotion])
 }

@@ -13,8 +13,8 @@ export const projects = {
       labels: {
         technologies: 'Technologies',
         overview: 'À propos',
-        diagram: 'Fonctionnement',
-        diagramCaption: 'Vue simplifiée',
+        diagram: 'Architecture et flux',
+        diagramCaption: 'Relations entre composants',
         links: 'Liens',
         back: 'Tous les projets',
         previous: 'Projet précédent',
@@ -39,10 +39,58 @@ export const projects = {
           categories: ['Logiciel système', 'Backend', 'Infrastructure web'],
           languages: ['Rust'],
           githubUrl: 'https://github.com/laflut3/Pixie',
-          text: 'Serveur HTTP statique écrit en Rust.',
+          text: 'Serveur statique Rust qui choisit le site à servir selon l’en-tête HTTP Host.',
           details:
-            'Un serveur léger qui distribue des fichiers statiques et peut être lancé dans un conteneur Docker.',
-          diagram: ['Client HTTP', 'Serveur statique Pixie', 'Fichiers servis'],
+            'La requête arrive en HTTP ou HTTPS. Pixie sélectionne la configuration à partir de Host, résout le chemin de façon sûre, puis renvoie le fichier avec son type MIME et le statut HTTP. Le dépôt fournit aussi des formats de paquet et un chart Helm.',
+          diagram: {
+            summary:
+              'Pixie choisit un site par nom d’hôte, vérifie le chemin demandé et renvoie le fichier correspondant.',
+            groups: [
+              {
+                id: 'request',
+                title: 'Requête',
+                nodes: [
+                  {
+                    id: 'client',
+                    title: 'Client HTTP(S)',
+                    detail: 'Host + chemin',
+                  },
+                ],
+              },
+              {
+                id: 'routing',
+                title: 'Routage Pixie',
+                nodes: [
+                  {
+                    id: 'site',
+                    title: 'Site sélectionné',
+                    detail: 'Configuration par Host',
+                  },
+                  {
+                    id: 'path',
+                    title: 'Chemin résolu',
+                    detail: 'Accès vérifié',
+                  },
+                ],
+              },
+              {
+                id: 'response',
+                title: 'Réponse',
+                nodes: [
+                  {
+                    id: 'file',
+                    title: 'Fichier statique',
+                    detail: 'Type MIME + statut HTTP',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'client', to: 'site', label: 'Host' },
+              { from: 'site', to: 'path', label: 'règles du site' },
+              { from: 'path', to: 'file', label: 'lecture' },
+            ],
+          },
           stack: ['Rust', 'HTTP', 'Docker'],
         },
         {
@@ -52,14 +100,70 @@ export const projects = {
           categories: ['Application web', 'Éducation', 'Logiciel'],
           languages: ['TypeScript', 'Rust'],
           githubUrl: 'https://github.com/laflut3/let-note',
-          text: 'Application de suivi universitaire inspirée de Pronote.',
+          text: 'Application universitaire avec interface React, API Rust et PostgreSQL.',
           details:
-            'Le projet associe une interface React avec Vite et un backend Rust, avec une documentation de déploiement local et Kubernetes.',
-          diagram: [
-            'Interface React et Vite',
-            'Backend Rust',
-            'Déploiement local ou Kubernetes',
-          ],
+            'Les espaces étudiant et administration passent par l’API Axum. Elle gère les routes de l’application et lit ou enregistre les données dans PostgreSQL. Les migrations sont exécutées au démarrage; des fichiers Compose et des charts Kubernetes décrivent les déploiements.',
+          diagram: {
+            summary:
+              'L’interface React appelle l’API Axum, qui applique les règles de l’application et échange avec PostgreSQL.',
+            groups: [
+              {
+                id: 'users',
+                title: 'Utilisateurs',
+                nodes: [
+                  {
+                    id: 'student',
+                    title: 'Étudiant',
+                    detail: 'Cours et suivi',
+                  },
+                  {
+                    id: 'admin',
+                    title: 'Administration',
+                    detail: 'Gestion des contenus',
+                  },
+                ],
+              },
+              {
+                id: 'application',
+                title: 'Application',
+                nodes: [
+                  {
+                    id: 'frontend',
+                    title: 'React + Vite',
+                    detail: 'Interface web',
+                  },
+                  {
+                    id: 'api',
+                    title: 'API Axum',
+                    detail: 'Routes métier + auth',
+                  },
+                ],
+              },
+              {
+                id: 'data',
+                title: 'Données',
+                nodes: [
+                  {
+                    id: 'migrations',
+                    title: 'Migrations SQL',
+                    detail: 'Appliquées au démarrage',
+                  },
+                  {
+                    id: 'database',
+                    title: 'PostgreSQL',
+                    detail: 'Données de l’application',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'student', to: 'frontend', label: 'utilise' },
+              { from: 'admin', to: 'frontend', label: 'administre' },
+              { from: 'frontend', to: 'api', label: 'requêtes /api' },
+              { from: 'api', to: 'database', label: 'requêtes SQL' },
+              { from: 'migrations', to: 'database', label: 'structure' },
+            ],
+          },
           stack: ['React', 'Vite', 'Rust', 'Kubernetes'],
         },
         {
@@ -69,15 +173,64 @@ export const projects = {
           categories: ['Jeu vidéo', 'Multijoueur', 'Application web'],
           languages: ['Java', 'JavaScript'],
           githubUrl: 'https://github.com/laflut3/DO_royal',
-          text: 'Jeu de battle royale multijoueur réalisé dans un cadre scolaire.',
+          text: 'Jeu de battle royale multijoueur en Java et JavaScript, réalisé dans un cadre scolaire.',
           details:
-            'Il réunit un backend Java et un frontend JavaScript autour d’une carte, d’une zone de jeu, de personnages et d’un mode spectateur.',
-          diagram: [
-            'Joueur',
-            'Client JavaScript',
-            'Serveur Java',
-            'Partie multijoueur',
-          ],
+            'Le client Phaser envoie les actions au serveur Java par WebSocket sur `/game`. Les services du serveur gèrent les joueurs et les parties, puis diffusent les mises à jour aux clients, y compris au mode spectateur.',
+          diagram: {
+            summary:
+              'Les clients Phaser échangent les actions et l’état de partie avec le serveur Java par WebSocket.',
+            groups: [
+              {
+                id: 'clients',
+                title: 'Clients de jeu',
+                nodes: [
+                  {
+                    id: 'players',
+                    title: 'Joueurs',
+                    detail: 'Déplacements et actions',
+                  },
+                  {
+                    id: 'spectators',
+                    title: 'Spectateurs',
+                    detail: 'Lecture de la partie',
+                  },
+                ],
+              },
+              {
+                id: 'transport',
+                title: 'Connexion',
+                nodes: [
+                  {
+                    id: 'phaser',
+                    title: 'Client Phaser',
+                    detail: 'WebSocket `/game`',
+                  },
+                ],
+              },
+              {
+                id: 'server',
+                title: 'Serveur Java',
+                nodes: [
+                  {
+                    id: 'game',
+                    title: 'GameService',
+                    detail: 'Sessions et état de jeu',
+                  },
+                  {
+                    id: 'broadcast',
+                    title: 'BroadcastService',
+                    detail: 'Mises à jour clients',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'players', to: 'phaser', label: 'actions' },
+              { from: 'spectators', to: 'phaser', label: 'connexion' },
+              { from: 'phaser', to: 'game', label: 'WebSocket' },
+              { from: 'game', to: 'broadcast', label: 'état de partie' },
+            ],
+          },
           stack: ['Java', 'JavaScript'],
         },
         {
@@ -87,15 +240,68 @@ export const projects = {
           categories: ['Outillage développeur', 'Backend', 'DevOps'],
           languages: ['Rust'],
           githubUrl: 'https://github.com/laflut3/Rust-based-project',
-          text: 'Socle reproductible pour démarrer un service Rust.',
+          text: 'Gabarit Rust qui automatise les contrôles, le build Docker et les releases.',
           details:
-            'Le dépôt structure l’intégration continue, la construction de conteneurs, les releases et les contrôles de sécurité d’un service Rust.',
-          diagram: [
-            'Code du service Rust',
-            'CI et contrôles de sécurité',
-            'Image Docker',
-            'Release',
-          ],
+            'Le code applicatif du dépôt affiche encore un message Hello World. Les workflows GitHub Actions exécutent les tests, les contrôles qualité et Trivy, puis peuvent construire une image Docker et préparer une release.',
+          diagram: {
+            summary:
+              'Le gabarit lance les contrôles en CI avant la construction de l’image et la création d’une release.',
+            groups: [
+              {
+                id: 'source',
+                title: 'Dépôt Rust',
+                nodes: [
+                  {
+                    id: 'code',
+                    title: 'Code du service',
+                    detail: 'Point de départ Hello World',
+                  },
+                ],
+              },
+              {
+                id: 'checks',
+                title: 'GitHub Actions',
+                nodes: [
+                  { id: 'tests', title: 'Tests', detail: 'Cargo test' },
+                  {
+                    id: 'quality',
+                    title: 'Qualité',
+                    detail: 'Vérifications du dépôt',
+                  },
+                  {
+                    id: 'security',
+                    title: 'Sécurité',
+                    detail: 'Scan Trivy',
+                  },
+                ],
+              },
+              {
+                id: 'release',
+                title: 'Livraison',
+                nodes: [
+                  {
+                    id: 'image',
+                    title: 'Image Docker',
+                    detail: 'Build du conteneur',
+                  },
+                  {
+                    id: 'tag',
+                    title: 'Release',
+                    detail: 'Version publiée',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'code', to: 'tests', label: 'vérifie' },
+              { from: 'code', to: 'quality', label: 'analyse' },
+              { from: 'code', to: 'security', label: 'inspecte' },
+              { from: 'tests', to: 'image', label: 'tests passés' },
+              { from: 'quality', to: 'image', label: 'contrôles passés' },
+              { from: 'security', to: 'image', label: 'scan terminé' },
+              { from: 'image', to: 'tag', label: 'versionne' },
+            ],
+          },
           stack: ['Rust', 'GitHub Actions', 'CI/CD', 'Docker'],
         },
         {
@@ -105,15 +311,64 @@ export const projects = {
           categories: ['Site web', 'Portfolio', 'Expérience interactive'],
           languages: ['TypeScript'],
           githubUrl: 'https://github.com/laflut3/Portfolio-Leo-Torres',
-          text: 'Portfolio professionnel localisé, conçu comme une expérience éditoriale.',
+          text: 'Portfolio React en français et en anglais, avec des pages de profil, projets et compétences.',
           details:
-            'Il présente le parcours et les projets de Léo Torres avec React, TypeScript, une navigation localisée et une préparation au déploiement.',
-          diagram: [
-            'Visiteur',
-            'Application React et Vite',
-            'Routes localisées',
-            'Pages du portfolio',
-          ],
+            'TanStack Router sélectionne les routes françaises ou anglaises. Les textes viennent des catalogues de langue; les pages partagent le même layout React et mettent à jour leurs métadonnées selon la route.',
+          diagram: {
+            summary:
+              'La route choisit la langue et la page, puis le layout React affiche le contenu et les métadonnées correspondantes.',
+            groups: [
+              {
+                id: 'visitor',
+                title: 'Visiteur',
+                nodes: [
+                  {
+                    id: 'browser',
+                    title: 'Navigateur',
+                    detail: 'URL du portfolio',
+                  },
+                ],
+              },
+              {
+                id: 'routing',
+                title: 'Routage',
+                nodes: [
+                  {
+                    id: 'locale',
+                    title: 'Route FR / EN',
+                    detail: 'TanStack Router',
+                  },
+                  {
+                    id: 'copy',
+                    title: 'Textes localisés',
+                    detail: 'Catalogues de langue',
+                  },
+                ],
+              },
+              {
+                id: 'page',
+                title: 'Page React',
+                nodes: [
+                  {
+                    id: 'content',
+                    title: 'Contenu',
+                    detail: 'Profil, projets, compétences',
+                  },
+                  {
+                    id: 'metadata',
+                    title: 'Métadonnées',
+                    detail: 'Titre et référencement',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'browser', to: 'locale', label: 'URL' },
+              { from: 'locale', to: 'copy', label: 'choisit la langue' },
+              { from: 'copy', to: 'content', label: 'alimente' },
+              { from: 'locale', to: 'metadata', label: 'définit' },
+            ],
+          },
           stack: ['React', 'TypeScript', 'Vite', 'i18n'],
         },
         {
@@ -124,15 +379,54 @@ export const projects = {
           languages: ['TypeScript'],
           githubUrl: 'https://github.com/FleoThing/docs-LeMontage',
           websiteUrl: 'https://docs-lemontage.fleothing.com/',
-          text: 'Site de présentation et de documentation publique de l’écosystème LeMontage.',
+          text: 'Site public qui présente les projets et la documentation de l’écosystème LeMontage.',
           details:
-            'Une application React localisée avec TanStack Router, Tailwind CSS et shadcn, construite dans une image Nginx non-root puis déployée avec Helm sur Kubernetes.',
-          diagram: [
-            'Application React',
-            'Image Nginx non-root',
-            'Chart Helm',
-            'Cluster Kubernetes',
-          ],
+            'Le contenu est rendu par une application React avec TanStack Router. Le build produit une image Nginx configurée pour fonctionner sans compte root; Helm décrit ensuite son déploiement sur Kubernetes.',
+          diagram: {
+            summary:
+              'Le site React est construit dans une image Nginx puis livré sur Kubernetes par Helm.',
+            groups: [
+              {
+                id: 'source',
+                title: 'Site',
+                nodes: [
+                  {
+                    id: 'docs',
+                    title: 'Application React',
+                    detail: 'Documentation localisée',
+                  },
+                ],
+              },
+              {
+                id: 'image',
+                title: 'Conteneur',
+                nodes: [
+                  {
+                    id: 'nginx',
+                    title: 'Image Nginx',
+                    detail: 'Utilisateur non-root',
+                  },
+                ],
+              },
+              {
+                id: 'release',
+                title: 'Déploiement',
+                nodes: [
+                  { id: 'helm', title: 'Chart Helm', detail: 'Configuration' },
+                  {
+                    id: 'kubernetes',
+                    title: 'Kubernetes',
+                    detail: 'Site servi au public',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'docs', to: 'nginx', label: 'build' },
+              { from: 'nginx', to: 'helm', label: 'image' },
+              { from: 'helm', to: 'kubernetes', label: 'déploie' },
+            ],
+          },
           stack: [
             'React',
             'TanStack Router',
@@ -149,15 +443,64 @@ export const projects = {
           categories: ['Application web', 'Collaboration', 'DevOps'],
           languages: ['TypeScript'],
           githubUrl: 'https://github.com/FleoThing/Hub-LeMontage',
-          text: 'Plateforme collaborative full-stack de l’écosystème LeMontage.',
+          text: 'Plateforme web collaborative avec interface React, API Fastify et base PostgreSQL.',
           details:
-            'Monorepo React et Fastify, avec API validée par Zod, persistance PostgreSQL via Kysely, déploiement local Compose et livraison Kubernetes pilotée par Helm et Argo CD.',
-          diagram: [
-            'Frontend React',
-            'API Fastify et Zod',
-            'PostgreSQL via Kysely',
-            'Compose ou Helm et Argo CD',
-          ],
+            'Le frontend React passe par l’API Fastify, qui valide les entrées avec Zod et accède à PostgreSQL via Kysely. Docker Compose sert au lancement local; Helm et Argo CD sont utilisés pour la livraison sur Kubernetes.',
+          diagram: {
+            summary:
+              'Les requêtes du frontend passent par Fastify et Kysely avant d’atteindre PostgreSQL.',
+            groups: [
+              {
+                id: 'client',
+                title: 'Interface',
+                nodes: [
+                  {
+                    id: 'user',
+                    title: 'Utilisateur',
+                    detail: 'Outils collaboratifs',
+                  },
+                  {
+                    id: 'frontend',
+                    title: 'Frontend React',
+                    detail: 'Interface web',
+                  },
+                ],
+              },
+              {
+                id: 'service',
+                title: 'API',
+                nodes: [
+                  {
+                    id: 'api',
+                    title: 'Fastify',
+                    detail: 'Entrées validées avec Zod',
+                  },
+                  {
+                    id: 'query',
+                    title: 'Kysely',
+                    detail: 'Requêtes SQL typées',
+                  },
+                ],
+              },
+              {
+                id: 'data',
+                title: 'Données',
+                nodes: [
+                  {
+                    id: 'postgres',
+                    title: 'PostgreSQL',
+                    detail: 'Données partagées',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'user', to: 'frontend', label: 'utilise' },
+              { from: 'frontend', to: 'api', label: 'requêtes API' },
+              { from: 'api', to: 'query', label: 'données validées' },
+              { from: 'query', to: 'postgres', label: 'SQL' },
+            ],
+          },
           stack: [
             'React',
             'Fastify',
@@ -176,16 +519,94 @@ export const projects = {
           categories: ['Logiciel', 'Automatisation', 'Création vidéo'],
           languages: ['Python'],
           githubUrl: 'https://github.com/FleoThing/LeMontage',
-          text: 'Moteur de pipelines YAML local-first pour transformer des vidéos longues en clips sous-titrés.',
+          text: 'Moteur local-first qui transforme un pipeline YAML en tâches vidéo exécutables.',
           details:
-            'Il orchestre localement transcription, détection d’extraits, découpe, sous-titrage et export pour les formats vidéo courts.',
-          diagram: [
-            'Pipeline YAML',
-            'Transcription',
-            'Détection et découpe des extraits',
-            'Sous-titres',
-            'Export vidéo',
-          ],
+            'Le moteur vérifie le YAML, construit un DAG et exécute ses étapes dans l’ordre requis. Les providers combinent des blocs, notamment pour la transcription avec Whisper et le traitement vidéo avec FFmpeg; le cache et l’état des étapes facilitent les relances.',
+          diagram: {
+            summary:
+              'Le YAML est validé puis converti en DAG; l’exécuteur lance les blocs et écrit les artefacts vidéo.',
+            groups: [
+              {
+                id: 'input',
+                title: 'Entrées',
+                nodes: [
+                  {
+                    id: 'yaml',
+                    title: 'Pipeline YAML',
+                    detail: 'Étapes et paramètres',
+                  },
+                  {
+                    id: 'video',
+                    title: 'Vidéo source',
+                    detail: 'Fichier local',
+                  },
+                ],
+              },
+              {
+                id: 'engine',
+                title: 'Moteur',
+                nodes: [
+                  {
+                    id: 'validate',
+                    title: 'Validation',
+                    detail: 'Configuration vérifiée',
+                  },
+                  {
+                    id: 'dag',
+                    title: 'DAG',
+                    detail: 'Ordre des dépendances',
+                  },
+                  {
+                    id: 'executor',
+                    title: 'Exécuteur',
+                    detail: 'Providers et blocs',
+                  },
+                ],
+              },
+              {
+                id: 'work',
+                title: 'Traitements',
+                nodes: [
+                  {
+                    id: 'transcription',
+                    title: 'Whisper',
+                    detail: 'Transcription audio',
+                  },
+                  {
+                    id: 'ffmpeg',
+                    title: 'FFmpeg',
+                    detail: 'Découpe et encodage',
+                  },
+                  {
+                    id: 'cache',
+                    title: 'État et cache',
+                    detail: 'Relance des étapes',
+                  },
+                ],
+              },
+              {
+                id: 'output',
+                title: 'Résultat',
+                nodes: [
+                  {
+                    id: 'artifacts',
+                    title: 'Artefacts vidéo',
+                    detail: 'Fichiers exportés',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'yaml', to: 'validate', label: 'charge' },
+              { from: 'validate', to: 'dag', label: 'valide' },
+              { from: 'dag', to: 'executor', label: 'ordonne' },
+              { from: 'video', to: 'executor', label: 'source' },
+              { from: 'executor', to: 'transcription', label: 'bloc audio' },
+              { from: 'executor', to: 'ffmpeg', label: 'bloc vidéo' },
+              { from: 'executor', to: 'cache', label: 'mémorise' },
+              { from: 'ffmpeg', to: 'artifacts', label: 'exporte' },
+            ],
+          },
           stack: ['Python', 'YAML', 'FFmpeg', 'Whisper', 'Docker'],
         },
         {
@@ -196,15 +617,76 @@ export const projects = {
           languages: ['JavaScript'],
           githubUrl: 'https://github.com/laflut3/NDI',
           websiteUrl: 'https://ndi-seven.vercel.app',
-          text: 'Jeu éducatif 3D créé pour la Nuit de l’Info 2025.',
+          text: 'Jeu 3D éducatif créé pour la Nuit de l’Info 2025 autour de l’indépendance numérique.',
           details:
-            'Le jeu sensibilise à l’indépendance numérique, aux logiciels libres et à la sobriété numérique par des quêtes et des quiz.',
-          diagram: [
-            'Explorer le campus',
-            'Accomplir des quêtes',
-            'Répondre aux quiz',
-            'Découvrir l’indépendance numérique',
-          ],
+            'Le joueur se déplace dans un campus 3D et repère les points d’intérêt avec la mini-carte et la boussole. En approchant d’un point, il ouvre un quiz ou un contenu; les réponses et découvertes font avancer les quêtes et la progression est sauvegardée dans le navigateur.',
+          diagram: {
+            summary:
+              'L’exploration mène aux points d’intérêt; les réponses alimentent les quêtes et la progression locale.',
+            groups: [
+              {
+                id: 'player',
+                title: 'Joueur',
+                nodes: [
+                  {
+                    id: 'explore',
+                    title: 'Explorer le campus',
+                    detail: 'Déplacement dans la scène 3D',
+                  },
+                ],
+              },
+              {
+                id: 'world',
+                title: 'Monde de jeu',
+                nodes: [
+                  {
+                    id: 'poi',
+                    title: 'Point d’intérêt',
+                    detail: 'Interaction à proximité',
+                  },
+                  {
+                    id: 'content',
+                    title: 'Quiz ou contenu',
+                    detail: 'Question ou ressource',
+                  },
+                ],
+              },
+              {
+                id: 'progression',
+                title: 'Progression',
+                nodes: [
+                  {
+                    id: 'quests',
+                    title: 'Quêtes et XP',
+                    detail: 'Réponses et découvertes',
+                  },
+                  {
+                    id: 'badges',
+                    title: 'Niveau et badges',
+                    detail: 'Objectifs accomplis',
+                  },
+                ],
+              },
+              {
+                id: 'storage',
+                title: 'Sauvegarde',
+                nodes: [
+                  {
+                    id: 'local',
+                    title: 'Navigateur',
+                    detail: 'localStorage',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'explore', to: 'poi', label: 'approche' },
+              { from: 'poi', to: 'content', label: 'ouvre' },
+              { from: 'content', to: 'quests', label: 'alimente' },
+              { from: 'quests', to: 'badges', label: 'fait progresser' },
+              { from: 'badges', to: 'local', label: 'sauvegarde' },
+            ],
+          },
           stack: ['React', 'React Three Fiber', 'Three.js', 'PeerJS', 'Vite'],
         },
         {
@@ -214,10 +696,70 @@ export const projects = {
           categories: ['Logiciel système', 'Orchestration', 'Infrastructure'],
           languages: ['Rust'],
           githubUrl: 'https://github.com/do-2k25-28/Barenetes',
-          text: 'Réimplémentation minimale et pédagogique de Kubernetes en Rust.',
+          text: 'Prototype pédagogique du plan de contrôle Kubernetes, développé en Rust.',
           details:
-            'Le projet décompose les primitives du plan de contrôle en composants gRPC : API, agent, ordonnanceur, CLI et réseau.',
-          diagram: ['CLI', 'API', 'Ordonnanceur', 'Agents', 'Réseau'],
+            'La CLI barectl appelle une API gRPC décrite avec Protobuf. L’API transmet les charges à l’ordonnanceur, qui les assigne aux agents; l’agent communique ensuite avec containerd. Le dépôt est en développement précoce et ne présente pas le CNI comme une fonction opérationnelle.',
+          diagram: {
+            summary:
+              'barectl envoie une demande à l’API; l’ordonnanceur choisit un agent, qui transmet le travail à containerd.',
+            groups: [
+              {
+                id: 'command',
+                title: 'Commande',
+                nodes: [
+                  {
+                    id: 'cli',
+                    title: 'barectl',
+                    detail: 'Client Protobuf / gRPC',
+                  },
+                ],
+              },
+              {
+                id: 'control',
+                title: 'Plan de contrôle',
+                nodes: [
+                  {
+                    id: 'api',
+                    title: 'API',
+                    detail: 'gRPC + mTLS',
+                  },
+                  {
+                    id: 'store',
+                    title: 'Persistance',
+                    detail: 'etcd ou mémoire dev',
+                  },
+                  {
+                    id: 'scheduler',
+                    title: 'Ordonnanceur',
+                    detail: 'Choix de l’agent',
+                  },
+                ],
+              },
+              {
+                id: 'node',
+                title: 'Nœud',
+                nodes: [
+                  {
+                    id: 'agent',
+                    title: 'Agent',
+                    detail: 'Reçoit les tâches',
+                  },
+                  {
+                    id: 'containerd',
+                    title: 'containerd',
+                    detail: 'Gestion des conteneurs',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'cli', to: 'api', label: 'requête gRPC' },
+              { from: 'api', to: 'store', label: 'état' },
+              { from: 'api', to: 'scheduler', label: 'charge' },
+              { from: 'scheduler', to: 'agent', label: 'assigne' },
+              { from: 'agent', to: 'containerd', label: 'appelle' },
+            ],
+          },
           stack: ['Rust', 'Kubernetes', 'gRPC', 'Protobuf'],
         },
         {
@@ -227,10 +769,64 @@ export const projects = {
           categories: ['Application web', 'Réseau social', 'Apprentissage'],
           languages: ['TypeScript'],
           githubUrl: 'https://github.com/laflut3/forum_angular',
-          text: 'Projet d’apprentissage autour du développement d’un forum avec Angular.',
+          text: 'Forum Angular organisé autour de cours, de matières et de publications.',
           details:
-            'Dépôt scolaire référencé pour illustrer l’apprentissage du framework Angular.',
-          diagram: ['Navigateur', 'Application Angular', 'Forum'],
+            'L’interface Angular présente les cours, puis leurs matières et les publications associées. PocketBase stocke ces collections et les relie aux comptes utilisateurs.',
+          diagram: {
+            summary:
+              'L’interface Angular parcourt les relations entre cours, matières et publications stockées dans PocketBase.',
+            groups: [
+              {
+                id: 'user',
+                title: 'Utilisateur',
+                nodes: [
+                  {
+                    id: 'browser',
+                    title: 'Navigateur',
+                    detail: 'Interface Angular',
+                  },
+                ],
+              },
+              {
+                id: 'content',
+                title: 'Contenus',
+                nodes: [
+                  {
+                    id: 'course',
+                    title: 'Cours',
+                    detail: 'Rattaché à un compte',
+                  },
+                  {
+                    id: 'subject',
+                    title: 'Matière',
+                    detail: 'Liée à un cours',
+                  },
+                  {
+                    id: 'post',
+                    title: 'Publication',
+                    detail: 'Liée à une matière',
+                  },
+                ],
+              },
+              {
+                id: 'storage',
+                title: 'Stockage',
+                nodes: [
+                  {
+                    id: 'pocketbase',
+                    title: 'PocketBase',
+                    detail: 'Collections et utilisateurs',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'browser', to: 'course', label: 'parcourt' },
+              { from: 'course', to: 'subject', label: 'contient' },
+              { from: 'subject', to: 'post', label: 'regroupe' },
+              { from: 'post', to: 'pocketbase', label: 'stocké dans' },
+            ],
+          },
           stack: ['Angular', 'TypeScript', 'RxJS'],
         },
         {
@@ -245,10 +841,52 @@ export const projects = {
           languages: [],
           githubUrl:
             'https://gitlab.polytech.umontpellier.fr/projet-groupe/omni',
-          text: 'Projet scolaire de reproduction d’outils collaboratifs inspirés de Google.',
+          text: 'Suite web collaborative réalisée dans le cadre d’un projet de groupe.',
           details:
-            'Travail de groupe autour d’une suite d’outils de productivité et de collaboration.',
-          diagram: ['Besoins collaboratifs', 'Omni', 'Outils collaboratifs'],
+            'Ce projet scolaire visait à réunir plusieurs usages de productivité et de collaboration dans une suite web. Les informations disponibles décrivent le périmètre fonctionnel, sans préciser les services techniques derrière chaque outil.',
+          diagram: {
+            summary:
+              'La suite rassemble des outils de travail dans une même expérience collaborative.',
+            groups: [
+              {
+                id: 'users',
+                title: 'Usagers',
+                nodes: [
+                  {
+                    id: 'member',
+                    title: 'Membres du groupe',
+                    detail: 'Usages de productivité',
+                  },
+                ],
+              },
+              {
+                id: 'omni',
+                title: 'Omni',
+                nodes: [
+                  {
+                    id: 'suite',
+                    title: 'Suite web',
+                    detail: 'Outils réunis',
+                  },
+                ],
+              },
+              {
+                id: 'outcome',
+                title: 'Travail partagé',
+                nodes: [
+                  {
+                    id: 'collaboration',
+                    title: 'Collaboration',
+                    detail: 'Outils de productivité',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'member', to: 'suite', label: 'utilise' },
+              { from: 'suite', to: 'collaboration', label: 'facilite' },
+            ],
+          },
           stack: [],
         },
         {
@@ -263,14 +901,58 @@ export const projects = {
           languages: [],
           githubUrl:
             'https://gitlab.polytech.umontpellier.fr/projet-groupe/projet-DO-cument',
-          text: 'Projet scolaire de reproduction d’un service de stockage et de partage de fichiers.',
+          text: 'Projet de groupe autour du stockage et du partage de fichiers.',
           details:
-            'Travail de groupe autour du stockage, de l’organisation et du partage de fichiers.',
-          diagram: [
-            'Fichiers à stocker ou partager',
-            'Projet DO-cument',
-            'Accès au partage',
-          ],
+            'Le projet de groupe porte sur l’envoi de fichiers, leur organisation et leur partage avec d’autres utilisateurs.',
+          diagram: {
+            summary:
+              'Un fichier est ajouté au projet, organisé puis mis à disposition d’autres utilisateurs.',
+            groups: [
+              {
+                id: 'input',
+                title: 'Fichier',
+                nodes: [
+                  {
+                    id: 'upload',
+                    title: 'Fichier choisi',
+                    detail: 'Document à envoyer',
+                  },
+                ],
+              },
+              {
+                id: 'project',
+                title: 'DO-cument',
+                nodes: [
+                  {
+                    id: 'store',
+                    title: 'Stocker',
+                    detail: 'Ajouter au projet',
+                  },
+                  {
+                    id: 'organize',
+                    title: 'Organiser',
+                    detail: 'Retrouver le document',
+                  },
+                ],
+              },
+              {
+                id: 'sharing',
+                title: 'Partage',
+                nodes: [
+                  {
+                    id: 'recipient',
+                    title: 'Accès partagé',
+                    detail: 'Document disponible',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'upload', to: 'store', label: 'envoie' },
+              { from: 'store', to: 'organize', label: 'classe' },
+              { from: 'organize', to: 'recipient', label: 'partage' },
+            ],
+          },
           stack: [],
         },
         {
@@ -280,14 +962,52 @@ export const projects = {
           categories: ['Science des données', 'Santé', 'Analyse statistique'],
           languages: ['R'],
           githubUrl: 'https://github.com/DimMarr/heart-disease-analysis',
-          text: 'Analyse de données sur les maladies cardiaques dans une démarche d’apprentissage de R.',
+          text: 'Projet d’analyse statistique de données sur les maladies cardiaques avec R.',
           details:
-            'Projet scolaire consacré à l’exploration et à l’analyse de données de santé.',
-          diagram: [
-            'Données de santé',
-            'Analyse avec R',
-            'Résultats statistiques',
-          ],
+            'Le travail porte sur l’exploration d’un jeu de données de santé avec R, puis sur l’interprétation des résultats statistiques.',
+          diagram: {
+            summary:
+              'Les données de santé sont explorées avec R pour produire une synthèse statistique.',
+            groups: [
+              {
+                id: 'input',
+                title: 'Entrée',
+                nodes: [
+                  {
+                    id: 'data',
+                    title: 'Données de santé',
+                    detail: 'Jeu de données',
+                  },
+                ],
+              },
+              {
+                id: 'analysis',
+                title: 'Analyse',
+                nodes: [
+                  {
+                    id: 'r',
+                    title: 'R',
+                    detail: 'Exploration et calculs',
+                  },
+                ],
+              },
+              {
+                id: 'output',
+                title: 'Sorties',
+                nodes: [
+                  {
+                    id: 'results',
+                    title: 'Résultats',
+                    detail: 'Synthèse statistique',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'data', to: 'r', label: 'analyse' },
+              { from: 'r', to: 'results', label: 'produit' },
+            ],
+          },
           stack: ['R'],
         },
       ],
@@ -310,8 +1030,8 @@ export const projects = {
       labels: {
         technologies: 'Technologies',
         overview: 'About',
-        diagram: 'How it works',
-        diagramCaption: 'Simplified view',
+        diagram: 'Architecture and flow',
+        diagramCaption: 'Component relationships',
         links: 'Links',
         back: 'All projects',
         previous: 'Previous project',
@@ -336,10 +1056,58 @@ export const projects = {
           categories: ['Systems software', 'Backend', 'Web infrastructure'],
           languages: ['Rust'],
           githubUrl: 'https://github.com/laflut3/Pixie',
-          text: 'A static HTTP server written in Rust.',
+          text: 'A Rust static server that selects a site from the HTTP Host header.',
           details:
-            'A lightweight server for static files that can also run in a Docker container.',
-          diagram: ['HTTP client', 'Pixie static server', 'Served files'],
+            'Requests arrive over HTTP or HTTPS. Pixie selects a site configuration from Host, resolves the requested path safely, then returns the file with its MIME type and HTTP status. The repository also provides package formats and a Helm chart.',
+          diagram: {
+            summary:
+              'Pixie selects a site by hostname, checks the requested path and returns the matching file.',
+            groups: [
+              {
+                id: 'request',
+                title: 'Request',
+                nodes: [
+                  {
+                    id: 'client',
+                    title: 'HTTP(S) client',
+                    detail: 'Host + path',
+                  },
+                ],
+              },
+              {
+                id: 'routing',
+                title: 'Pixie routing',
+                nodes: [
+                  {
+                    id: 'site',
+                    title: 'Selected site',
+                    detail: 'Host-based config',
+                  },
+                  {
+                    id: 'path',
+                    title: 'Resolved path',
+                    detail: 'Access checked',
+                  },
+                ],
+              },
+              {
+                id: 'response',
+                title: 'Response',
+                nodes: [
+                  {
+                    id: 'file',
+                    title: 'Static file',
+                    detail: 'MIME type + HTTP status',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'client', to: 'site', label: 'Host' },
+              { from: 'site', to: 'path', label: 'site rules' },
+              { from: 'path', to: 'file', label: 'read' },
+            ],
+          },
           stack: ['Rust', 'HTTP', 'Docker'],
         },
         {
@@ -349,14 +1117,70 @@ export const projects = {
           categories: ['Web application', 'Education', 'Software'],
           languages: ['TypeScript', 'Rust'],
           githubUrl: 'https://github.com/laflut3/let-note',
-          text: 'A university tracking application inspired by Pronote.',
+          text: 'A university application with a React interface, Rust API and PostgreSQL database.',
           details:
-            'The project combines a React and Vite interface with a Rust backend, plus local and Kubernetes deployment documentation.',
-          diagram: [
-            'React and Vite frontend',
-            'Rust backend',
-            'Local or Kubernetes deployment',
-          ],
+            'Student and administration areas use the Axum API. It handles application routes and reads or writes data in PostgreSQL. Database migrations run at startup; Compose files and Kubernetes charts describe the available deployments.',
+          diagram: {
+            summary:
+              'The React interface calls the Axum API, which applies application rules and exchanges data with PostgreSQL.',
+            groups: [
+              {
+                id: 'users',
+                title: 'Users',
+                nodes: [
+                  {
+                    id: 'student',
+                    title: 'Student',
+                    detail: 'Courses and tracking',
+                  },
+                  {
+                    id: 'admin',
+                    title: 'Administration',
+                    detail: 'Content management',
+                  },
+                ],
+              },
+              {
+                id: 'application',
+                title: 'Application',
+                nodes: [
+                  {
+                    id: 'frontend',
+                    title: 'React + Vite',
+                    detail: 'Web interface',
+                  },
+                  {
+                    id: 'api',
+                    title: 'Axum API',
+                    detail: 'App routes + auth',
+                  },
+                ],
+              },
+              {
+                id: 'data',
+                title: 'Data',
+                nodes: [
+                  {
+                    id: 'migrations',
+                    title: 'SQL migrations',
+                    detail: 'Applied at startup',
+                  },
+                  {
+                    id: 'database',
+                    title: 'PostgreSQL',
+                    detail: 'Application data',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'student', to: 'frontend', label: 'uses' },
+              { from: 'admin', to: 'frontend', label: 'manages' },
+              { from: 'frontend', to: 'api', label: '/api requests' },
+              { from: 'api', to: 'database', label: 'SQL queries' },
+              { from: 'migrations', to: 'database', label: 'schema' },
+            ],
+          },
           stack: ['React', 'Vite', 'Rust', 'Kubernetes'],
         },
         {
@@ -366,15 +1190,64 @@ export const projects = {
           categories: ['Video game', 'Multiplayer', 'Web application'],
           languages: ['Java', 'JavaScript'],
           githubUrl: 'https://github.com/laflut3/DO_royal',
-          text: 'A multiplayer battle royale game developed as an academic project.',
+          text: 'A multiplayer battle royale game built with Java and JavaScript for a university project.',
           details:
-            'It combines a Java backend and a JavaScript frontend around a map, play zone, characters and spectator mode.',
-          diagram: [
-            'Player',
-            'JavaScript client',
-            'Java server',
-            'Multiplayer session',
-          ],
+            'The Phaser client sends player actions to the Java server through the `/game` WebSocket. Server services manage players and game sessions, then broadcast updates to connected clients, including spectators.',
+          diagram: {
+            summary:
+              'Phaser clients exchange actions and game state with the Java server over WebSocket.',
+            groups: [
+              {
+                id: 'clients',
+                title: 'Game clients',
+                nodes: [
+                  {
+                    id: 'players',
+                    title: 'Players',
+                    detail: 'Movement and actions',
+                  },
+                  {
+                    id: 'spectators',
+                    title: 'Spectators',
+                    detail: 'Watch a live game',
+                  },
+                ],
+              },
+              {
+                id: 'transport',
+                title: 'Connection',
+                nodes: [
+                  {
+                    id: 'phaser',
+                    title: 'Phaser client',
+                    detail: 'WebSocket `/game`',
+                  },
+                ],
+              },
+              {
+                id: 'server',
+                title: 'Java server',
+                nodes: [
+                  {
+                    id: 'game',
+                    title: 'GameService',
+                    detail: 'Sessions and game state',
+                  },
+                  {
+                    id: 'broadcast',
+                    title: 'BroadcastService',
+                    detail: 'Client updates',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'players', to: 'phaser', label: 'actions' },
+              { from: 'spectators', to: 'phaser', label: 'connect' },
+              { from: 'phaser', to: 'game', label: 'WebSocket' },
+              { from: 'game', to: 'broadcast', label: 'game state' },
+            ],
+          },
           stack: ['Java', 'JavaScript'],
         },
         {
@@ -384,15 +1257,68 @@ export const projects = {
           categories: ['Developer tooling', 'Backend', 'DevOps'],
           languages: ['Rust'],
           githubUrl: 'https://github.com/laflut3/Rust-based-project',
-          text: 'A reproducible foundation for starting a Rust service.',
+          text: 'A Rust template that automates checks, Docker builds and releases.',
           details:
-            'The repository structures CI, container builds, releases and security checks for a Rust service.',
-          diagram: [
-            'Rust service code',
-            'CI and security checks',
-            'Docker image',
-            'Release',
-          ],
+            'The application code still prints a Hello World message. GitHub Actions runs tests, quality checks and Trivy, then can build a Docker image and prepare a release.',
+          diagram: {
+            summary:
+              'CI runs the template checks before building the image and creating a release.',
+            groups: [
+              {
+                id: 'source',
+                title: 'Rust repository',
+                nodes: [
+                  {
+                    id: 'code',
+                    title: 'Service code',
+                    detail: 'Hello World starting point',
+                  },
+                ],
+              },
+              {
+                id: 'checks',
+                title: 'GitHub Actions',
+                nodes: [
+                  { id: 'tests', title: 'Tests', detail: 'Cargo test' },
+                  {
+                    id: 'quality',
+                    title: 'Quality',
+                    detail: 'Repository checks',
+                  },
+                  {
+                    id: 'security',
+                    title: 'Security',
+                    detail: 'Trivy scan',
+                  },
+                ],
+              },
+              {
+                id: 'release',
+                title: 'Delivery',
+                nodes: [
+                  {
+                    id: 'image',
+                    title: 'Docker image',
+                    detail: 'Container build',
+                  },
+                  {
+                    id: 'tag',
+                    title: 'Release',
+                    detail: 'Version published',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'code', to: 'tests', label: 'tests' },
+              { from: 'code', to: 'quality', label: 'checks' },
+              { from: 'code', to: 'security', label: 'scans' },
+              { from: 'tests', to: 'image', label: 'tests pass' },
+              { from: 'quality', to: 'image', label: 'checks pass' },
+              { from: 'security', to: 'image', label: 'scan complete' },
+              { from: 'image', to: 'tag', label: 'versions' },
+            ],
+          },
           stack: ['Rust', 'GitHub Actions', 'CI/CD', 'Docker'],
         },
         {
@@ -402,15 +1328,60 @@ export const projects = {
           categories: ['Website', 'Portfolio', 'Interactive experience'],
           languages: ['TypeScript'],
           githubUrl: 'https://github.com/laflut3/Portfolio-Leo-Torres',
-          text: 'The site presents my background, skills and projects in French and English.',
+          text: 'A React portfolio in French and English, with profile, project and skills pages.',
           details:
-            'It presents Léo Torres’s background and projects with React, TypeScript, localized navigation and deployment readiness.',
-          diagram: [
-            'Visitor',
-            'React and Vite app',
-            'Localized routes',
-            'Portfolio pages',
-          ],
+            'TanStack Router selects the French or English routes. Text comes from locale catalogs; pages share a React layout and update their metadata for the active route.',
+          diagram: {
+            summary:
+              'The route selects a language and page, then the React layout displays matching content and metadata.',
+            groups: [
+              {
+                id: 'visitor',
+                title: 'Visitor',
+                nodes: [
+                  { id: 'browser', title: 'Browser', detail: 'Portfolio URL' },
+                ],
+              },
+              {
+                id: 'routing',
+                title: 'Routing',
+                nodes: [
+                  {
+                    id: 'locale',
+                    title: 'FR / EN route',
+                    detail: 'TanStack Router',
+                  },
+                  {
+                    id: 'copy',
+                    title: 'Localized text',
+                    detail: 'Locale catalogs',
+                  },
+                ],
+              },
+              {
+                id: 'page',
+                title: 'React page',
+                nodes: [
+                  {
+                    id: 'content',
+                    title: 'Page content',
+                    detail: 'Profile, projects, skills',
+                  },
+                  {
+                    id: 'metadata',
+                    title: 'Metadata',
+                    detail: 'Title and SEO',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'browser', to: 'locale', label: 'URL' },
+              { from: 'locale', to: 'copy', label: 'selects language' },
+              { from: 'copy', to: 'content', label: 'provides text' },
+              { from: 'locale', to: 'metadata', label: 'sets page data' },
+            ],
+          },
           stack: ['React', 'TypeScript', 'Vite', 'i18n'],
         },
         {
@@ -421,15 +1392,54 @@ export const projects = {
           languages: ['TypeScript'],
           githubUrl: 'https://github.com/FleoThing/docs-LeMontage',
           websiteUrl: 'https://docs-lemontage.fleothing.com/',
-          text: 'The public presentation and documentation website for the LeMontage ecosystem.',
+          text: 'A public site for project information and documentation across the LeMontage ecosystem.',
           details:
-            'A localized React application with TanStack Router, Tailwind CSS and shadcn, built into a non-root Nginx image and deployed to Kubernetes with Helm.',
-          diagram: [
-            'React app',
-            'Non-root Nginx image',
-            'Helm chart',
-            'Kubernetes cluster',
-          ],
+            'The content is served by a React application using TanStack Router. The build produces an Nginx image configured to run without root privileges; Helm describes its deployment to Kubernetes.',
+          diagram: {
+            summary:
+              'The React site is built into an Nginx image and delivered to Kubernetes with Helm.',
+            groups: [
+              {
+                id: 'source',
+                title: 'Website',
+                nodes: [
+                  {
+                    id: 'docs',
+                    title: 'React application',
+                    detail: 'Localized documentation',
+                  },
+                ],
+              },
+              {
+                id: 'image',
+                title: 'Container',
+                nodes: [
+                  {
+                    id: 'nginx',
+                    title: 'Nginx image',
+                    detail: 'Non-root user',
+                  },
+                ],
+              },
+              {
+                id: 'release',
+                title: 'Deployment',
+                nodes: [
+                  { id: 'helm', title: 'Helm chart', detail: 'Configuration' },
+                  {
+                    id: 'kubernetes',
+                    title: 'Kubernetes',
+                    detail: 'Public site',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'docs', to: 'nginx', label: 'builds' },
+              { from: 'nginx', to: 'helm', label: 'image' },
+              { from: 'helm', to: 'kubernetes', label: 'deploys' },
+            ],
+          },
           stack: [
             'React',
             'TanStack Router',
@@ -446,15 +1456,64 @@ export const projects = {
           categories: ['Web application', 'Collaboration', 'DevOps'],
           languages: ['TypeScript'],
           githubUrl: 'https://github.com/FleoThing/Hub-LeMontage',
-          text: 'A full-stack collaborative platform in the LeMontage ecosystem.',
+          text: 'A collaborative web platform with a React interface, Fastify API and PostgreSQL database.',
           details:
-            'A React and Fastify monorepo with a Zod-validated API, PostgreSQL persistence through Kysely, local Compose deployment and Kubernetes delivery driven by Helm and Argo CD.',
-          diagram: [
-            'React frontend',
-            'Fastify and Zod API',
-            'PostgreSQL through Kysely',
-            'Compose or Helm and Argo CD',
-          ],
+            'The React frontend calls a Fastify API, which validates input with Zod and accesses PostgreSQL through Kysely. Docker Compose is used for local startup; Helm and Argo CD handle Kubernetes delivery.',
+          diagram: {
+            summary:
+              'Frontend requests pass through Fastify and Kysely before reaching PostgreSQL.',
+            groups: [
+              {
+                id: 'client',
+                title: 'Interface',
+                nodes: [
+                  {
+                    id: 'user',
+                    title: 'User',
+                    detail: 'Collaboration tools',
+                  },
+                  {
+                    id: 'frontend',
+                    title: 'React frontend',
+                    detail: 'Web interface',
+                  },
+                ],
+              },
+              {
+                id: 'service',
+                title: 'API',
+                nodes: [
+                  {
+                    id: 'api',
+                    title: 'Fastify',
+                    detail: 'Input checked by Zod',
+                  },
+                  {
+                    id: 'query',
+                    title: 'Kysely',
+                    detail: 'Typed SQL queries',
+                  },
+                ],
+              },
+              {
+                id: 'data',
+                title: 'Data',
+                nodes: [
+                  {
+                    id: 'postgres',
+                    title: 'PostgreSQL',
+                    detail: 'Shared data',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'user', to: 'frontend', label: 'uses' },
+              { from: 'frontend', to: 'api', label: 'API requests' },
+              { from: 'api', to: 'query', label: 'validated data' },
+              { from: 'query', to: 'postgres', label: 'SQL' },
+            ],
+          },
           stack: [
             'React',
             'Fastify',
@@ -473,16 +1532,94 @@ export const projects = {
           categories: ['Software', 'Automation', 'Video creation'],
           languages: ['Python'],
           githubUrl: 'https://github.com/FleoThing/LeMontage',
-          text: 'A local-first YAML pipeline engine that turns long videos into captioned clips.',
+          text: 'A local-first engine that turns a YAML pipeline into executable video tasks.',
           details:
-            'It orchestrates transcription, clip detection, cutting, captions and exports locally for short-form video.',
-          diagram: [
-            'YAML pipeline',
-            'Transcription',
-            'Clip detection and cutting',
-            'Captions',
-            'Video export',
-          ],
+            'The engine validates the YAML, builds a DAG and runs its steps in dependency order. Providers combine blocks, including Whisper for transcription and FFmpeg for video processing; the cache and step state help with reruns.',
+          diagram: {
+            summary:
+              'The YAML is validated and converted into a DAG; the executor runs blocks and writes video artifacts.',
+            groups: [
+              {
+                id: 'input',
+                title: 'Inputs',
+                nodes: [
+                  {
+                    id: 'yaml',
+                    title: 'YAML pipeline',
+                    detail: 'Steps and settings',
+                  },
+                  {
+                    id: 'video',
+                    title: 'Source video',
+                    detail: 'Local file',
+                  },
+                ],
+              },
+              {
+                id: 'engine',
+                title: 'Engine',
+                nodes: [
+                  {
+                    id: 'validate',
+                    title: 'Validation',
+                    detail: 'Checked configuration',
+                  },
+                  {
+                    id: 'dag',
+                    title: 'DAG',
+                    detail: 'Dependency order',
+                  },
+                  {
+                    id: 'executor',
+                    title: 'Executor',
+                    detail: 'Providers and blocks',
+                  },
+                ],
+              },
+              {
+                id: 'work',
+                title: 'Processing',
+                nodes: [
+                  {
+                    id: 'transcription',
+                    title: 'Whisper',
+                    detail: 'Audio transcription',
+                  },
+                  {
+                    id: 'ffmpeg',
+                    title: 'FFmpeg',
+                    detail: 'Cutting and encoding',
+                  },
+                  {
+                    id: 'cache',
+                    title: 'State and cache',
+                    detail: 'Step reruns',
+                  },
+                ],
+              },
+              {
+                id: 'output',
+                title: 'Output',
+                nodes: [
+                  {
+                    id: 'artifacts',
+                    title: 'Video artifacts',
+                    detail: 'Exported files',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'yaml', to: 'validate', label: 'loads' },
+              { from: 'validate', to: 'dag', label: 'checks' },
+              { from: 'dag', to: 'executor', label: 'orders' },
+              { from: 'video', to: 'executor', label: 'source' },
+              { from: 'executor', to: 'transcription', label: 'audio block' },
+              { from: 'executor', to: 'ffmpeg', label: 'video block' },
+              { from: 'executor', to: 'cache', label: 'records' },
+              { from: 'ffmpeg', to: 'artifacts', label: 'exports' },
+            ],
+          },
           stack: ['Python', 'YAML', 'FFmpeg', 'Whisper', 'Docker'],
         },
         {
@@ -493,15 +1630,76 @@ export const projects = {
           languages: ['JavaScript'],
           githubUrl: 'https://github.com/laflut3/NDI',
           websiteUrl: 'https://ndi-seven.vercel.app',
-          text: 'A 3D educational game created for Nuit de l’Info 2025.',
+          text: 'A 3D educational game about digital independence, created for Nuit de l’Info 2025.',
           details:
-            'The game raises awareness of digital independence, free software and digital sobriety through quests and quizzes.',
-          diagram: [
-            'Explore the campus',
-            'Complete quests',
-            'Answer quizzes',
-            'Learn about digital independence',
-          ],
+            'Players explore a 3D campus and use the mini-map and compass to find points of interest. Reaching a point opens a quiz or other content; answers and discoveries advance quests, with progress saved in the browser.',
+          diagram: {
+            summary:
+              'Exploration leads to points of interest; answers advance quests and local progress.',
+            groups: [
+              {
+                id: 'player',
+                title: 'Player',
+                nodes: [
+                  {
+                    id: 'explore',
+                    title: 'Explore the campus',
+                    detail: 'Move through the 3D scene',
+                  },
+                ],
+              },
+              {
+                id: 'world',
+                title: 'Game world',
+                nodes: [
+                  {
+                    id: 'poi',
+                    title: 'Point of interest',
+                    detail: 'Nearby interaction',
+                  },
+                  {
+                    id: 'content',
+                    title: 'Quiz or content',
+                    detail: 'Question or resource',
+                  },
+                ],
+              },
+              {
+                id: 'progression',
+                title: 'Progress',
+                nodes: [
+                  {
+                    id: 'quests',
+                    title: 'Quests and XP',
+                    detail: 'Answers and discoveries',
+                  },
+                  {
+                    id: 'badges',
+                    title: 'Levels and badges',
+                    detail: 'Completed goals',
+                  },
+                ],
+              },
+              {
+                id: 'storage',
+                title: 'Save',
+                nodes: [
+                  {
+                    id: 'local',
+                    title: 'Browser',
+                    detail: 'localStorage',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'explore', to: 'poi', label: 'approaches' },
+              { from: 'poi', to: 'content', label: 'opens' },
+              { from: 'content', to: 'quests', label: 'advances' },
+              { from: 'quests', to: 'badges', label: 'earns' },
+              { from: 'badges', to: 'local', label: 'saves' },
+            ],
+          },
           stack: ['React', 'React Three Fiber', 'Three.js', 'PeerJS', 'Vite'],
         },
         {
@@ -511,10 +1709,70 @@ export const projects = {
           categories: ['Systems software', 'Orchestration', 'Infrastructure'],
           languages: ['Rust'],
           githubUrl: 'https://github.com/do-2k25-28/Barenetes',
-          text: 'A minimal, educational reimplementation of Kubernetes in Rust.',
+          text: 'An educational Kubernetes control-plane prototype written in Rust.',
           details:
-            'The project breaks down control-plane primitives into gRPC components: API, agent, scheduler, CLI and networking.',
-          diagram: ['CLI', 'API', 'Scheduler', 'Agents', 'Networking'],
+            'The barectl CLI calls a Protobuf-defined gRPC API. The API sends workloads to the scheduler, which assigns them to agents; agents then communicate with containerd. The repository is in early development and does not present CNI networking as operational.',
+          diagram: {
+            summary:
+              'barectl sends a request to the API; the scheduler selects an agent, which passes work to containerd.',
+            groups: [
+              {
+                id: 'command',
+                title: 'Command',
+                nodes: [
+                  {
+                    id: 'cli',
+                    title: 'barectl',
+                    detail: 'Protobuf / gRPC client',
+                  },
+                ],
+              },
+              {
+                id: 'control',
+                title: 'Control plane',
+                nodes: [
+                  {
+                    id: 'api',
+                    title: 'API',
+                    detail: 'gRPC + mTLS',
+                  },
+                  {
+                    id: 'store',
+                    title: 'Persistence',
+                    detail: 'etcd or dev memory',
+                  },
+                  {
+                    id: 'scheduler',
+                    title: 'Scheduler',
+                    detail: 'Selects an agent',
+                  },
+                ],
+              },
+              {
+                id: 'node',
+                title: 'Node',
+                nodes: [
+                  {
+                    id: 'agent',
+                    title: 'Agent',
+                    detail: 'Receives tasks',
+                  },
+                  {
+                    id: 'containerd',
+                    title: 'containerd',
+                    detail: 'Container runtime',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'cli', to: 'api', label: 'gRPC request' },
+              { from: 'api', to: 'store', label: 'state' },
+              { from: 'api', to: 'scheduler', label: 'workload' },
+              { from: 'scheduler', to: 'agent', label: 'assigns' },
+              { from: 'agent', to: 'containerd', label: 'calls' },
+            ],
+          },
           stack: ['Rust', 'Kubernetes', 'gRPC', 'Protobuf'],
         },
         {
@@ -524,9 +1782,60 @@ export const projects = {
           categories: ['Web application', 'Social network', 'Learning'],
           languages: ['TypeScript'],
           githubUrl: 'https://github.com/laflut3/forum_angular',
-          text: 'A forum built with Angular during my studies.',
-          details: 'Coursework for practising Angular and TypeScript.',
-          diagram: ['Browser', 'Angular application', 'Forum'],
+          text: 'An Angular forum organized around courses, subjects and posts.',
+          details:
+            'The Angular interface displays courses, their subjects and related posts. PocketBase stores those collections and links them to user accounts.',
+          diagram: {
+            summary:
+              'The Angular interface follows course, subject and post relationships stored in PocketBase.',
+            groups: [
+              {
+                id: 'user',
+                title: 'User',
+                nodes: [
+                  {
+                    id: 'browser',
+                    title: 'Browser',
+                    detail: 'Angular interface',
+                  },
+                ],
+              },
+              {
+                id: 'content',
+                title: 'Content',
+                nodes: [
+                  { id: 'course', title: 'Course', detail: 'Linked to a user' },
+                  {
+                    id: 'subject',
+                    title: 'Subject',
+                    detail: 'Belongs to a course',
+                  },
+                  {
+                    id: 'post',
+                    title: 'Post',
+                    detail: 'Belongs to a subject',
+                  },
+                ],
+              },
+              {
+                id: 'storage',
+                title: 'Storage',
+                nodes: [
+                  {
+                    id: 'pocketbase',
+                    title: 'PocketBase',
+                    detail: 'Collections and users',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'browser', to: 'course', label: 'browses' },
+              { from: 'course', to: 'subject', label: 'contains' },
+              { from: 'subject', to: 'post', label: 'groups' },
+              { from: 'post', to: 'pocketbase', label: 'stored in' },
+            ],
+          },
           stack: ['Angular', 'TypeScript', 'RxJS'],
         },
         {
@@ -541,10 +1850,52 @@ export const projects = {
           languages: [],
           githubUrl:
             'https://gitlab.polytech.umontpellier.fr/projet-groupe/omni',
-          text: 'A group project to build a set of collaborative tools.',
+          text: 'A group project to bring several collaboration tools into one web suite.',
           details:
-            'We worked on a set of tools for productivity and collaboration.',
-          diagram: ['Collaboration needs', 'Omni', 'Collaborative tools'],
+            'This university project aimed to bring several productivity and collaboration uses into one web suite. The available project description does not specify the technical services behind each tool.',
+          diagram: {
+            summary:
+              'The suite brings work tools together in one collaborative experience.',
+            groups: [
+              {
+                id: 'users',
+                title: 'Users',
+                nodes: [
+                  {
+                    id: 'member',
+                    title: 'Team members',
+                    detail: 'Productivity needs',
+                  },
+                ],
+              },
+              {
+                id: 'omni',
+                title: 'Omni',
+                nodes: [
+                  {
+                    id: 'suite',
+                    title: 'Web suite',
+                    detail: 'Tools in one place',
+                  },
+                ],
+              },
+              {
+                id: 'outcome',
+                title: 'Shared work',
+                nodes: [
+                  {
+                    id: 'collaboration',
+                    title: 'Collaboration',
+                    detail: 'Productivity tools',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'member', to: 'suite', label: 'uses' },
+              { from: 'suite', to: 'collaboration', label: 'supports' },
+            ],
+          },
           stack: [],
         },
         {
@@ -555,13 +1906,54 @@ export const projects = {
           languages: [],
           githubUrl:
             'https://gitlab.polytech.umontpellier.fr/projet-groupe/projet-DO-cument',
-          text: 'A group project to build a file storage and sharing service.',
-          details: 'The project covers file storage, organisation and sharing.',
-          diagram: [
-            'Files to store or share',
-            'Projet DO-cument',
-            'Shared access',
-          ],
+          text: 'A group project focused on storing and sharing files.',
+          details:
+            'The project covers sending files, organizing them and sharing them with other users.',
+          diagram: {
+            summary:
+              'A file is added to the project, organized and made available to other users.',
+            groups: [
+              {
+                id: 'input',
+                title: 'File',
+                nodes: [
+                  {
+                    id: 'upload',
+                    title: 'Selected file',
+                    detail: 'Document to upload',
+                  },
+                ],
+              },
+              {
+                id: 'project',
+                title: 'DO-cument',
+                nodes: [
+                  { id: 'store', title: 'Store', detail: 'Add to the project' },
+                  {
+                    id: 'organize',
+                    title: 'Organize',
+                    detail: 'Find the document',
+                  },
+                ],
+              },
+              {
+                id: 'sharing',
+                title: 'Sharing',
+                nodes: [
+                  {
+                    id: 'recipient',
+                    title: 'Shared access',
+                    detail: 'Document available',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'upload', to: 'store', label: 'uploads' },
+              { from: 'store', to: 'organize', label: 'files' },
+              { from: 'organize', to: 'recipient', label: 'shares' },
+            ],
+          },
           stack: [],
         },
         {
@@ -571,10 +1963,52 @@ export const projects = {
           categories: ['Data science', 'Health', 'Statistical analysis'],
           languages: ['R'],
           githubUrl: 'https://github.com/DimMarr/heart-disease-analysis',
-          text: 'Analysis of heart disease data using R.',
+          text: 'A statistical analysis project on heart disease data using R.',
           details:
-            'Coursework in data analysis and statistical methods for health data.',
-          diagram: ['Health data', 'Analysis with R', 'Statistical results'],
+            'The project explores a health dataset with R and interprets the statistical results.',
+          diagram: {
+            summary:
+              'Health data is explored in R to produce a statistical summary.',
+            groups: [
+              {
+                id: 'input',
+                title: 'Input',
+                nodes: [
+                  {
+                    id: 'data',
+                    title: 'Health data',
+                    detail: 'Dataset',
+                  },
+                ],
+              },
+              {
+                id: 'analysis',
+                title: 'Analysis',
+                nodes: [
+                  {
+                    id: 'r',
+                    title: 'R',
+                    detail: 'Exploration and calculations',
+                  },
+                ],
+              },
+              {
+                id: 'output',
+                title: 'Output',
+                nodes: [
+                  {
+                    id: 'results',
+                    title: 'Results',
+                    detail: 'Statistical summary',
+                  },
+                ],
+              },
+            ],
+            edges: [
+              { from: 'data', to: 'r', label: 'analyzes' },
+              { from: 'r', to: 'results', label: 'produces' },
+            ],
+          },
           stack: ['R'],
         },
       ],

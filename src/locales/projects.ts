@@ -44,32 +44,53 @@ export const projects = {
             'La requête arrive en HTTP ou HTTPS. Pixie sélectionne la configuration à partir de Host, résout le chemin de façon sûre, puis renvoie le fichier avec son type MIME et le statut HTTP. Le dépôt fournit aussi des formats de paquet et un chart Helm.',
           diagram: {
             summary:
-              'Pixie choisit un site par nom d’hôte, vérifie le chemin demandé et renvoie le fichier correspondant.',
+              'La configuration prépare les sites et les protocoles; chaque requête est routée par nom d’hôte puis servie après vérification du chemin.',
             groups: [
               {
-                id: 'request',
-                title: 'Requête',
+                id: 'config',
+                title: 'Configuration',
                 nodes: [
                   {
-                    id: 'client',
-                    title: 'Client HTTP(S)',
-                    detail: 'Host + chemin',
+                    id: 'settings',
+                    title: 'Fichier de configuration',
+                    detail: 'YAML, TOML ou JSON',
+                  },
+                  {
+                    id: 'site_root',
+                    title: 'Répertoires de sites',
+                    detail: 'Hôte nommé ou site par défaut',
                   },
                 ],
               },
               {
-                id: 'routing',
-                title: 'Routage Pixie',
+                id: 'listeners',
+                title: 'Protocoles',
                 nodes: [
                   {
-                    id: 'site',
-                    title: 'Site sélectionné',
-                    detail: 'Configuration par Host',
+                    id: 'http',
+                    title: 'HTTP/1 et HTTP/2',
+                    detail: 'TCP; TLS et mTLS possibles',
+                  },
+                  {
+                    id: 'http3',
+                    title: 'HTTP/3',
+                    detail: 'QUIC; expérimental, TLS requis',
+                  },
+                ],
+              },
+              {
+                id: 'request',
+                title: 'Traitement',
+                nodes: [
+                  {
+                    id: 'host',
+                    title: 'Sélection du site',
+                    detail: 'Host ou authority',
                   },
                   {
                     id: 'path',
-                    title: 'Chemin résolu',
-                    detail: 'Accès vérifié',
+                    title: 'Résolution sûre',
+                    detail: 'Index, HTML et repli SPA optionnel',
                   },
                 ],
               },
@@ -80,15 +101,52 @@ export const projects = {
                   {
                     id: 'file',
                     title: 'Fichier statique',
-                    detail: 'Type MIME + statut HTTP',
+                    detail: 'Lecture sans sortir de la racine',
+                  },
+                  {
+                    id: 'http_response',
+                    title: 'Réponse HTTP',
+                    detail: 'MIME, statut, longueur; HEAD sans corps',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'client', to: 'site', label: 'Host' },
-              { from: 'site', to: 'path', label: 'règles du site' },
-              { from: 'path', to: 'file', label: 'lecture' },
+              {
+                from: 'settings',
+                to: 'site_root',
+                label: 'charge les sites',
+              },
+              {
+                from: 'http',
+                to: 'host',
+                label: 'requête',
+              },
+              {
+                from: 'http3',
+                to: 'host',
+                label: 'requête',
+              },
+              {
+                from: 'host',
+                to: 'path',
+                label: 'chemin',
+              },
+              {
+                from: 'site_root',
+                to: 'host',
+                label: 'règles du site',
+              },
+              {
+                from: 'path',
+                to: 'file',
+                label: 'chemin autorisé',
+              },
+              {
+                from: 'file',
+                to: 'http_response',
+                label: 'contenu',
+              },
             ],
           },
           stack: ['Rust', 'HTTP', 'Docker'],
@@ -102,14 +160,14 @@ export const projects = {
           githubUrl: 'https://github.com/laflut3/let-note',
           text: 'Application universitaire avec interface React, API Rust et PostgreSQL.',
           details:
-            'Les espaces étudiant et administration passent par l’API Axum. Elle gère les routes de l’application et lit ou enregistre les données dans PostgreSQL. Les migrations sont exécutées au démarrage; des fichiers Compose et des charts Kubernetes décrivent les déploiements.',
+            'Les espaces étudiant, délégué et administration passent par l’API Axum, avec des routes limitées selon le rôle. PostgreSQL conserve les comptes et données scolaires; le stockage compatible S3 reçoit les photos et ressources. Compose et Helm lancent les migrations SQL dans des jobs distincts. SMTP gère les courriels de compte et Vault fournit les secrets au backend.',
           diagram: {
             summary:
-              'L’interface React appelle l’API Axum, qui applique les règles de l’application et échange avec PostgreSQL.',
+              'Les profils utilisent l’interface React et l’API Axum; l’API échange avec PostgreSQL et le stockage objet, tandis que migrations et services de courriel suivent des flux séparés.',
             groups: [
               {
-                id: 'users',
-                title: 'Utilisateurs',
+                id: 'profiles',
+                title: 'Profils',
                 nodes: [
                   {
                     id: 'student',
@@ -117,51 +175,163 @@ export const projects = {
                     detail: 'Cours et suivi',
                   },
                   {
+                    id: 'delegate',
+                    title: 'Délégué',
+                    detail: 'Gestion de sa promotion',
+                  },
+                  {
                     id: 'admin',
                     title: 'Administration',
-                    detail: 'Gestion des contenus',
+                    detail: 'Gestion globale',
                   },
                 ],
               },
               {
-                id: 'application',
-                title: 'Application',
+                id: 'frontend',
+                title: 'Interface',
                 nodes: [
                   {
-                    id: 'frontend',
+                    id: 'react',
                     title: 'React + Vite',
-                    detail: 'Interface web',
+                    detail: 'Pages selon le rôle',
                   },
                   {
-                    id: 'api',
-                    title: 'API Axum',
-                    detail: 'Routes métier + auth',
+                    id: 'session',
+                    title: 'Session',
+                    detail: 'Cookie et routes protégées',
                   },
                 ],
               },
               {
-                id: 'data',
-                title: 'Données',
+                id: 'api',
+                title: 'API Axum',
+                nodes: [
+                  {
+                    id: 'auth',
+                    title: 'Authentification',
+                    detail: 'Connexion et compte',
+                  },
+                  {
+                    id: 'academic',
+                    title: 'Espaces métier',
+                    detail: 'Cours, devoirs, événements',
+                  },
+                  {
+                    id: 'admin_routes',
+                    title: 'Routes admin',
+                    detail: 'Utilisateurs et contenus',
+                  },
+                ],
+              },
+              {
+                id: 'storage',
+                title: 'Stockage',
+                nodes: [
+                  {
+                    id: 'postgres',
+                    title: 'PostgreSQL',
+                    detail: 'Comptes et données métier',
+                  },
+                  {
+                    id: 's3',
+                    title: 'Stockage S3',
+                    detail: 'Photos et ressources',
+                  },
+                ],
+              },
+              {
+                id: 'operations',
+                title: 'Opérations',
                 nodes: [
                   {
                     id: 'migrations',
-                    title: 'Migrations SQL',
-                    detail: 'Appliquées au démarrage',
+                    title: 'Job de migrations',
+                    detail: 'Compose ou Helm',
                   },
                   {
-                    id: 'database',
-                    title: 'PostgreSQL',
-                    detail: 'Données de l’application',
+                    id: 'smtp',
+                    title: 'SMTP',
+                    detail: 'Vérification et récupération',
+                  },
+                  {
+                    id: 'vault',
+                    title: 'Vault',
+                    detail: 'Configuration des secrets',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'student', to: 'frontend', label: 'utilise' },
-              { from: 'admin', to: 'frontend', label: 'administre' },
-              { from: 'frontend', to: 'api', label: 'requêtes /api' },
-              { from: 'api', to: 'database', label: 'requêtes SQL' },
-              { from: 'migrations', to: 'database', label: 'structure' },
+              {
+                from: 'student',
+                to: 'react',
+                label: 'consulte',
+              },
+              {
+                from: 'delegate',
+                to: 'react',
+                label: 'gère sa promotion',
+              },
+              {
+                from: 'admin',
+                to: 'react',
+                label: 'administre',
+              },
+              {
+                from: 'react',
+                to: 'session',
+                label: 'session',
+              },
+              {
+                from: 'session',
+                to: 'auth',
+                label: 'cookie',
+              },
+              {
+                from: 'react',
+                to: 'academic',
+                label: '/api',
+              },
+              {
+                from: 'react',
+                to: 'admin_routes',
+                label: '/api selon le rôle',
+              },
+              {
+                from: 'auth',
+                to: 'postgres',
+                label: 'comptes',
+              },
+              {
+                from: 'academic',
+                to: 'postgres',
+                label: 'données',
+              },
+              {
+                from: 'academic',
+                to: 's3',
+                label: 'fichiers',
+              },
+              {
+                from: 'admin_routes',
+                to: 'postgres',
+                label: 'gestion',
+              },
+              {
+                from: 'migrations',
+                to: 'postgres',
+                label: 'schéma SQL',
+              },
+              {
+                from: 'auth',
+                to: 'smtp',
+                label: 'courriels',
+              },
+              {
+                from: 'vault',
+                to: 'auth',
+                label: 'secrets au démarrage',
+              },
             ],
           },
           stack: ['React', 'Vite', 'Rust', 'Kubernetes'],
@@ -175,60 +345,164 @@ export const projects = {
           githubUrl: 'https://github.com/laflut3/DO_royal',
           text: 'Jeu de battle royale multijoueur en Java et JavaScript, réalisé dans un cadre scolaire.',
           details:
-            'Le client Phaser envoie les actions au serveur Java par WebSocket sur `/game`. Les services du serveur gèrent les joueurs et les parties, puis diffusent les mises à jour aux clients, y compris au mode spectateur.',
+            'Les routes HTTP gèrent les comptes et la boutique; les échanges de partie passent par WebSocket sur `/game`. Les sessions de jeu restent en mémoire, distinctes des données de compte éventuellement stockées dans PostgreSQL. Le code ne définit pas de rôle spectateur distinct.',
           diagram: {
             summary:
-              'Les clients Phaser échangent les actions et l’état de partie avec le serveur Java par WebSocket.',
+              'Le client Phaser utilise les routes HTTP pour les comptes et un WebSocket pour la partie; les sessions de jeu restent en mémoire, distinctes des données de compte.',
             groups: [
               {
-                id: 'clients',
-                title: 'Clients de jeu',
-                nodes: [
-                  {
-                    id: 'players',
-                    title: 'Joueurs',
-                    detail: 'Déplacements et actions',
-                  },
-                  {
-                    id: 'spectators',
-                    title: 'Spectateurs',
-                    detail: 'Lecture de la partie',
-                  },
-                ],
-              },
-              {
-                id: 'transport',
-                title: 'Connexion',
+                id: 'client',
+                title: 'Navigateur',
                 nodes: [
                   {
                     id: 'phaser',
                     title: 'Client Phaser',
-                    detail: 'WebSocket `/game`',
+                    detail: 'Parties et actions',
+                  },
+                  {
+                    id: 'auth_ui',
+                    title: 'Écran de compte',
+                    detail: 'Connexion et boutique',
                   },
                 ],
               },
               {
-                id: 'server',
-                title: 'Serveur Java',
+                id: 'accounts',
+                title: 'Comptes HTTP',
                 nodes: [
                   {
-                    id: 'game',
+                    id: 'account_api',
+                    title: 'Routes Javalin',
+                    detail: 'Auth et boutique',
+                  },
+                  {
+                    id: 'account_service',
+                    title: 'AccountService',
+                    detail: 'Comptes et récompenses',
+                  },
+                ],
+              },
+              {
+                id: 'realtime',
+                title: 'WebSocket /game',
+                nodes: [
+                  {
+                    id: 'socket',
+                    title: 'SocketHandler',
+                    detail: 'Messages de partie',
+                  },
+                  {
+                    id: 'guard',
+                    title: 'Contrôle du chat',
+                    detail: 'Validation et limitation',
+                  },
+                ],
+              },
+              {
+                id: 'game',
+                title: 'État de partie',
+                nodes: [
+                  {
+                    id: 'game_service',
                     title: 'GameService',
-                    detail: 'Sessions et état de jeu',
+                    detail: 'Sessions en mémoire',
+                  },
+                  {
+                    id: 'player_service',
+                    title: 'PlayerService',
+                    detail: 'Joueurs et visibilité',
+                  },
+                ],
+              },
+              {
+                id: 'delivery',
+                title: 'Diffusion',
+                nodes: [
+                  {
+                    id: 'movement',
+                    title: 'MovementBroadcastService',
+                    detail: 'Regroupe les déplacements, 66 ms',
                   },
                   {
                     id: 'broadcast',
                     title: 'BroadcastService',
-                    detail: 'Mises à jour clients',
+                    detail: 'État, chat et projectiles',
+                  },
+                ],
+              },
+              {
+                id: 'persistence',
+                title: 'Compte persistant',
+                nodes: [
+                  {
+                    id: 'postgres',
+                    title: 'PostgreSQL optionnel',
+                    detail: 'Comptes, apparences, récompenses',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'players', to: 'phaser', label: 'actions' },
-              { from: 'spectators', to: 'phaser', label: 'connexion' },
-              { from: 'phaser', to: 'game', label: 'WebSocket' },
-              { from: 'game', to: 'broadcast', label: 'état de partie' },
+              {
+                from: 'phaser',
+                to: 'socket',
+                label: 'actions WebSocket',
+              },
+              {
+                from: 'auth_ui',
+                to: 'account_api',
+                label: 'requêtes HTTP',
+              },
+              {
+                from: 'account_api',
+                to: 'account_service',
+                label: 'authentifie',
+              },
+              {
+                from: 'account_service',
+                to: 'postgres',
+                label: 'persiste les comptes',
+              },
+              {
+                from: 'socket',
+                to: 'game_service',
+                label: 'crée et met à jour',
+              },
+              {
+                from: 'socket',
+                to: 'player_service',
+                label: 'identifie le joueur',
+              },
+              {
+                from: 'socket',
+                to: 'guard',
+                label: 'valide le chat',
+              },
+              {
+                from: 'game_service',
+                to: 'movement',
+                label: 'déplacements',
+              },
+              {
+                from: 'player_service',
+                to: 'broadcast',
+                label: 'état visible',
+              },
+              {
+                from: 'movement',
+                to: 'broadcast',
+                label: 'paquets regroupés',
+              },
+              {
+                from: 'broadcast',
+                to: 'phaser',
+                label: 'état et événements',
+              },
+              {
+                from: 'game_service',
+                to: 'account_service',
+                label: 'partie terminée; récompense',
+              },
             ],
           },
           stack: ['Java', 'JavaScript'],
@@ -242,64 +516,163 @@ export const projects = {
           githubUrl: 'https://github.com/laflut3/Rust-based-project',
           text: 'Gabarit Rust qui automatise les contrôles, le build Docker et les releases.',
           details:
-            'Le code applicatif du dépôt affiche encore un message Hello World. Les workflows GitHub Actions exécutent les tests, les contrôles qualité et Trivy, puis peuvent construire une image Docker et préparer une release.',
+            'Le code applicatif affiche encore Hello World. Les tests, contrôles qualité et scans Trivy sont des workflows séparés du build d’image. Sur `main`, le workflow publie une image multi-architecture taguée par SHA; un workflow de release distinct peut lui ajouter un tag de version.',
           diagram: {
             summary:
-              'Le gabarit lance les contrôles en CI avant la construction de l’image et la création d’une release.',
+              'Les vérifications de PR, le build d’image et la release sont des workflows distincts; la release versionne une image SHA déjà publiée sur GHCR.',
             groups: [
               {
                 id: 'source',
-                title: 'Dépôt Rust',
+                title: 'Gabarit',
                 nodes: [
                   {
                     id: 'code',
-                    title: 'Code du service',
-                    detail: 'Point de départ Hello World',
+                    title: 'Service Rust',
+                    detail: 'Exemple Hello World',
+                  },
+                  {
+                    id: 'tests_src',
+                    title: 'Tests',
+                    detail: 'Tests du modèle',
                   },
                 ],
               },
               {
-                id: 'checks',
-                title: 'GitHub Actions',
+                id: 'pr_checks',
+                title: 'PR et planification',
                 nodes: [
-                  { id: 'tests', title: 'Tests', detail: 'Cargo test' },
+                  {
+                    id: 'tests',
+                    title: 'Cargo test',
+                    detail: 'Workflow de tests',
+                  },
                   {
                     id: 'quality',
                     title: 'Qualité',
-                    detail: 'Vérifications du dépôt',
+                    detail: 'Format et lint',
                   },
                   {
-                    id: 'security',
-                    title: 'Sécurité',
-                    detail: 'Scan Trivy',
+                    id: 'trivy',
+                    title: 'Trivy',
+                    detail: 'Scan hebdomadaire et PR',
+                  },
+                ],
+              },
+              {
+                id: 'image',
+                title: 'Construction d’image',
+                nodes: [
+                  {
+                    id: 'docker_build',
+                    title: 'Build multi-architecture',
+                    detail: 'amd64 et arm64',
+                  },
+                  {
+                    id: 'pr_image',
+                    title: 'Pull request',
+                    detail: 'Build sans publication',
+                  },
+                  {
+                    id: 'main_image',
+                    title: 'Push sur main',
+                    detail: 'Publication GHCR par SHA',
+                  },
+                ],
+              },
+              {
+                id: 'registry',
+                title: 'Registre',
+                nodes: [
+                  {
+                    id: 'ghcr_arch',
+                    title: 'Images par architecture',
+                    detail: 'OCI',
+                  },
+                  {
+                    id: 'manifest',
+                    title: 'Manifest multi-architecture',
+                    detail: 'Tag SHA sur main',
                   },
                 ],
               },
               {
                 id: 'release',
-                title: 'Livraison',
+                title: 'Tag de version',
                 nodes: [
                   {
-                    id: 'image',
-                    title: 'Image Docker',
-                    detail: 'Build du conteneur',
+                    id: 'semver',
+                    title: 'Validation SemVer',
+                    detail: 'Tag v* ou lancement manuel',
                   },
                   {
-                    id: 'tag',
-                    title: 'Release',
-                    detail: 'Version publiée',
+                    id: 'release_image',
+                    title: 'Alias d’image',
+                    detail: 'Vérifie le SHA dans GHCR',
+                  },
+                  {
+                    id: 'github_release',
+                    title: 'GitHub Release',
+                    detail: 'Flux configuré',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'code', to: 'tests', label: 'vérifie' },
-              { from: 'code', to: 'quality', label: 'analyse' },
-              { from: 'code', to: 'security', label: 'inspecte' },
-              { from: 'tests', to: 'image', label: 'tests passés' },
-              { from: 'quality', to: 'image', label: 'contrôles passés' },
-              { from: 'security', to: 'image', label: 'scan terminé' },
-              { from: 'image', to: 'tag', label: 'versionne' },
+              {
+                from: 'code',
+                to: 'tests',
+                label: 'source',
+              },
+              {
+                from: 'tests_src',
+                to: 'tests',
+                label: 'exécute',
+              },
+              {
+                from: 'code',
+                to: 'quality',
+                label: 'source',
+              },
+              {
+                from: 'code',
+                to: 'trivy',
+                label: 'source',
+              },
+              {
+                from: 'code',
+                to: 'docker_build',
+                label: 'Dockerfile',
+              },
+              {
+                from: 'docker_build',
+                to: 'pr_image',
+                label: 'PR sans push',
+              },
+              {
+                from: 'docker_build',
+                to: 'ghcr_arch',
+                label: 'main uniquement',
+              },
+              {
+                from: 'ghcr_arch',
+                to: 'manifest',
+                label: 'fusionne les architectures',
+              },
+              {
+                from: 'manifest',
+                to: 'semver',
+                label: 'image SHA existante',
+              },
+              {
+                from: 'semver',
+                to: 'release_image',
+                label: 'valide la version',
+              },
+              {
+                from: 'release_image',
+                to: 'github_release',
+                label: 'crée la release',
+              },
             ],
           },
           stack: ['Rust', 'GitHub Actions', 'CI/CD', 'Docker'],
@@ -316,57 +689,161 @@ export const projects = {
             'TanStack Router sélectionne les routes françaises ou anglaises. Les textes viennent des catalogues de langue; les pages partagent le même layout React et mettent à jour leurs métadonnées selon la route.',
           diagram: {
             summary:
-              'La route choisit la langue et la page, puis le layout React affiche le contenu et les métadonnées correspondantes.',
+              'Le navigateur choisit une route localisée, charge les contenus et rend la page; métadonnées et fichiers SEO complètent chaque vue, tandis que la CI construit les fichiers statiques.',
             groups: [
               {
-                id: 'visitor',
-                title: 'Visiteur',
+                id: 'entry',
+                title: 'Entrée web',
                 nodes: [
                   {
-                    id: 'browser',
-                    title: 'Navigateur',
-                    detail: 'URL du portfolio',
+                    id: 'url',
+                    title: 'URL',
+                    detail: 'Route FR ou EN',
+                  },
+                  {
+                    id: 'shell',
+                    title: 'index.html',
+                    detail: 'Shell statique',
                   },
                 ],
               },
               {
                 id: 'routing',
-                title: 'Routage',
+                title: 'Application',
                 nodes: [
                   {
-                    id: 'locale',
-                    title: 'Route FR / EN',
-                    detail: 'TanStack Router',
+                    id: 'router',
+                    title: 'TanStack Router',
+                    detail: 'Profil, projets, contact',
                   },
                   {
-                    id: 'copy',
-                    title: 'Textes localisés',
-                    detail: 'Catalogues de langue',
+                    id: 'i18n',
+                    title: 'I18nProvider',
+                    detail: 'Catalogues français et anglais',
                   },
                 ],
               },
               {
-                id: 'page',
-                title: 'Page React',
+                id: 'render',
+                title: 'Rendu',
                 nodes: [
                   {
-                    id: 'content',
-                    title: 'Contenu',
-                    detail: 'Profil, projets, compétences',
+                    id: 'page',
+                    title: 'Page React',
+                    detail: 'Sections et composants partagés',
                   },
                   {
-                    id: 'metadata',
-                    title: 'Métadonnées',
-                    detail: 'Titre et référencement',
+                    id: 'layout',
+                    title: 'Layout',
+                    detail: 'Navigation, pied de page, thème',
+                  },
+                ],
+              },
+              {
+                id: 'behavior',
+                title: 'Interactions',
+                nodes: [
+                  {
+                    id: 'theme',
+                    title: 'Thème',
+                    detail: 'Préférence locale ou système',
+                  },
+                  {
+                    id: 'motion',
+                    title: 'GSAP',
+                    detail: 'Défilement et reveals; réduit si demandé',
+                  },
+                ],
+              },
+              {
+                id: 'metadata',
+                title: 'Référencement',
+                nodes: [
+                  {
+                    id: 'head',
+                    title: 'Métadonnées de page',
+                    detail: 'Canonical et hreflang',
+                  },
+                  {
+                    id: 'public_seo',
+                    title: 'Fichiers publics',
+                    detail: 'robots, sitemap et llms.txt',
+                  },
+                ],
+              },
+              {
+                id: 'ci',
+                title: 'CI',
+                nodes: [
+                  {
+                    id: 'quality',
+                    title: 'Lint et format',
+                    detail: 'GitHub Actions',
+                  },
+                  {
+                    id: 'build',
+                    title: 'Build',
+                    detail: 'TypeScript et Vite; artefact dist',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'browser', to: 'locale', label: 'URL' },
-              { from: 'locale', to: 'copy', label: 'choisit la langue' },
-              { from: 'copy', to: 'content', label: 'alimente' },
-              { from: 'locale', to: 'metadata', label: 'définit' },
+              {
+                from: 'url',
+                to: 'router',
+                label: 'résout',
+              },
+              {
+                from: 'shell',
+                to: 'router',
+                label: 'monte React',
+              },
+              {
+                from: 'router',
+                to: 'i18n',
+                label: 'locale',
+              },
+              {
+                from: 'i18n',
+                to: 'page',
+                label: 'textes et données',
+              },
+              {
+                from: 'page',
+                to: 'layout',
+                label: 's’insère dans',
+              },
+              {
+                from: 'layout',
+                to: 'theme',
+                label: 'applique',
+              },
+              {
+                from: 'layout',
+                to: 'motion',
+                label: 'anime selon les préférences',
+              },
+              {
+                from: 'router',
+                to: 'head',
+                label: 'route courante',
+              },
+              {
+                from: 'head',
+                to: 'public_seo',
+                label: 'complète',
+              },
+              {
+                from: 'quality',
+                to: 'build',
+                label: 'workflows séparés',
+              },
+              {
+                from: 'build',
+                to: 'shell',
+                label: 'génère dist',
+              },
             ],
           },
           stack: ['React', 'TypeScript', 'Vite', 'i18n'],
@@ -448,44 +925,55 @@ export const projects = {
             'Le frontend React passe par l’API Fastify, qui valide les entrées avec Zod et accède à PostgreSQL via Kysely. Docker Compose sert au lancement local; Helm et Argo CD sont utilisés pour la livraison sur Kubernetes.',
           diagram: {
             summary:
-              'Les requêtes du frontend passent par Fastify et Kysely avant d’atteindre PostgreSQL.',
+              'Le frontend React passe par Fastify et sa validation Zod; Kysely formule les requêtes PostgreSQL. Le portfolio décrit aussi des parcours local et Kubernetes.',
             groups: [
               {
-                id: 'client',
-                title: 'Interface',
+                id: 'users',
+                title: 'Utilisateurs',
                 nodes: [
                   {
                     id: 'user',
-                    title: 'Utilisateur',
-                    detail: 'Outils collaboratifs',
+                    title: 'Membres',
+                    detail: 'Usages collaboratifs',
                   },
+                ],
+              },
+              {
+                id: 'frontend',
+                title: 'Frontend',
+                nodes: [
                   {
-                    id: 'frontend',
-                    title: 'Frontend React',
+                    id: 'react',
+                    title: 'React',
                     detail: 'Interface web',
                   },
                 ],
               },
               {
-                id: 'service',
+                id: 'api',
                 title: 'API',
                 nodes: [
                   {
-                    id: 'api',
+                    id: 'fastify',
                     title: 'Fastify',
-                    detail: 'Entrées validées avec Zod',
+                    detail: 'Routes HTTP',
                   },
                   {
-                    id: 'query',
-                    title: 'Kysely',
-                    detail: 'Requêtes SQL typées',
+                    id: 'zod',
+                    title: 'Zod',
+                    detail: 'Validation des entrées',
                   },
                 ],
               },
               {
-                id: 'data',
+                id: 'database',
                 title: 'Données',
                 nodes: [
+                  {
+                    id: 'kysely',
+                    title: 'Kysely',
+                    detail: 'Requêtes SQL typées',
+                  },
                   {
                     id: 'postgres',
                     title: 'PostgreSQL',
@@ -493,12 +981,69 @@ export const projects = {
                   },
                 ],
               },
+              {
+                id: 'delivery',
+                title: 'Exécution décrite',
+                nodes: [
+                  {
+                    id: 'compose',
+                    title: 'Docker Compose',
+                    detail: 'Lancement local',
+                  },
+                  {
+                    id: 'helm',
+                    title: 'Chart Helm',
+                    detail: 'Configuration cluster',
+                  },
+                  {
+                    id: 'argocd',
+                    title: 'Argo CD',
+                    detail: 'Synchronisation Kubernetes',
+                  },
+                ],
+              },
             ],
             edges: [
-              { from: 'user', to: 'frontend', label: 'utilise' },
-              { from: 'frontend', to: 'api', label: 'requêtes API' },
-              { from: 'api', to: 'query', label: 'données validées' },
-              { from: 'query', to: 'postgres', label: 'SQL' },
+              {
+                from: 'user',
+                to: 'react',
+                label: 'utilise',
+              },
+              {
+                from: 'react',
+                to: 'fastify',
+                label: 'requêtes API',
+              },
+              {
+                from: 'fastify',
+                to: 'zod',
+                label: 'valide',
+              },
+              {
+                from: 'zod',
+                to: 'kysely',
+                label: 'entrée acceptée',
+              },
+              {
+                from: 'kysely',
+                to: 'postgres',
+                label: 'SQL',
+              },
+              {
+                from: 'compose',
+                to: 'react',
+                label: 'lance localement',
+              },
+              {
+                from: 'helm',
+                to: 'argocd',
+                label: 'décrit la livraison',
+              },
+              {
+                from: 'argocd',
+                to: 'fastify',
+                label: 'déploie sur Kubernetes',
+              },
             ],
           },
           stack: [
@@ -524,87 +1069,216 @@ export const projects = {
             'Le moteur vérifie le YAML, construit un DAG et exécute ses étapes dans l’ordre requis. Les providers combinent des blocs, notamment pour la transcription avec Whisper et le traitement vidéo avec FFmpeg; le cache et l’état des étapes facilitent les relances.',
           diagram: {
             summary:
-              'Le YAML est validé puis converti en DAG; l’exécuteur lance les blocs et écrit les artefacts vidéo.',
+              'La CLI valide un pipeline local, construit un DAG et exécute ses blocs; analyze est une commande distincte, et les canaux relient les étapes.',
             groups: [
               {
-                id: 'input',
-                title: 'Entrées',
+                id: 'cli',
+                title: 'CLI',
+                nodes: [
+                  {
+                    id: 'init',
+                    title: 'init',
+                    detail: 'Crée un YAML de départ',
+                  },
+                  {
+                    id: 'validate',
+                    title: 'validate',
+                    detail: 'Contrôle un pipeline',
+                  },
+                  {
+                    id: 'run',
+                    title: 'run',
+                    detail: 'Exécute le pipeline',
+                  },
+                  {
+                    id: 'analyze',
+                    title: 'analyze',
+                    detail: 'Parcours optionnel distinct',
+                  },
+                ],
+              },
+              {
+                id: 'inputs',
+                title: 'Entrées locales',
                 nodes: [
                   {
                     id: 'yaml',
                     title: 'Pipeline YAML',
-                    detail: 'Étapes et paramètres',
+                    detail: 'Blocs, liens et variables',
                   },
                   {
-                    id: 'video',
-                    title: 'Vidéo source',
-                    detail: 'Fichier local',
+                    id: 'media',
+                    title: 'Médias',
+                    detail: 'Vidéo locale ou dossier images',
                   },
                 ],
               },
               {
-                id: 'engine',
-                title: 'Moteur',
+                id: 'plan',
+                title: 'Validation et plan',
                 nodes: [
                   {
-                    id: 'validate',
-                    title: 'Validation',
-                    detail: 'Configuration vérifiée',
+                    id: 'validator',
+                    title: 'Validateur',
+                    detail: 'Champs, blocs et références',
                   },
                   {
                     id: 'dag',
                     title: 'DAG',
-                    detail: 'Ordre des dépendances',
-                  },
-                  {
-                    id: 'executor',
-                    title: 'Exécuteur',
-                    detail: 'Providers et blocs',
+                    detail: 'Dépendances et ordre topologique',
                   },
                 ],
               },
               {
-                id: 'work',
-                title: 'Traitements',
+                id: 'execution',
+                title: 'Exécution',
                 nodes: [
                   {
-                    id: 'transcription',
-                    title: 'Whisper',
-                    detail: 'Transcription audio',
+                    id: 'scheduler',
+                    title: 'Ordonnanceur',
+                    detail: 'Étapes indépendantes',
                   },
                   {
-                    id: 'ffmpeg',
-                    title: 'FFmpeg',
-                    detail: 'Découpe et encodage',
+                    id: 'matrix',
+                    title: 'Matrice',
+                    detail: 'Variantes de pipeline',
                   },
                   {
-                    id: 'cache',
-                    title: 'État et cache',
-                    detail: 'Relance des étapes',
+                    id: 'state',
+                    title: 'RunContext et cache',
+                    detail: 'État et relance',
                   },
                 ],
               },
               {
-                id: 'output',
-                title: 'Résultat',
+                id: 'blocks',
+                title: 'Blocs média',
+                nodes: [
+                  {
+                    id: 'ffmpeg',
+                    title: 'Traitement média',
+                    detail: 'FFmpeg via imageio-ffmpeg',
+                  },
+                  {
+                    id: 'whisper',
+                    title: 'Transcription',
+                    detail: 'faster-whisper local',
+                  },
+                  {
+                    id: 'channels',
+                    title: 'Canaux',
+                    detail: 'Valeurs émises et consommées',
+                  },
+                ],
+              },
+              {
+                id: 'outputs',
+                title: 'Sorties locales',
                 nodes: [
                   {
                     id: 'artifacts',
-                    title: 'Artefacts vidéo',
-                    detail: 'Fichiers exportés',
+                    title: 'Médias rendus',
+                    detail: 'Répertoire de sortie',
+                  },
+                  {
+                    id: 'checkpoints',
+                    title: 'État intermédiaire',
+                    detail: '.lemontage',
+                  },
+                  {
+                    id: 'vso',
+                    title: 'Analyse VSO',
+                    detail: 'Manifeste JSON optionnel',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'yaml', to: 'validate', label: 'charge' },
-              { from: 'validate', to: 'dag', label: 'valide' },
-              { from: 'dag', to: 'executor', label: 'ordonne' },
-              { from: 'video', to: 'executor', label: 'source' },
-              { from: 'executor', to: 'transcription', label: 'bloc audio' },
-              { from: 'executor', to: 'ffmpeg', label: 'bloc vidéo' },
-              { from: 'executor', to: 'cache', label: 'mémorise' },
-              { from: 'ffmpeg', to: 'artifacts', label: 'exporte' },
+              {
+                from: 'init',
+                to: 'yaml',
+                label: 'génère',
+              },
+              {
+                from: 'yaml',
+                to: 'validator',
+                label: 'charge',
+              },
+              {
+                from: 'media',
+                to: 'validator',
+                label: 'référencé par',
+              },
+              {
+                from: 'validate',
+                to: 'validator',
+                label: 'vérifie',
+              },
+              {
+                from: 'run',
+                to: 'validator',
+                label: 'valide avant exécution',
+              },
+              {
+                from: 'validator',
+                to: 'dag',
+                label: 'construit',
+              },
+              {
+                from: 'run',
+                to: 'dag',
+                label: 'exécute',
+              },
+              {
+                from: 'dag',
+                to: 'scheduler',
+                label: 'plan',
+              },
+              {
+                from: 'scheduler',
+                to: 'matrix',
+                label: 'décline',
+              },
+              {
+                from: 'matrix',
+                to: 'channels',
+                label: 'alimente',
+              },
+              {
+                from: 'channels',
+                to: 'ffmpeg',
+                label: 'données',
+              },
+              {
+                from: 'channels',
+                to: 'whisper',
+                label: 'audio',
+              },
+              {
+                from: 'ffmpeg',
+                to: 'artifacts',
+                label: 'rend',
+              },
+              {
+                from: 'whisper',
+                to: 'artifacts',
+                label: 'texte',
+              },
+              {
+                from: 'scheduler',
+                to: 'state',
+                label: 'sauvegarde',
+              },
+              {
+                from: 'state',
+                to: 'checkpoints',
+                label: 'checkpoint',
+              },
+              {
+                from: 'analyze',
+                to: 'vso',
+                label: 'produit éventuellement',
+              },
             ],
           },
           stack: ['Python', 'YAML', 'FFmpeg', 'Whisper', 'Docker'],
@@ -622,69 +1296,150 @@ export const projects = {
             'Le joueur se déplace dans un campus 3D et repère les points d’intérêt avec la mini-carte et la boussole. En approchant d’un point, il ouvre un quiz ou un contenu; les réponses et découvertes font avancer les quêtes et la progression est sauvegardée dans le navigateur.',
           diagram: {
             summary:
-              'L’exploration mène aux points d’intérêt; les réponses alimentent les quêtes et la progression locale.',
+              'Le campus 3D relie l’exploration aux points d’intérêt et à la progression; PeerJS sert à la signalisation d’une voie multijoueur WebRTC optionnelle.',
             groups: [
               {
-                id: 'player',
-                title: 'Joueur',
+                id: 'browser',
+                title: 'Navigateur',
                 nodes: [
                   {
-                    id: 'explore',
-                    title: 'Explorer le campus',
-                    detail: 'Déplacement dans la scène 3D',
+                    id: 'react',
+                    title: 'React + Vite',
+                    detail: 'Application web',
                   },
                 ],
               },
               {
                 id: 'world',
-                title: 'Monde de jeu',
+                title: 'Campus 3D',
                 nodes: [
                   {
-                    id: 'poi',
-                    title: 'Point d’intérêt',
-                    detail: 'Interaction à proximité',
+                    id: 'scene',
+                    title: 'React Three Fiber',
+                    detail: 'Scène Three.js',
                   },
                   {
-                    id: 'content',
-                    title: 'Quiz ou contenu',
-                    detail: 'Question ou ressource',
+                    id: 'player',
+                    title: 'Joueur',
+                    detail: 'Déplacement et caméra',
                   },
                 ],
               },
               {
-                id: 'progression',
+                id: 'poi',
+                title: 'Points d’intérêt',
+                nodes: [
+                  {
+                    id: 'quiz',
+                    title: 'Quiz',
+                    detail: 'Réponses et objectifs',
+                  },
+                  {
+                    id: 'facts',
+                    title: 'Contenus',
+                    detail: 'Faits et vidéos',
+                  },
+                  {
+                    id: 'chatbot',
+                    title: 'Chatbot Gemini',
+                    detail: 'Optionnel; clé API requise',
+                  },
+                ],
+              },
+              {
+                id: 'progress',
                 title: 'Progression',
                 nodes: [
                   {
                     id: 'quests',
                     title: 'Quêtes et XP',
-                    detail: 'Réponses et découvertes',
+                    detail: 'Défis terminés',
                   },
                   {
                     id: 'badges',
                     title: 'Niveau et badges',
-                    detail: 'Objectifs accomplis',
+                    detail: 'Progression du joueur',
+                  },
+                  {
+                    id: 'local',
+                    title: 'localStorage',
+                    detail: 'Sauvegarde du navigateur',
                   },
                 ],
               },
               {
-                id: 'storage',
-                title: 'Sauvegarde',
+                id: 'multiplayer',
+                title: 'Multijoueur optionnel',
                 nodes: [
                   {
-                    id: 'local',
-                    title: 'Navigateur',
-                    detail: 'localStorage',
+                    id: 'peerjs',
+                    title: 'PeerJS',
+                    detail: 'Signalisation',
+                  },
+                  {
+                    id: 'webrtc',
+                    title: 'WebRTC',
+                    detail: 'Positions et rotations',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'explore', to: 'poi', label: 'approche' },
-              { from: 'poi', to: 'content', label: 'ouvre' },
-              { from: 'content', to: 'quests', label: 'alimente' },
-              { from: 'quests', to: 'badges', label: 'fait progresser' },
-              { from: 'badges', to: 'local', label: 'sauvegarde' },
+              {
+                from: 'react',
+                to: 'scene',
+                label: 'affiche',
+              },
+              {
+                from: 'scene',
+                to: 'player',
+                label: 'contrôle',
+              },
+              {
+                from: 'player',
+                to: 'quiz',
+                label: 'active un POI',
+              },
+              {
+                from: 'player',
+                to: 'facts',
+                label: 'active un POI',
+              },
+              {
+                from: 'player',
+                to: 'chatbot',
+                label: 'ouvre si configuré',
+              },
+              {
+                from: 'quiz',
+                to: 'quests',
+                label: 'valide',
+              },
+              {
+                from: 'facts',
+                to: 'quests',
+                label: 'découverte',
+              },
+              {
+                from: 'quests',
+                to: 'badges',
+                label: 'fait progresser',
+              },
+              {
+                from: 'badges',
+                to: 'local',
+                label: 'sauvegarde',
+              },
+              {
+                from: 'peerjs',
+                to: 'webrtc',
+                label: 'établit la connexion',
+              },
+              {
+                from: 'webrtc',
+                to: 'scene',
+                label: 'synchronise les joueurs',
+              },
             ],
           },
           stack: ['React', 'React Three Fiber', 'Three.js', 'PeerJS', 'Vite'],
@@ -698,19 +1453,19 @@ export const projects = {
           githubUrl: 'https://github.com/do-2k25-28/Barenetes',
           text: 'Prototype pédagogique du plan de contrôle Kubernetes, développé en Rust.',
           details:
-            'La CLI barectl appelle une API gRPC décrite avec Protobuf. L’API transmet les charges à l’ordonnanceur, qui les assigne aux agents; l’agent communique ensuite avec containerd. Le dépôt est en développement précoce et ne présente pas le CNI comme une fonction opérationnelle.',
+            'barectl communique avec l’API gRPC en mTLS. Le scheduler choisit un nœud, puis l’agent pilote containerd et appelle la CNI pour créer le réseau du workload. Le projet reste précoce et n’est pas prêt pour la production, mais son parcours réseau est intégré et couvert par des tests multi-nœuds.',
           diagram: {
             summary:
-              'barectl envoie une demande à l’API; l’ordonnanceur choisit un agent, qui transmet le travail à containerd.',
+              'barectl pilote l’API; le scheduler assigne les pods, l’agent appelle containerd et la CNI configure leur réseau. Le projet reste précoce et non prêt pour la production.',
             groups: [
               {
-                id: 'command',
-                title: 'Commande',
+                id: 'operator',
+                title: 'Opérateur',
                 nodes: [
                   {
-                    id: 'cli',
+                    id: 'barectl',
                     title: 'barectl',
-                    detail: 'Client Protobuf / gRPC',
+                    detail: 'Commandes YAML, pod et node',
                   },
                 ],
               },
@@ -720,44 +1475,131 @@ export const projects = {
                 nodes: [
                   {
                     id: 'api',
-                    title: 'API',
-                    detail: 'gRPC + mTLS',
-                  },
-                  {
-                    id: 'store',
-                    title: 'Persistance',
-                    detail: 'etcd ou mémoire dev',
+                    title: 'API gRPC',
+                    detail: 'Validation et Protobuf',
                   },
                   {
                     id: 'scheduler',
-                    title: 'Ordonnanceur',
-                    detail: 'Choix de l’agent',
+                    title: 'Scheduler',
+                    detail: 'Choix d’un nœud prêt',
                   },
                 ],
               },
               {
-                id: 'node',
+                id: 'state',
+                title: 'État',
+                nodes: [
+                  {
+                    id: 'etcd',
+                    title: 'etcd',
+                    detail: 'Stockage persistant',
+                  },
+                  {
+                    id: 'memory',
+                    title: 'Mémoire',
+                    detail: 'Mode de dev et test',
+                  },
+                ],
+              },
+              {
+                id: 'worker',
                 title: 'Nœud',
                 nodes: [
                   {
                     id: 'agent',
                     title: 'Agent',
-                    detail: 'Reçoit les tâches',
+                    detail: 'Enregistre et suit le nœud',
+                  },
+                  {
+                    id: 'kubelet',
+                    title: 'Gestionnaire local',
+                    detail: 'Cycle de vie des workloads',
                   },
                   {
                     id: 'containerd',
                     title: 'containerd',
-                    detail: 'Gestion des conteneurs',
+                    detail: 'Conteneurs OCI',
+                  },
+                ],
+              },
+              {
+                id: 'network',
+                title: 'Réseau',
+                nodes: [
+                  {
+                    id: 'cni',
+                    title: 'barenetes-cni',
+                    detail: 'Bridge, IP et ports',
+                  },
+                  {
+                    id: 'vxlan',
+                    title: 'VXLAN',
+                    detail: 'Réseau multi-nœuds',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'cli', to: 'api', label: 'requête gRPC' },
-              { from: 'api', to: 'store', label: 'état' },
-              { from: 'api', to: 'scheduler', label: 'charge' },
-              { from: 'scheduler', to: 'agent', label: 'assigne' },
-              { from: 'agent', to: 'containerd', label: 'appelle' },
+              {
+                from: 'barectl',
+                to: 'api',
+                label: 'gRPC avec mTLS',
+              },
+              {
+                from: 'api',
+                to: 'scheduler',
+                label: 'watch des pods et nœuds',
+              },
+              {
+                from: 'scheduler',
+                to: 'api',
+                label: 'assignation',
+              },
+              {
+                from: 'api',
+                to: 'etcd',
+                label: 'état persistant',
+              },
+              {
+                from: 'api',
+                to: 'memory',
+                label: 'alternative dev/test',
+              },
+              {
+                from: 'api',
+                to: 'agent',
+                label: 'état désiré',
+              },
+              {
+                from: 'scheduler',
+                to: 'agent',
+                label: 'pod assigné',
+              },
+              {
+                from: 'agent',
+                to: 'kubelet',
+                label: 'exécute',
+              },
+              {
+                from: 'kubelet',
+                to: 'containerd',
+                label: 'cycle OCI',
+              },
+              {
+                from: 'agent',
+                to: 'cni',
+                label: 'socket Unix gRPC',
+              },
+              {
+                from: 'cni',
+                to: 'agent',
+                label: 'IP et statut',
+              },
+              {
+                from: 'cni',
+                to: 'vxlan',
+                label: 'réseau multi-nœuds',
+              },
             ],
           },
           stack: ['Rust', 'Kubernetes', 'gRPC', 'Protobuf'],
@@ -771,60 +1613,148 @@ export const projects = {
           githubUrl: 'https://github.com/laflut3/forum_angular',
           text: 'Forum Angular organisé autour de cours, de matières et de publications.',
           details:
-            'L’interface Angular présente les cours, puis leurs matières et les publications associées. PocketBase stocke ces collections et les relie aux comptes utilisateurs.',
+            'L’application Angular s’authentifie auprès de PocketBase et conserve son jeton dans localStorage. Ses services lisent et modifient les cours, matières et publications via l’API PocketBase. L’image Docker sert les fichiers compilés avec Caddy; PocketBase tourne séparément.',
           diagram: {
             summary:
-              'L’interface Angular parcourt les relations entre cours, matières et publications stockées dans PocketBase.',
+              'Le client Angular s’authentifie auprès de PocketBase puis effectue les opérations du forum avec son jeton; un conteneur Caddy distinct sert les fichiers statiques.',
             groups: [
               {
-                id: 'user',
-                title: 'Utilisateur',
+                id: 'browser',
+                title: 'Navigateur',
                 nodes: [
                   {
-                    id: 'browser',
-                    title: 'Navigateur',
-                    detail: 'Interface Angular',
+                    id: 'user',
+                    title: 'Utilisateur',
+                    detail: 'Connexion et forum',
+                  },
+                  {
+                    id: 'local',
+                    title: 'localStorage',
+                    detail: 'Jeton et identifiant',
                   },
                 ],
               },
               {
-                id: 'content',
-                title: 'Contenus',
+                id: 'frontend',
+                title: 'Angular SPA',
                 nodes: [
                   {
-                    id: 'course',
-                    title: 'Cours',
-                    detail: 'Rattaché à un compte',
+                    id: 'auth',
+                    title: 'Formulaire de connexion',
+                    detail: 'Auth PocketBase',
                   },
                   {
-                    id: 'subject',
-                    title: 'Matière',
-                    detail: 'Liée à un cours',
-                  },
-                  {
-                    id: 'post',
-                    title: 'Publication',
-                    detail: 'Liée à une matière',
+                    id: 'views',
+                    title: 'Vues et services',
+                    detail: 'Cours, matières, posts',
                   },
                 ],
               },
               {
-                id: 'storage',
-                title: 'Stockage',
+                id: 'backend',
+                title: 'PocketBase',
                 nodes: [
                   {
-                    id: 'pocketbase',
-                    title: 'PocketBase',
-                    detail: 'Collections et utilisateurs',
+                    id: 'users',
+                    title: 'Collection users',
+                    detail: 'Authentification',
+                  },
+                  {
+                    id: 'api',
+                    title: 'API PocketBase',
+                    detail: 'CRUD des collections',
+                  },
+                ],
+              },
+              {
+                id: 'records',
+                title: 'Relations',
+                nodes: [
+                  {
+                    id: 'courses',
+                    title: 'Courses',
+                    detail: 'Liées aux comptes',
+                  },
+                  {
+                    id: 'subjects',
+                    title: 'Subjects',
+                    detail: 'Liées au cours',
+                  },
+                  {
+                    id: 'posts',
+                    title: 'Posts',
+                    detail: 'Liés à la matière et auteur',
+                  },
+                ],
+              },
+              {
+                id: 'delivery',
+                title: 'Distribution',
+                nodes: [
+                  {
+                    id: 'build',
+                    title: 'Build Angular',
+                    detail: 'Fichiers navigateur',
+                  },
+                  {
+                    id: 'caddy',
+                    title: 'Caddy non-root',
+                    detail: 'Image statique sur 8080',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'browser', to: 'course', label: 'parcourt' },
-              { from: 'course', to: 'subject', label: 'contient' },
-              { from: 'subject', to: 'post', label: 'regroupe' },
-              { from: 'post', to: 'pocketbase', label: 'stocké dans' },
+              {
+                from: 'user',
+                to: 'auth',
+                label: 'se connecte',
+              },
+              {
+                from: 'auth',
+                to: 'users',
+                label: 'auth-with-password',
+              },
+              {
+                from: 'auth',
+                to: 'local',
+                label: 'enregistre le jeton',
+              },
+              {
+                from: 'local',
+                to: 'views',
+                label: 'Authorization',
+              },
+              {
+                from: 'views',
+                to: 'api',
+                label: 'requêtes CRUD',
+              },
+              {
+                from: 'api',
+                to: 'courses',
+                label: 'lit et modifie',
+              },
+              {
+                from: 'courses',
+                to: 'subjects',
+                label: 'relation',
+              },
+              {
+                from: 'subjects',
+                to: 'posts',
+                label: 'relation',
+              },
+              {
+                from: 'build',
+                to: 'caddy',
+                label: 'copie les fichiers',
+              },
+              {
+                from: 'caddy',
+                to: 'user',
+                label: 'sert la SPA',
+              },
             ],
           },
           stack: ['Angular', 'TypeScript', 'RxJS'],
@@ -1061,32 +1991,53 @@ export const projects = {
             'Requests arrive over HTTP or HTTPS. Pixie selects a site configuration from Host, resolves the requested path safely, then returns the file with its MIME type and HTTP status. The repository also provides package formats and a Helm chart.',
           diagram: {
             summary:
-              'Pixie selects a site by hostname, checks the requested path and returns the matching file.',
+              'Config loads the sites and protocols; each request is routed by hostname and served after its path is checked.',
             groups: [
               {
-                id: 'request',
-                title: 'Request',
+                id: 'config',
+                title: 'Configuration',
                 nodes: [
                   {
-                    id: 'client',
-                    title: 'HTTP(S) client',
-                    detail: 'Host + path',
+                    id: 'settings',
+                    title: 'Config file',
+                    detail: 'YAML, TOML or JSON',
+                  },
+                  {
+                    id: 'site_root',
+                    title: 'Site directories',
+                    detail: 'Named host or default site',
                   },
                 ],
               },
               {
-                id: 'routing',
-                title: 'Pixie routing',
+                id: 'listeners',
+                title: 'Protocols',
                 nodes: [
                   {
-                    id: 'site',
-                    title: 'Selected site',
-                    detail: 'Host-based config',
+                    id: 'http',
+                    title: 'HTTP/1 and HTTP/2',
+                    detail: 'TCP; optional TLS and mTLS',
+                  },
+                  {
+                    id: 'http3',
+                    title: 'HTTP/3',
+                    detail: 'QUIC; experimental, TLS required',
+                  },
+                ],
+              },
+              {
+                id: 'request',
+                title: 'Request handling',
+                nodes: [
+                  {
+                    id: 'host',
+                    title: 'Site selection',
+                    detail: 'Host or authority',
                   },
                   {
                     id: 'path',
-                    title: 'Resolved path',
-                    detail: 'Access checked',
+                    title: 'Safe path resolution',
+                    detail: 'Index, HTML and optional SPA fallback',
                   },
                 ],
               },
@@ -1097,15 +2048,52 @@ export const projects = {
                   {
                     id: 'file',
                     title: 'Static file',
-                    detail: 'MIME type + HTTP status',
+                    detail: 'Read stays inside root',
+                  },
+                  {
+                    id: 'http_response',
+                    title: 'HTTP response',
+                    detail: 'MIME, status, length; HEAD has no body',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'client', to: 'site', label: 'Host' },
-              { from: 'site', to: 'path', label: 'site rules' },
-              { from: 'path', to: 'file', label: 'read' },
+              {
+                from: 'settings',
+                to: 'site_root',
+                label: 'loads sites',
+              },
+              {
+                from: 'http',
+                to: 'host',
+                label: 'request',
+              },
+              {
+                from: 'http3',
+                to: 'host',
+                label: 'request',
+              },
+              {
+                from: 'host',
+                to: 'path',
+                label: 'path',
+              },
+              {
+                from: 'site_root',
+                to: 'host',
+                label: 'site rules',
+              },
+              {
+                from: 'path',
+                to: 'file',
+                label: 'allowed path',
+              },
+              {
+                from: 'file',
+                to: 'http_response',
+                label: 'content',
+              },
             ],
           },
           stack: ['Rust', 'HTTP', 'Docker'],
@@ -1119,66 +2107,178 @@ export const projects = {
           githubUrl: 'https://github.com/laflut3/let-note',
           text: 'A university application with a React interface, Rust API and PostgreSQL database.',
           details:
-            'Student and administration areas use the Axum API. It handles application routes and reads or writes data in PostgreSQL. Database migrations run at startup; Compose files and Kubernetes charts describe the available deployments.',
+            'The student, class-delegate and administration areas use the Axum API with role-scoped routes. PostgreSQL stores accounts and academic data; S3-compatible storage holds photos and resources. Compose and Helm run SQL migrations in separate jobs. SMTP handles account emails, and Vault supplies backend secrets.',
           diagram: {
             summary:
-              'The React interface calls the Axum API, which applies application rules and exchanges data with PostgreSQL.',
+              'User roles use the React interface and Axum API; the API connects to PostgreSQL and object storage, while migrations and email services run in separate flows.',
             groups: [
               {
-                id: 'users',
-                title: 'Users',
+                id: 'profiles',
+                title: 'Roles',
                 nodes: [
                   {
                     id: 'student',
                     title: 'Student',
-                    detail: 'Courses and tracking',
+                    detail: 'Courses and progress',
+                  },
+                  {
+                    id: 'delegate',
+                    title: 'Class delegate',
+                    detail: 'Manages assigned promotion',
                   },
                   {
                     id: 'admin',
                     title: 'Administration',
-                    detail: 'Content management',
+                    detail: 'Global management',
                   },
                 ],
               },
               {
-                id: 'application',
-                title: 'Application',
+                id: 'frontend',
+                title: 'Interface',
                 nodes: [
                   {
-                    id: 'frontend',
+                    id: 'react',
                     title: 'React + Vite',
-                    detail: 'Web interface',
+                    detail: 'Role-aware pages',
                   },
                   {
-                    id: 'api',
-                    title: 'Axum API',
-                    detail: 'App routes + auth',
+                    id: 'session',
+                    title: 'Session',
+                    detail: 'Cookie and protected routes',
                   },
                 ],
               },
               {
-                id: 'data',
-                title: 'Data',
+                id: 'api',
+                title: 'Axum API',
+                nodes: [
+                  {
+                    id: 'auth',
+                    title: 'Authentication',
+                    detail: 'Sign-in and account',
+                  },
+                  {
+                    id: 'academic',
+                    title: 'Academic areas',
+                    detail: 'Courses, homework, events',
+                  },
+                  {
+                    id: 'admin_routes',
+                    title: 'Admin routes',
+                    detail: 'Users and content',
+                  },
+                ],
+              },
+              {
+                id: 'storage',
+                title: 'Storage',
+                nodes: [
+                  {
+                    id: 'postgres',
+                    title: 'PostgreSQL',
+                    detail: 'Accounts and app data',
+                  },
+                  {
+                    id: 's3',
+                    title: 'S3 storage',
+                    detail: 'Photos and resources',
+                  },
+                ],
+              },
+              {
+                id: 'operations',
+                title: 'Operations',
                 nodes: [
                   {
                     id: 'migrations',
-                    title: 'SQL migrations',
-                    detail: 'Applied at startup',
+                    title: 'Migration job',
+                    detail: 'Compose or Helm',
                   },
                   {
-                    id: 'database',
-                    title: 'PostgreSQL',
-                    detail: 'Application data',
+                    id: 'smtp',
+                    title: 'SMTP',
+                    detail: 'Verification and recovery',
+                  },
+                  {
+                    id: 'vault',
+                    title: 'Vault',
+                    detail: 'Backend secrets',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'student', to: 'frontend', label: 'uses' },
-              { from: 'admin', to: 'frontend', label: 'manages' },
-              { from: 'frontend', to: 'api', label: '/api requests' },
-              { from: 'api', to: 'database', label: 'SQL queries' },
-              { from: 'migrations', to: 'database', label: 'schema' },
+              {
+                from: 'student',
+                to: 'react',
+                label: 'uses',
+              },
+              {
+                from: 'delegate',
+                to: 'react',
+                label: 'manages promotion',
+              },
+              {
+                from: 'admin',
+                to: 'react',
+                label: 'administers',
+              },
+              {
+                from: 'react',
+                to: 'session',
+                label: 'session',
+              },
+              {
+                from: 'session',
+                to: 'auth',
+                label: 'cookie',
+              },
+              {
+                from: 'react',
+                to: 'academic',
+                label: '/api',
+              },
+              {
+                from: 'react',
+                to: 'admin_routes',
+                label: 'role-based /api',
+              },
+              {
+                from: 'auth',
+                to: 'postgres',
+                label: 'accounts',
+              },
+              {
+                from: 'academic',
+                to: 'postgres',
+                label: 'data',
+              },
+              {
+                from: 'academic',
+                to: 's3',
+                label: 'files',
+              },
+              {
+                from: 'admin_routes',
+                to: 'postgres',
+                label: 'management',
+              },
+              {
+                from: 'migrations',
+                to: 'postgres',
+                label: 'SQL schema',
+              },
+              {
+                from: 'auth',
+                to: 'smtp',
+                label: 'email',
+              },
+              {
+                from: 'vault',
+                to: 'auth',
+                label: 'startup secrets',
+              },
             ],
           },
           stack: ['React', 'Vite', 'Rust', 'Kubernetes'],
@@ -1192,60 +2292,164 @@ export const projects = {
           githubUrl: 'https://github.com/laflut3/DO_royal',
           text: 'A multiplayer battle royale game built with Java and JavaScript for a university project.',
           details:
-            'The Phaser client sends player actions to the Java server through the `/game` WebSocket. Server services manage players and game sessions, then broadcast updates to connected clients, including spectators.',
+            'HTTP routes handle accounts and the shop; gameplay uses the `/game` WebSocket. Match sessions stay in server memory, separate from account data that can be stored in PostgreSQL. The code does not define a distinct spectator role.',
           diagram: {
             summary:
-              'Phaser clients exchange actions and game state with the Java server over WebSocket.',
+              'The Phaser client uses HTTP routes for accounts and a WebSocket for gameplay; game sessions stay in memory, separate from account data.',
             groups: [
               {
-                id: 'clients',
-                title: 'Game clients',
-                nodes: [
-                  {
-                    id: 'players',
-                    title: 'Players',
-                    detail: 'Movement and actions',
-                  },
-                  {
-                    id: 'spectators',
-                    title: 'Spectators',
-                    detail: 'Watch a live game',
-                  },
-                ],
-              },
-              {
-                id: 'transport',
-                title: 'Connection',
+                id: 'client',
+                title: 'Browser',
                 nodes: [
                   {
                     id: 'phaser',
                     title: 'Phaser client',
-                    detail: 'WebSocket `/game`',
+                    detail: 'Matches and actions',
+                  },
+                  {
+                    id: 'auth_ui',
+                    title: 'Account screen',
+                    detail: 'Sign-in and shop',
                   },
                 ],
               },
               {
-                id: 'server',
-                title: 'Java server',
+                id: 'accounts',
+                title: 'HTTP accounts',
                 nodes: [
                   {
-                    id: 'game',
+                    id: 'account_api',
+                    title: 'Javalin routes',
+                    detail: 'Auth and shop',
+                  },
+                  {
+                    id: 'account_service',
+                    title: 'AccountService',
+                    detail: 'Accounts and rewards',
+                  },
+                ],
+              },
+              {
+                id: 'realtime',
+                title: 'WebSocket /game',
+                nodes: [
+                  {
+                    id: 'socket',
+                    title: 'SocketHandler',
+                    detail: 'Game messages',
+                  },
+                  {
+                    id: 'guard',
+                    title: 'Chat guard',
+                    detail: 'Validation and rate limits',
+                  },
+                ],
+              },
+              {
+                id: 'game',
+                title: 'Match state',
+                nodes: [
+                  {
+                    id: 'game_service',
                     title: 'GameService',
-                    detail: 'Sessions and game state',
+                    detail: 'In-memory sessions',
+                  },
+                  {
+                    id: 'player_service',
+                    title: 'PlayerService',
+                    detail: 'Players and visibility',
+                  },
+                ],
+              },
+              {
+                id: 'delivery',
+                title: 'Broadcast',
+                nodes: [
+                  {
+                    id: 'movement',
+                    title: 'MovementBroadcastService',
+                    detail: 'Batches movement, 66 ms',
                   },
                   {
                     id: 'broadcast',
                     title: 'BroadcastService',
-                    detail: 'Client updates',
+                    detail: 'State, chat and bullets',
+                  },
+                ],
+              },
+              {
+                id: 'persistence',
+                title: 'Persistent accounts',
+                nodes: [
+                  {
+                    id: 'postgres',
+                    title: 'Optional PostgreSQL',
+                    detail: 'Accounts, skins, rewards',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'players', to: 'phaser', label: 'actions' },
-              { from: 'spectators', to: 'phaser', label: 'connect' },
-              { from: 'phaser', to: 'game', label: 'WebSocket' },
-              { from: 'game', to: 'broadcast', label: 'game state' },
+              {
+                from: 'phaser',
+                to: 'socket',
+                label: 'WebSocket actions',
+              },
+              {
+                from: 'auth_ui',
+                to: 'account_api',
+                label: 'HTTP requests',
+              },
+              {
+                from: 'account_api',
+                to: 'account_service',
+                label: 'authenticates',
+              },
+              {
+                from: 'account_service',
+                to: 'postgres',
+                label: 'persists accounts',
+              },
+              {
+                from: 'socket',
+                to: 'game_service',
+                label: 'creates and updates',
+              },
+              {
+                from: 'socket',
+                to: 'player_service',
+                label: 'resolves player',
+              },
+              {
+                from: 'socket',
+                to: 'guard',
+                label: 'checks chat',
+              },
+              {
+                from: 'game_service',
+                to: 'movement',
+                label: 'movement updates',
+              },
+              {
+                from: 'player_service',
+                to: 'broadcast',
+                label: 'visible state',
+              },
+              {
+                from: 'movement',
+                to: 'broadcast',
+                label: 'batched updates',
+              },
+              {
+                from: 'broadcast',
+                to: 'phaser',
+                label: 'state and events',
+              },
+              {
+                from: 'game_service',
+                to: 'account_service',
+                label: 'finished match; reward',
+              },
             ],
           },
           stack: ['Java', 'JavaScript'],
@@ -1259,64 +2463,163 @@ export const projects = {
           githubUrl: 'https://github.com/laflut3/Rust-based-project',
           text: 'A Rust template that automates checks, Docker builds and releases.',
           details:
-            'The application code still prints a Hello World message. GitHub Actions runs tests, quality checks and Trivy, then can build a Docker image and prepare a release.',
+            'The application still prints Hello World. Tests, quality checks and Trivy scans are separate workflows from the image build. On `main`, a workflow publishes an SHA-tagged multi-architecture image; a separate release workflow can add a version tag.',
           diagram: {
             summary:
-              'CI runs the template checks before building the image and creating a release.',
+              'PR checks, image builds and releases are separate workflows; a release versions an existing SHA image already published to GHCR.',
             groups: [
               {
                 id: 'source',
-                title: 'Rust repository',
+                title: 'Template',
                 nodes: [
                   {
                     id: 'code',
-                    title: 'Service code',
-                    detail: 'Hello World starting point',
+                    title: 'Rust service',
+                    detail: 'Hello World example',
+                  },
+                  {
+                    id: 'tests_src',
+                    title: 'Tests',
+                    detail: 'Template tests',
                   },
                 ],
               },
               {
-                id: 'checks',
-                title: 'GitHub Actions',
+                id: 'pr_checks',
+                title: 'PR and schedule',
                 nodes: [
-                  { id: 'tests', title: 'Tests', detail: 'Cargo test' },
+                  {
+                    id: 'tests',
+                    title: 'Cargo test',
+                    detail: 'Test workflow',
+                  },
                   {
                     id: 'quality',
                     title: 'Quality',
-                    detail: 'Repository checks',
+                    detail: 'Format and lint',
                   },
                   {
-                    id: 'security',
-                    title: 'Security',
-                    detail: 'Trivy scan',
+                    id: 'trivy',
+                    title: 'Trivy',
+                    detail: 'Scheduled and PR scans',
+                  },
+                ],
+              },
+              {
+                id: 'image',
+                title: 'Image build',
+                nodes: [
+                  {
+                    id: 'docker_build',
+                    title: 'Multi-arch build',
+                    detail: 'amd64 and arm64',
+                  },
+                  {
+                    id: 'pr_image',
+                    title: 'Pull request',
+                    detail: 'Build without publishing',
+                  },
+                  {
+                    id: 'main_image',
+                    title: 'Push to main',
+                    detail: 'Publish SHA to GHCR',
+                  },
+                ],
+              },
+              {
+                id: 'registry',
+                title: 'Registry',
+                nodes: [
+                  {
+                    id: 'ghcr_arch',
+                    title: 'Per-arch images',
+                    detail: 'OCI',
+                  },
+                  {
+                    id: 'manifest',
+                    title: 'Multi-arch manifest',
+                    detail: 'SHA tag on main',
                   },
                 ],
               },
               {
                 id: 'release',
-                title: 'Delivery',
+                title: 'Version tag',
                 nodes: [
                   {
-                    id: 'image',
-                    title: 'Docker image',
-                    detail: 'Container build',
+                    id: 'semver',
+                    title: 'SemVer validation',
+                    detail: 'v* tag or manual run',
                   },
                   {
-                    id: 'tag',
-                    title: 'Release',
-                    detail: 'Version published',
+                    id: 'release_image',
+                    title: 'Image alias',
+                    detail: 'Checks SHA in GHCR',
+                  },
+                  {
+                    id: 'github_release',
+                    title: 'GitHub Release',
+                    detail: 'Configured workflow',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'code', to: 'tests', label: 'tests' },
-              { from: 'code', to: 'quality', label: 'checks' },
-              { from: 'code', to: 'security', label: 'scans' },
-              { from: 'tests', to: 'image', label: 'tests pass' },
-              { from: 'quality', to: 'image', label: 'checks pass' },
-              { from: 'security', to: 'image', label: 'scan complete' },
-              { from: 'image', to: 'tag', label: 'versions' },
+              {
+                from: 'code',
+                to: 'tests',
+                label: 'source',
+              },
+              {
+                from: 'tests_src',
+                to: 'tests',
+                label: 'runs',
+              },
+              {
+                from: 'code',
+                to: 'quality',
+                label: 'source',
+              },
+              {
+                from: 'code',
+                to: 'trivy',
+                label: 'source',
+              },
+              {
+                from: 'code',
+                to: 'docker_build',
+                label: 'Dockerfile',
+              },
+              {
+                from: 'docker_build',
+                to: 'pr_image',
+                label: 'PR: no push',
+              },
+              {
+                from: 'docker_build',
+                to: 'ghcr_arch',
+                label: 'main only',
+              },
+              {
+                from: 'ghcr_arch',
+                to: 'manifest',
+                label: 'merges architectures',
+              },
+              {
+                from: 'manifest',
+                to: 'semver',
+                label: 'existing SHA image',
+              },
+              {
+                from: 'semver',
+                to: 'release_image',
+                label: 'validates version',
+              },
+              {
+                from: 'release_image',
+                to: 'github_release',
+                label: 'creates release',
+              },
             ],
           },
           stack: ['Rust', 'GitHub Actions', 'CI/CD', 'Docker'],
@@ -1333,53 +2636,161 @@ export const projects = {
             'TanStack Router selects the French or English routes. Text comes from locale catalogs; pages share a React layout and update their metadata for the active route.',
           diagram: {
             summary:
-              'The route selects a language and page, then the React layout displays matching content and metadata.',
+              'The browser resolves a localized route, loads content and renders the page; metadata and SEO files complement each view, while CI builds static files.',
             groups: [
               {
-                id: 'visitor',
-                title: 'Visitor',
+                id: 'entry',
+                title: 'Web entry',
                 nodes: [
-                  { id: 'browser', title: 'Browser', detail: 'Portfolio URL' },
+                  {
+                    id: 'url',
+                    title: 'URL',
+                    detail: 'French or English route',
+                  },
+                  {
+                    id: 'shell',
+                    title: 'index.html',
+                    detail: 'Static shell',
+                  },
                 ],
               },
               {
                 id: 'routing',
-                title: 'Routing',
+                title: 'Application',
                 nodes: [
                   {
-                    id: 'locale',
-                    title: 'FR / EN route',
-                    detail: 'TanStack Router',
+                    id: 'router',
+                    title: 'TanStack Router',
+                    detail: 'Profile, projects, contact',
                   },
                   {
-                    id: 'copy',
-                    title: 'Localized text',
-                    detail: 'Locale catalogs',
+                    id: 'i18n',
+                    title: 'I18nProvider',
+                    detail: 'French and English catalogs',
                   },
                 ],
               },
               {
-                id: 'page',
-                title: 'React page',
+                id: 'render',
+                title: 'Rendering',
                 nodes: [
                   {
-                    id: 'content',
-                    title: 'Page content',
-                    detail: 'Profile, projects, skills',
+                    id: 'page',
+                    title: 'React page',
+                    detail: 'Sections and shared components',
                   },
                   {
-                    id: 'metadata',
-                    title: 'Metadata',
-                    detail: 'Title and SEO',
+                    id: 'layout',
+                    title: 'Layout',
+                    detail: 'Navigation, footer, theme',
+                  },
+                ],
+              },
+              {
+                id: 'behavior',
+                title: 'Interactions',
+                nodes: [
+                  {
+                    id: 'theme',
+                    title: 'Theme',
+                    detail: 'Local or system preference',
+                  },
+                  {
+                    id: 'motion',
+                    title: 'GSAP',
+                    detail: 'Scroll and reveals; reduced when requested',
+                  },
+                ],
+              },
+              {
+                id: 'metadata',
+                title: 'Search metadata',
+                nodes: [
+                  {
+                    id: 'head',
+                    title: 'Page metadata',
+                    detail: 'Canonical and hreflang',
+                  },
+                  {
+                    id: 'public_seo',
+                    title: 'Public files',
+                    detail: 'robots, sitemap and llms.txt',
+                  },
+                ],
+              },
+              {
+                id: 'ci',
+                title: 'CI',
+                nodes: [
+                  {
+                    id: 'quality',
+                    title: 'Lint and format',
+                    detail: 'GitHub Actions',
+                  },
+                  {
+                    id: 'build',
+                    title: 'Build',
+                    detail: 'TypeScript and Vite; dist artifact',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'browser', to: 'locale', label: 'URL' },
-              { from: 'locale', to: 'copy', label: 'selects language' },
-              { from: 'copy', to: 'content', label: 'provides text' },
-              { from: 'locale', to: 'metadata', label: 'sets page data' },
+              {
+                from: 'url',
+                to: 'router',
+                label: 'resolves',
+              },
+              {
+                from: 'shell',
+                to: 'router',
+                label: 'mounts React',
+              },
+              {
+                from: 'router',
+                to: 'i18n',
+                label: 'locale',
+              },
+              {
+                from: 'i18n',
+                to: 'page',
+                label: 'copy and data',
+              },
+              {
+                from: 'page',
+                to: 'layout',
+                label: 'renders inside',
+              },
+              {
+                from: 'layout',
+                to: 'theme',
+                label: 'applies',
+              },
+              {
+                from: 'layout',
+                to: 'motion',
+                label: 'motion preferences',
+              },
+              {
+                from: 'router',
+                to: 'head',
+                label: 'current route',
+              },
+              {
+                from: 'head',
+                to: 'public_seo',
+                label: 'complements',
+              },
+              {
+                from: 'quality',
+                to: 'build',
+                label: 'separate workflows',
+              },
+              {
+                from: 'build',
+                to: 'shell',
+                label: 'generates dist',
+              },
             ],
           },
           stack: ['React', 'TypeScript', 'Vite', 'i18n'],
@@ -1461,44 +2872,55 @@ export const projects = {
             'The React frontend calls a Fastify API, which validates input with Zod and accesses PostgreSQL through Kysely. Docker Compose is used for local startup; Helm and Argo CD handle Kubernetes delivery.',
           diagram: {
             summary:
-              'Frontend requests pass through Fastify and Kysely before reaching PostgreSQL.',
+              'The React frontend calls Fastify and its Zod validation; Kysely builds PostgreSQL queries. The portfolio also describes local and Kubernetes paths.',
             groups: [
               {
-                id: 'client',
-                title: 'Interface',
+                id: 'users',
+                title: 'Users',
                 nodes: [
                   {
                     id: 'user',
-                    title: 'User',
-                    detail: 'Collaboration tools',
+                    title: 'Members',
+                    detail: 'Collaboration use cases',
                   },
+                ],
+              },
+              {
+                id: 'frontend',
+                title: 'Frontend',
+                nodes: [
                   {
-                    id: 'frontend',
-                    title: 'React frontend',
+                    id: 'react',
+                    title: 'React',
                     detail: 'Web interface',
                   },
                 ],
               },
               {
-                id: 'service',
+                id: 'api',
                 title: 'API',
                 nodes: [
                   {
-                    id: 'api',
+                    id: 'fastify',
                     title: 'Fastify',
-                    detail: 'Input checked by Zod',
+                    detail: 'HTTP routes',
                   },
                   {
-                    id: 'query',
-                    title: 'Kysely',
-                    detail: 'Typed SQL queries',
+                    id: 'zod',
+                    title: 'Zod',
+                    detail: 'Input validation',
                   },
                 ],
               },
               {
-                id: 'data',
+                id: 'database',
                 title: 'Data',
                 nodes: [
+                  {
+                    id: 'kysely',
+                    title: 'Kysely',
+                    detail: 'Typed SQL queries',
+                  },
                   {
                     id: 'postgres',
                     title: 'PostgreSQL',
@@ -1506,12 +2928,69 @@ export const projects = {
                   },
                 ],
               },
+              {
+                id: 'delivery',
+                title: 'Described execution',
+                nodes: [
+                  {
+                    id: 'compose',
+                    title: 'Docker Compose',
+                    detail: 'Local startup',
+                  },
+                  {
+                    id: 'helm',
+                    title: 'Helm chart',
+                    detail: 'Cluster configuration',
+                  },
+                  {
+                    id: 'argocd',
+                    title: 'Argo CD',
+                    detail: 'Kubernetes sync',
+                  },
+                ],
+              },
             ],
             edges: [
-              { from: 'user', to: 'frontend', label: 'uses' },
-              { from: 'frontend', to: 'api', label: 'API requests' },
-              { from: 'api', to: 'query', label: 'validated data' },
-              { from: 'query', to: 'postgres', label: 'SQL' },
+              {
+                from: 'user',
+                to: 'react',
+                label: 'uses',
+              },
+              {
+                from: 'react',
+                to: 'fastify',
+                label: 'API requests',
+              },
+              {
+                from: 'fastify',
+                to: 'zod',
+                label: 'validates',
+              },
+              {
+                from: 'zod',
+                to: 'kysely',
+                label: 'accepted input',
+              },
+              {
+                from: 'kysely',
+                to: 'postgres',
+                label: 'SQL',
+              },
+              {
+                from: 'compose',
+                to: 'react',
+                label: 'runs locally',
+              },
+              {
+                from: 'helm',
+                to: 'argocd',
+                label: 'describes delivery',
+              },
+              {
+                from: 'argocd',
+                to: 'fastify',
+                label: 'deploys on Kubernetes',
+              },
             ],
           },
           stack: [
@@ -1537,87 +3016,216 @@ export const projects = {
             'The engine validates the YAML, builds a DAG and runs its steps in dependency order. Providers combine blocks, including Whisper for transcription and FFmpeg for video processing; the cache and step state help with reruns.',
           diagram: {
             summary:
-              'The YAML is validated and converted into a DAG; the executor runs blocks and writes video artifacts.',
+              'The CLI validates a local pipeline, builds a DAG and runs its blocks; analyze is a separate command, and channels connect steps.',
             groups: [
               {
-                id: 'input',
-                title: 'Inputs',
+                id: 'cli',
+                title: 'CLI',
                 nodes: [
                   {
-                    id: 'yaml',
-                    title: 'YAML pipeline',
-                    detail: 'Steps and settings',
+                    id: 'init',
+                    title: 'init',
+                    detail: 'Creates starter YAML',
                   },
                   {
-                    id: 'video',
-                    title: 'Source video',
-                    detail: 'Local file',
+                    id: 'validate',
+                    title: 'validate',
+                    detail: 'Checks a pipeline',
+                  },
+                  {
+                    id: 'run',
+                    title: 'run',
+                    detail: 'Runs the pipeline',
+                  },
+                  {
+                    id: 'analyze',
+                    title: 'analyze',
+                    detail: 'Separate optional path',
                   },
                 ],
               },
               {
-                id: 'engine',
-                title: 'Engine',
+                id: 'inputs',
+                title: 'Local inputs',
                 nodes: [
                   {
-                    id: 'validate',
-                    title: 'Validation',
-                    detail: 'Checked configuration',
+                    id: 'yaml',
+                    title: 'Pipeline YAML',
+                    detail: 'Blocks, links and variables',
+                  },
+                  {
+                    id: 'media',
+                    title: 'Media',
+                    detail: 'Local video or image folder',
+                  },
+                ],
+              },
+              {
+                id: 'plan',
+                title: 'Validation and plan',
+                nodes: [
+                  {
+                    id: 'validator',
+                    title: 'Validator',
+                    detail: 'Fields, blocks and references',
                   },
                   {
                     id: 'dag',
                     title: 'DAG',
-                    detail: 'Dependency order',
-                  },
-                  {
-                    id: 'executor',
-                    title: 'Executor',
-                    detail: 'Providers and blocks',
+                    detail: 'Dependencies and topological order',
                   },
                 ],
               },
               {
-                id: 'work',
-                title: 'Processing',
+                id: 'execution',
+                title: 'Execution',
                 nodes: [
                   {
-                    id: 'transcription',
-                    title: 'Whisper',
-                    detail: 'Audio transcription',
+                    id: 'scheduler',
+                    title: 'Scheduler',
+                    detail: 'Independent steps',
                   },
                   {
-                    id: 'ffmpeg',
-                    title: 'FFmpeg',
-                    detail: 'Cutting and encoding',
+                    id: 'matrix',
+                    title: 'Matrix',
+                    detail: 'Pipeline variants',
                   },
                   {
-                    id: 'cache',
-                    title: 'State and cache',
-                    detail: 'Step reruns',
+                    id: 'state',
+                    title: 'RunContext and cache',
+                    detail: 'State and reruns',
                   },
                 ],
               },
               {
-                id: 'output',
-                title: 'Output',
+                id: 'blocks',
+                title: 'Media blocks',
+                nodes: [
+                  {
+                    id: 'ffmpeg',
+                    title: 'Media processing',
+                    detail: 'FFmpeg via imageio-ffmpeg',
+                  },
+                  {
+                    id: 'whisper',
+                    title: 'Transcription',
+                    detail: 'Local faster-whisper',
+                  },
+                  {
+                    id: 'channels',
+                    title: 'Channels',
+                    detail: 'Emitted and consumed values',
+                  },
+                ],
+              },
+              {
+                id: 'outputs',
+                title: 'Local outputs',
                 nodes: [
                   {
                     id: 'artifacts',
-                    title: 'Video artifacts',
-                    detail: 'Exported files',
+                    title: 'Rendered media',
+                    detail: 'Output directory',
+                  },
+                  {
+                    id: 'checkpoints',
+                    title: 'Intermediate state',
+                    detail: '.lemontage',
+                  },
+                  {
+                    id: 'vso',
+                    title: 'VSO analysis',
+                    detail: 'Optional JSON manifest',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'yaml', to: 'validate', label: 'loads' },
-              { from: 'validate', to: 'dag', label: 'checks' },
-              { from: 'dag', to: 'executor', label: 'orders' },
-              { from: 'video', to: 'executor', label: 'source' },
-              { from: 'executor', to: 'transcription', label: 'audio block' },
-              { from: 'executor', to: 'ffmpeg', label: 'video block' },
-              { from: 'executor', to: 'cache', label: 'records' },
-              { from: 'ffmpeg', to: 'artifacts', label: 'exports' },
+              {
+                from: 'init',
+                to: 'yaml',
+                label: 'generates',
+              },
+              {
+                from: 'yaml',
+                to: 'validator',
+                label: 'loads',
+              },
+              {
+                from: 'media',
+                to: 'validator',
+                label: 'referenced by',
+              },
+              {
+                from: 'validate',
+                to: 'validator',
+                label: 'checks',
+              },
+              {
+                from: 'run',
+                to: 'validator',
+                label: 'validates before execution',
+              },
+              {
+                from: 'validator',
+                to: 'dag',
+                label: 'builds',
+              },
+              {
+                from: 'run',
+                to: 'dag',
+                label: 'runs',
+              },
+              {
+                from: 'dag',
+                to: 'scheduler',
+                label: 'plan',
+              },
+              {
+                from: 'scheduler',
+                to: 'matrix',
+                label: 'expands',
+              },
+              {
+                from: 'matrix',
+                to: 'channels',
+                label: 'feeds',
+              },
+              {
+                from: 'channels',
+                to: 'ffmpeg',
+                label: 'inputs',
+              },
+              {
+                from: 'channels',
+                to: 'whisper',
+                label: 'audio',
+              },
+              {
+                from: 'ffmpeg',
+                to: 'artifacts',
+                label: 'renders',
+              },
+              {
+                from: 'whisper',
+                to: 'artifacts',
+                label: 'text',
+              },
+              {
+                from: 'scheduler',
+                to: 'state',
+                label: 'stores',
+              },
+              {
+                from: 'state',
+                to: 'checkpoints',
+                label: 'checkpoint',
+              },
+              {
+                from: 'analyze',
+                to: 'vso',
+                label: 'optionally produces',
+              },
             ],
           },
           stack: ['Python', 'YAML', 'FFmpeg', 'Whisper', 'Docker'],
@@ -1635,69 +3243,150 @@ export const projects = {
             'Players explore a 3D campus and use the mini-map and compass to find points of interest. Reaching a point opens a quiz or other content; answers and discoveries advance quests, with progress saved in the browser.',
           diagram: {
             summary:
-              'Exploration leads to points of interest; answers advance quests and local progress.',
+              'The 3D campus links exploration to points of interest and player progress; PeerJS provides signaling for an optional WebRTC multiplayer path.',
             groups: [
               {
-                id: 'player',
-                title: 'Player',
+                id: 'browser',
+                title: 'Browser',
                 nodes: [
                   {
-                    id: 'explore',
-                    title: 'Explore the campus',
-                    detail: 'Move through the 3D scene',
+                    id: 'react',
+                    title: 'React + Vite',
+                    detail: 'Web application',
                   },
                 ],
               },
               {
                 id: 'world',
-                title: 'Game world',
+                title: '3D campus',
                 nodes: [
                   {
-                    id: 'poi',
-                    title: 'Point of interest',
-                    detail: 'Nearby interaction',
+                    id: 'scene',
+                    title: 'React Three Fiber',
+                    detail: 'Three.js scene',
                   },
                   {
-                    id: 'content',
-                    title: 'Quiz or content',
-                    detail: 'Question or resource',
+                    id: 'player',
+                    title: 'Player',
+                    detail: 'Movement and camera',
                   },
                 ],
               },
               {
-                id: 'progression',
+                id: 'poi',
+                title: 'Points of interest',
+                nodes: [
+                  {
+                    id: 'quiz',
+                    title: 'Quizzes',
+                    detail: 'Answers and goals',
+                  },
+                  {
+                    id: 'facts',
+                    title: 'Content',
+                    detail: 'Facts and videos',
+                  },
+                  {
+                    id: 'chatbot',
+                    title: 'Gemini chatbot',
+                    detail: 'Optional; API key required',
+                  },
+                ],
+              },
+              {
+                id: 'progress',
                 title: 'Progress',
                 nodes: [
                   {
                     id: 'quests',
                     title: 'Quests and XP',
-                    detail: 'Answers and discoveries',
+                    detail: 'Completed challenges',
                   },
                   {
                     id: 'badges',
-                    title: 'Levels and badges',
-                    detail: 'Completed goals',
+                    title: 'Level and badges',
+                    detail: 'Player progress',
+                  },
+                  {
+                    id: 'local',
+                    title: 'localStorage',
+                    detail: 'Browser save',
                   },
                 ],
               },
               {
-                id: 'storage',
-                title: 'Save',
+                id: 'multiplayer',
+                title: 'Optional multiplayer',
                 nodes: [
                   {
-                    id: 'local',
-                    title: 'Browser',
-                    detail: 'localStorage',
+                    id: 'peerjs',
+                    title: 'PeerJS',
+                    detail: 'Signaling',
+                  },
+                  {
+                    id: 'webrtc',
+                    title: 'WebRTC',
+                    detail: 'Positions and rotations',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'explore', to: 'poi', label: 'approaches' },
-              { from: 'poi', to: 'content', label: 'opens' },
-              { from: 'content', to: 'quests', label: 'advances' },
-              { from: 'quests', to: 'badges', label: 'earns' },
-              { from: 'badges', to: 'local', label: 'saves' },
+              {
+                from: 'react',
+                to: 'scene',
+                label: 'renders',
+              },
+              {
+                from: 'scene',
+                to: 'player',
+                label: 'controls',
+              },
+              {
+                from: 'player',
+                to: 'quiz',
+                label: 'opens a POI',
+              },
+              {
+                from: 'player',
+                to: 'facts',
+                label: 'opens a POI',
+              },
+              {
+                from: 'player',
+                to: 'chatbot',
+                label: 'opens when configured',
+              },
+              {
+                from: 'quiz',
+                to: 'quests',
+                label: 'completes',
+              },
+              {
+                from: 'facts',
+                to: 'quests',
+                label: 'discovery',
+              },
+              {
+                from: 'quests',
+                to: 'badges',
+                label: 'advances',
+              },
+              {
+                from: 'badges',
+                to: 'local',
+                label: 'saves',
+              },
+              {
+                from: 'peerjs',
+                to: 'webrtc',
+                label: 'establishes connection',
+              },
+              {
+                from: 'webrtc',
+                to: 'scene',
+                label: 'syncs players',
+              },
             ],
           },
           stack: ['React', 'React Three Fiber', 'Three.js', 'PeerJS', 'Vite'],
@@ -1711,19 +3400,19 @@ export const projects = {
           githubUrl: 'https://github.com/do-2k25-28/Barenetes',
           text: 'An educational Kubernetes control-plane prototype written in Rust.',
           details:
-            'The barectl CLI calls a Protobuf-defined gRPC API. The API sends workloads to the scheduler, which assigns them to agents; agents then communicate with containerd. The repository is in early development and does not present CNI networking as operational.',
+            'The barectl CLI calls a Protobuf-defined gRPC API. The API sends workloads to the scheduler, which assigns them to agents; agents then communicate with containerd. The repository is still early-stage and not production-ready. Its CNI is integrated with the agent and has multi-node network integration coverage.',
           diagram: {
             summary:
-              'barectl sends a request to the API; the scheduler selects an agent, which passes work to containerd.',
+              'barectl controls the API; the scheduler assigns pods, the agent calls containerd and the CNI configures networking. The project is early-stage and not production-ready.',
             groups: [
               {
-                id: 'command',
-                title: 'Command',
+                id: 'operator',
+                title: 'Operator',
                 nodes: [
                   {
-                    id: 'cli',
+                    id: 'barectl',
                     title: 'barectl',
-                    detail: 'Protobuf / gRPC client',
+                    detail: 'YAML, pod and node commands',
                   },
                 ],
               },
@@ -1733,44 +3422,131 @@ export const projects = {
                 nodes: [
                   {
                     id: 'api',
-                    title: 'API',
-                    detail: 'gRPC + mTLS',
-                  },
-                  {
-                    id: 'store',
-                    title: 'Persistence',
-                    detail: 'etcd or dev memory',
+                    title: 'gRPC API',
+                    detail: 'Validation and Protobuf',
                   },
                   {
                     id: 'scheduler',
                     title: 'Scheduler',
-                    detail: 'Selects an agent',
+                    detail: 'Chooses a ready node',
                   },
                 ],
               },
               {
-                id: 'node',
+                id: 'state',
+                title: 'State',
+                nodes: [
+                  {
+                    id: 'etcd',
+                    title: 'etcd',
+                    detail: 'Persistent store',
+                  },
+                  {
+                    id: 'memory',
+                    title: 'Memory',
+                    detail: 'Development and test mode',
+                  },
+                ],
+              },
+              {
+                id: 'worker',
                 title: 'Node',
                 nodes: [
                   {
                     id: 'agent',
                     title: 'Agent',
-                    detail: 'Receives tasks',
+                    detail: 'Registers and tracks node',
+                  },
+                  {
+                    id: 'kubelet',
+                    title: 'Local manager',
+                    detail: 'Workload lifecycle',
                   },
                   {
                     id: 'containerd',
                     title: 'containerd',
-                    detail: 'Container runtime',
+                    detail: 'OCI containers',
+                  },
+                ],
+              },
+              {
+                id: 'network',
+                title: 'Networking',
+                nodes: [
+                  {
+                    id: 'cni',
+                    title: 'barenetes-cni',
+                    detail: 'Bridge, IP and ports',
+                  },
+                  {
+                    id: 'vxlan',
+                    title: 'VXLAN',
+                    detail: 'Multi-node network',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'cli', to: 'api', label: 'gRPC request' },
-              { from: 'api', to: 'store', label: 'state' },
-              { from: 'api', to: 'scheduler', label: 'workload' },
-              { from: 'scheduler', to: 'agent', label: 'assigns' },
-              { from: 'agent', to: 'containerd', label: 'calls' },
+              {
+                from: 'barectl',
+                to: 'api',
+                label: 'gRPC with mTLS',
+              },
+              {
+                from: 'api',
+                to: 'scheduler',
+                label: 'watches pods and nodes',
+              },
+              {
+                from: 'scheduler',
+                to: 'api',
+                label: 'assignment',
+              },
+              {
+                from: 'api',
+                to: 'etcd',
+                label: 'persistent state',
+              },
+              {
+                from: 'api',
+                to: 'memory',
+                label: 'dev/test alternative',
+              },
+              {
+                from: 'api',
+                to: 'agent',
+                label: 'desired state',
+              },
+              {
+                from: 'scheduler',
+                to: 'agent',
+                label: 'assigned pod',
+              },
+              {
+                from: 'agent',
+                to: 'kubelet',
+                label: 'runs',
+              },
+              {
+                from: 'kubelet',
+                to: 'containerd',
+                label: 'OCI lifecycle',
+              },
+              {
+                from: 'agent',
+                to: 'cni',
+                label: 'Unix socket gRPC',
+              },
+              {
+                from: 'cni',
+                to: 'agent',
+                label: 'IP and status',
+              },
+              {
+                from: 'cni',
+                to: 'vxlan',
+                label: 'multi-node network',
+              },
             ],
           },
           stack: ['Rust', 'Kubernetes', 'gRPC', 'Protobuf'],
@@ -1787,53 +3563,145 @@ export const projects = {
             'The Angular interface displays courses, their subjects and related posts. PocketBase stores those collections and links them to user accounts.',
           diagram: {
             summary:
-              'The Angular interface follows course, subject and post relationships stored in PocketBase.',
+              'The Angular client authenticates with PocketBase, then performs forum operations using its token; a separate Caddy container serves static files.',
             groups: [
               {
-                id: 'user',
-                title: 'User',
+                id: 'browser',
+                title: 'Browser',
                 nodes: [
                   {
-                    id: 'browser',
-                    title: 'Browser',
-                    detail: 'Angular interface',
+                    id: 'user',
+                    title: 'User',
+                    detail: 'Sign-in and forum',
+                  },
+                  {
+                    id: 'local',
+                    title: 'localStorage',
+                    detail: 'Token and user ID',
                   },
                 ],
               },
               {
-                id: 'content',
-                title: 'Content',
+                id: 'frontend',
+                title: 'Angular SPA',
                 nodes: [
-                  { id: 'course', title: 'Course', detail: 'Linked to a user' },
                   {
-                    id: 'subject',
-                    title: 'Subject',
-                    detail: 'Belongs to a course',
+                    id: 'auth',
+                    title: 'Sign-in form',
+                    detail: 'PocketBase auth',
                   },
                   {
-                    id: 'post',
-                    title: 'Post',
-                    detail: 'Belongs to a subject',
+                    id: 'views',
+                    title: 'Views and services',
+                    detail: 'Courses, subjects, posts',
                   },
                 ],
               },
               {
-                id: 'storage',
-                title: 'Storage',
+                id: 'backend',
+                title: 'PocketBase',
                 nodes: [
                   {
-                    id: 'pocketbase',
-                    title: 'PocketBase',
-                    detail: 'Collections and users',
+                    id: 'users',
+                    title: 'users collection',
+                    detail: 'Authentication',
+                  },
+                  {
+                    id: 'api',
+                    title: 'PocketBase API',
+                    detail: 'Collection CRUD',
+                  },
+                ],
+              },
+              {
+                id: 'records',
+                title: 'Relations',
+                nodes: [
+                  {
+                    id: 'courses',
+                    title: 'Courses',
+                    detail: 'Linked to users',
+                  },
+                  {
+                    id: 'subjects',
+                    title: 'Subjects',
+                    detail: 'Linked to course',
+                  },
+                  {
+                    id: 'posts',
+                    title: 'Posts',
+                    detail: 'Linked to subject and author',
+                  },
+                ],
+              },
+              {
+                id: 'delivery',
+                title: 'Delivery',
+                nodes: [
+                  {
+                    id: 'build',
+                    title: 'Angular build',
+                    detail: 'Browser files',
+                  },
+                  {
+                    id: 'caddy',
+                    title: 'Non-root Caddy',
+                    detail: 'Static image on 8080',
                   },
                 ],
               },
             ],
             edges: [
-              { from: 'browser', to: 'course', label: 'browses' },
-              { from: 'course', to: 'subject', label: 'contains' },
-              { from: 'subject', to: 'post', label: 'groups' },
-              { from: 'post', to: 'pocketbase', label: 'stored in' },
+              {
+                from: 'user',
+                to: 'auth',
+                label: 'signs in',
+              },
+              {
+                from: 'auth',
+                to: 'users',
+                label: 'auth-with-password',
+              },
+              {
+                from: 'auth',
+                to: 'local',
+                label: 'stores token',
+              },
+              {
+                from: 'local',
+                to: 'views',
+                label: 'Authorization',
+              },
+              {
+                from: 'views',
+                to: 'api',
+                label: 'CRUD requests',
+              },
+              {
+                from: 'api',
+                to: 'courses',
+                label: 'reads and writes',
+              },
+              {
+                from: 'courses',
+                to: 'subjects',
+                label: 'relation',
+              },
+              {
+                from: 'subjects',
+                to: 'posts',
+                label: 'relation',
+              },
+              {
+                from: 'build',
+                to: 'caddy',
+                label: 'copies files',
+              },
+              {
+                from: 'caddy',
+                to: 'user',
+                label: 'serves SPA',
+              },
             ],
           },
           stack: ['Angular', 'TypeScript', 'RxJS'],

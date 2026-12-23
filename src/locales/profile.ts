@@ -38,12 +38,30 @@ export const profile = {
     },
     skillsPreview: {
       kicker: 'Compétences',
-      title: 'Du code, des projets et des systèmes.',
-      text: 'J’aime créer des applications, les mettre en ligne et les faire évoluer.',
+      title: 'Du code aux systèmes en production.',
+      text: 'Je conçois des services et des applications, puis je travaille sur leur déploiement et leur fonctionnement.',
+      domains: [
+        {
+          title: 'Services et systèmes',
+          items: ['Rust', 'HTTP', 'Docker'],
+          project: 'pixie',
+          proof: 'Pixie',
+        },
+        {
+          title: 'Applications web',
+          items: ['React', 'TypeScript', 'Vite', 'Rust'],
+          project: 'let-note',
+          proof: 'Let Note',
+        },
+        {
+          title: 'Orchestration et API',
+          items: ['Kubernetes', 'Rust', 'gRPC', 'Protobuf'],
+          project: 'barenetes',
+          proof: 'Barenetes',
+        },
+      ],
       actions: {
         skills: 'Mes compétences',
-        projects: 'Mes projets',
-        experience: 'Mon expérience',
       },
     },
     education: {
@@ -138,12 +156,30 @@ export const profile = {
     },
     skillsPreview: {
       kicker: 'Skills',
-      title: 'Code, projects and systems.',
-      text: 'I enjoy building applications, putting them online and improving them over time.',
+      title: 'From code to running systems.',
+      text: 'I build services and applications, then work on how they are deployed and run.',
+      domains: [
+        {
+          title: 'Services and systems',
+          items: ['Rust', 'HTTP', 'Docker'],
+          project: 'pixie',
+          proof: 'Pixie',
+        },
+        {
+          title: 'Web applications',
+          items: ['React', 'TypeScript', 'Vite', 'Rust'],
+          project: 'let-note',
+          proof: 'Let Note',
+        },
+        {
+          title: 'Orchestration and APIs',
+          items: ['Kubernetes', 'Rust', 'gRPC', 'Protobuf'],
+          project: 'barenetes',
+          proof: 'Barenetes',
+        },
+      ],
       actions: {
         skills: 'My skills',
-        projects: 'My projects',
-        experience: 'My experience',
       },
     },
     education: {

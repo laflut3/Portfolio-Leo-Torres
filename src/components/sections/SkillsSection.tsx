@@ -20,16 +20,16 @@ export function SkillsSection() {
             01
           </span>
           <div>
-            <h3 className="m-0 text-lg font-medium text-foreground">
+            <h2 className="m-0 text-lg font-medium text-foreground">
               {copy.skills.development.title}
-            </h3>
+            </h2>
           </div>
           <div className="grid grid-cols-3 gap-5 max-md:col-start-2 max-md:grid-cols-1">
             {copy.skills.development.groups.map(([title, items]) => (
               <section key={title} className="min-w-0">
-                <h4 className="m-0 text-sm font-semibold text-foreground">
+                <h3 className="m-0 text-sm font-semibold text-foreground">
                   {title}
-                </h4>
+                </h3>
                 <div className="mt-3">
                   <TagList items={[...items]} />
                 </div>
@@ -48,9 +48,9 @@ export function SkillsSection() {
                 0{index + 2}
               </span>
               <div>
-                <h3 className="m-0 text-lg font-medium text-foreground">
+                <h2 className="m-0 text-lg font-medium text-foreground">
                   {title}
-                </h3>
+                </h2>
               </div>
               <div className="max-md:col-start-2">
                 <TagList items={[...items]} />

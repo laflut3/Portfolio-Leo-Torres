@@ -39,22 +39,6 @@ export const skills = {
       },
       entries: [
         [
-          'Systèmes, cloud et virtualisation',
-          [
-            'Linux',
-            'Debian',
-            'Ubuntu',
-            'Arch Linux',
-            'Windows',
-            'Proxmox',
-            'VMware',
-            'VirtualBox',
-            'AWS',
-            'GCP',
-            'Clever Cloud',
-          ],
-        ],
-        [
           'Conteneurs & déploiement',
           [
             'Docker',
@@ -69,6 +53,22 @@ export const skills = {
             'GitLab CI',
             'GitHub Actions',
             'Argo CD',
+          ],
+        ],
+        [
+          'Systèmes, cloud et virtualisation',
+          [
+            'Linux',
+            'Debian',
+            'Ubuntu',
+            'Arch Linux',
+            'Windows',
+            'Proxmox',
+            'VMware',
+            'VirtualBox',
+            'AWS',
+            'GCP',
+            'Clever Cloud',
           ],
         ],
         [
@@ -106,9 +106,6 @@ export const skills = {
           'Qualité & sécurité',
           [
             'Postman',
-            'Biome',
-            'ESLint',
-            'Prettier',
             'SonarQube',
             'Oxfmt',
             'Oxlint',
@@ -190,22 +187,6 @@ export const skills = {
       },
       entries: [
         [
-          'Systems, cloud & virtualization',
-          [
-            'Linux',
-            'Debian',
-            'Ubuntu',
-            'Arch Linux',
-            'Windows',
-            'Proxmox',
-            'VMware',
-            'VirtualBox',
-            'AWS',
-            'GCP',
-            'Clever Cloud',
-          ],
-        ],
-        [
           'Containers & deployment',
           [
             'Docker',
@@ -220,6 +201,22 @@ export const skills = {
             'GitLab CI',
             'GitHub Actions',
             'Argo CD',
+          ],
+        ],
+        [
+          'Systems, cloud & virtualization',
+          [
+            'Linux',
+            'Debian',
+            'Ubuntu',
+            'Arch Linux',
+            'Windows',
+            'Proxmox',
+            'VMware',
+            'VirtualBox',
+            'AWS',
+            'GCP',
+            'Clever Cloud',
           ],
         ],
         [
@@ -257,9 +254,6 @@ export const skills = {
           'Quality & security',
           [
             'Postman',
-            'Biome',
-            'ESLint',
-            'Prettier',
             'SonarQube',
             'OxFmt',
             'OxLint',
